@@ -241,7 +241,7 @@ The approved design is `design/jolready-design-v2.html` (minimal style).
 - [x] ScenarioPlayer for `order` type + checking + FeedbackPanel (no animation yet)
 
 **Day 2**
-- [ ] Animations (correct pass + collision)
+- [x] Animations (correct pass + collision)
 - [x] `lane` and `stopgo` types, T and straight layouts
 - [x] Real scenario layout + MiniMap
 - [x] Topics, Lesson and Quiz pages with explanations + fine + risk

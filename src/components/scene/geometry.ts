@@ -129,6 +129,8 @@ export type Route = {
   /** Where the route ends, and the direction of travel there. */
   end: Vec;
   endHeading: Vec;
+  /** The same path as a polyline (the curve sampled), for animating a car along it. */
+  points: Vec[];
 };
 
 /**
@@ -144,7 +146,7 @@ export function carRoute(scene: Scene, car: SceneCar, start: Vec, runOut = 40): 
   if (scene.layout === "straight" || car.turn === "straight") {
     const farEdge = scene.layout === "straight" ? 0 : junctionEdge(scene, car.from);
     const end = add(add(CENTER, mul(d, farEdge + runOut + 10)), mul(rightOf(d), across));
-    return { path: `M ${fmt(front)} L ${fmt(end)}`, end, endHeading: d };
+    return { path: `M ${fmt(front)} L ${fmt(end)}`, end, endHeading: d, points: [front, end] };
   }
 
   const d2 = car.turn === "right" ? rightOf(d) : mul(rightOf(d), -1);
@@ -156,10 +158,16 @@ export function carRoute(scene: Scene, car: SceneCar, start: Vec, runOut = 40): 
   const exit = add(add(CENTER, mul(d2, junctionEdge(scene, out))), mul(rightOf(d2), laneOffset(exitRoad, k2)));
   const control = add(entry, mul(d, dot(sub(exit, entry), d)));
   const end = add(exit, mul(d2, runOut));
+  const curve: Vec[] = [];
+  for (let i = 1; i < 12; i++) {
+    const u = i / 12;
+    curve.push(add(add(mul(entry, (1 - u) ** 2), mul(control, 2 * u * (1 - u))), mul(exit, u * u)));
+  }
 
   return {
     path: `M ${fmt(front)} L ${fmt(entry)} Q ${fmt(control)} ${fmt(exit)} L ${fmt(end)}`,
     end,
     endHeading: d2,
+    points: [front, entry, ...curve, exit, end],
   };
 }

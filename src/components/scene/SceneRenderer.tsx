@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import type { Scene, Side } from "../../types.ts";
 import { useT } from "../../i18n/useT.ts";
 import Car from "./Car.tsx";
@@ -24,6 +25,7 @@ import {
   stopDistance,
   type Vec,
 } from "./geometry.ts";
+import type { Pose } from "./motion.ts";
 
 /** Flat palette from design v2. */
 const COLORS = {
@@ -32,6 +34,7 @@ const COLORS = {
   marking: "#FFFFFF",
   ink: "#141414",
   ok: "#2F8F55",
+  bad: "#C9423F",
 };
 
 /** Routes stay hidden until the user has answered (design rule 8). */
@@ -57,11 +60,15 @@ type Props = {
   onCarClick?: (carId: string) => void;
   /** When set (and the scene has lanes), lane strips are drawn and can be picked. */
   laneSelect?: LaneSelect;
+  /** Animation frame: where each car is now. Cars without a pose stay in their waiting spot. */
+  poses?: Record<string, Pose>;
+  /** One red/green flash over the picture (after the animation). */
+  flash?: "ok" | "bad";
 };
 
 const line = (a: Vec, b: Vec) => ({ x1: a.x, y1: a.y, x2: b.x, y2: b.y });
 
-export default function SceneRenderer({ scene, label, badges, routes = "hidden", onCarClick, laneSelect }: Props) {
+export default function SceneRenderer({ scene, label, badges, routes = "hidden", onCarClick, laneSelect, poses, flash }: Props) {
   const { t, pick } = useT();
   const player = scene.cars.find((c) => c.isPlayer);
   const sides = approaches(scene);
@@ -229,8 +236,8 @@ export default function SceneRenderer({ scene, label, badges, routes = "hidden",
       {scene.cars.map((car) => (
         <Car
           key={car.id}
-          pos={carPosition(scene, car, queues[car.id])}
-          angle={angleOf(heading(car.from))}
+          pos={poses?.[car.id]?.pos ?? carPosition(scene, car, queues[car.id])}
+          angle={poses?.[car.id]?.angle ?? angleOf(heading(car.from))}
           color={car.color}
           label={car.label}
           isPlayer={car.isPlayer}
@@ -239,6 +246,18 @@ export default function SceneRenderer({ scene, label, badges, routes = "hidden",
           onClick={onCarClick ? () => onCarClick(car.id) : undefined}
         />
       ))}
+
+      {flash && (
+        <motion.rect
+          width={SIZE}
+          height={SIZE}
+          fill={flash === "ok" ? COLORS.ok : COLORS.bad}
+          pointerEvents="none"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: [0, 0.35, 0] }}
+          transition={{ duration: 0.7, times: [0, 0.3, 1] }}
+        />
+      )}
     </svg>
   );
 }
