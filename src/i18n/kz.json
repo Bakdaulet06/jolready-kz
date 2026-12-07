@@ -14,7 +14,7 @@
   "common": {
     "sample": "SAMPLE",
     "comingSoon": "Бөлім әзірленуде",
-    "breadcrumb": "Навигация"
+    "breadcrumb": "Шарлау"
   },
   "dashboard": {
     "title": "Емтиханға жолың",
@@ -58,7 +58,7 @@
   },
   "reset": {
     "button": "Прогресті тастау",
-    "demo": "Демо-прогресс"
+    "demo": "Демо-үлгерім"
   },
   "footer": {
     "text": "JolReady KZ · Карта © OpenStreetMap contributors"

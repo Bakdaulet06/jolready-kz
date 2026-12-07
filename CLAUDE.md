@@ -248,8 +248,8 @@ The approved design is `design/jolready-design-v2.html` (minimal style).
 
 **Day 3**
 - [x] Readiness logic + tests, Dashboard (score, bars, Review next, Reset progress)  *(Dashboard = roadmap Home)*
-- [ ] Full Kazakh/Russian pass over all screens
-- [ ] Mobile layout polish
+- [x] Full Kazakh/Russian pass over all screens
+- [x] Mobile layout polish
 
 **Day 4**
 - [ ] Run the demo script end to end, fix bugs

@@ -56,6 +56,14 @@ export default function ScenarioPlayer({ scenario, onNext }: Props) {
   const { scene, real, answer } = scenario;
   const answered = result !== null;
   const done = answered && !running; // feedback is shown once the animation has played
+
+  // On phones the feedback lands under the scene, often below the fold: bring it into view.
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (done && window.matchMedia("(max-width: 1023px)").matches) {
+      feedbackRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+    }
+  }, [done, reduceMotion]);
   const player = scene.cars.find((c) => c.isPlayer);
   const labelOf = (id: string) => scene.cars.find((c) => c.id === id)?.label ?? id;
   const laneLabel = (id: string) => pick(scene.lanes?.find((l) => l.id === id)?.label) || id;
@@ -139,7 +147,7 @@ export default function ScenarioPlayer({ scenario, onNext }: Props) {
         />
       </motion.div>
 
-      <div className={answered ? "lg:col-start-2 lg:row-start-1 lg:row-span-2" : "lg:col-start-2 lg:row-start-2"}>
+      <div ref={feedbackRef} className={answered ? "lg:col-start-2 lg:row-start-1 lg:row-span-2" : "lg:col-start-2 lg:row-start-2"}>
         {!answered && scenario.type === "order" && (
           <OrderControls
             slots={scene.cars.length}
