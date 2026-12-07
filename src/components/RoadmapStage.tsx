@@ -14,15 +14,20 @@ export default function RoadmapStage({ stage, number, isLast }: Props) {
   const scenarioSteps = steps.filter((s) => s.kind === "scenario");
   const currentStep = steps.find((s) => s.status === "current");
 
+  // Done → "…— пройдено"; started but not current → the numbers so far; untouched → what's inside.
+  const counts = {
+    c: quiz?.kind === "quiz" ? quiz.correct : 0,
+    t: quiz?.kind === "quiz" ? quiz.total : 0,
+    s: scenarioSteps.filter((s) => s.status === "done").length,
+    st: scenarioSteps.length,
+  };
+  const started = steps.some((s) => s.status === "done") || (quiz?.kind === "quiz" && quiz.answered > 0);
   const summary =
     status === "done"
-      ? t("stage.summaryDone", {
-          c: quiz?.kind === "quiz" ? quiz.correct : 0,
-          t: quiz?.kind === "quiz" ? quiz.total : 0,
-          s: scenarioSteps.filter((s) => s.status === "done").length,
-          st: scenarioSteps.length,
-        })
-      : t("stage.summaryTodo", { scenarios: plural("scenariosCount", scenarioSteps.length) });
+      ? t("stage.summaryDone", counts)
+      : started
+        ? t("stage.summaryProgress", counts)
+        : t("stage.summaryTodo", { scenarios: plural("scenariosCount", scenarioSteps.length) });
 
   const dot =
     status === "done"

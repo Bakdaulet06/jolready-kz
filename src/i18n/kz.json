@@ -13,7 +13,8 @@
   },
   "common": {
     "sample": "SAMPLE",
-    "comingSoon": "Бөлім әзірленуде"
+    "comingSoon": "Бөлім әзірленуде",
+    "breadcrumb": "Навигация"
   },
   "dashboard": {
     "title": "Емтиханға жолың",
@@ -26,7 +27,8 @@
     "current": "қазір",
     "later": "алда",
     "summaryDone": "Сабақ · Тест {c}/{t} · Жағдаяттар {s}/{st} — өтілді",
-    "summaryTodo": "Сабақ · Тест · {scenarios}"
+    "summaryTodo": "Сабақ · Тест · {scenarios}",
+    "summaryProgress": "Сабақ · Тест {c}/{t} · Жағдаяттар {s}/{st}"
   },
   "step": {
     "lesson": "Сабақ: {title}",
@@ -55,7 +57,8 @@
     "lesson": "Сабақты қайталау →"
   },
   "reset": {
-    "button": "Прогресті тастау"
+    "button": "Прогресті тастау",
+    "demo": "Демо-прогресс"
   },
   "footer": {
     "text": "JolReady KZ · Карта © OpenStreetMap contributors"
@@ -64,10 +67,24 @@
     "title": "Тақырыптар"
   },
   "lesson": {
-    "title": "Сабақ"
+    "label": "Сабақ · {n} мин",
+    "ifBroken": "Бұзсаң: айыппұл {fine}",
+    "toQuiz": "Тестке өту",
+    "backToPath": "Жолға оралу",
+    "notFound": "Сабақ табылмады"
   },
   "quiz": {
-    "title": "Тест"
+    "header": "{topic} · тест",
+    "progress": "{t} ішінен {n}",
+    "yourAnswer": "Сіздің жауабыңыз",
+    "correctMark": "Дұрыс",
+    "next": "Келесі сұрақ",
+    "finish": "Тестті аяқтау",
+    "doneTitle": "Тест аяқталды",
+    "doneScore": "{t} ішінен {c} дұрыс",
+    "toPath": "Жолды жалғастыру",
+    "again": "Қайта өту",
+    "notFound": "Тест табылмады"
   },
   "scenarios": {
     "title": "Барлық жағдаяттар",

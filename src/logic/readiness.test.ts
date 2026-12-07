@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { barTone, overallReadiness, recentMistakes, reviewNext, topicScore, topicScores } from "./readiness.ts";
+import { barTone, overallReadiness, recentMistakes, reviewNext, startedTopics, topicScore, topicScores } from "./readiness.ts";
 import type { Attempt, TopicId } from "../types.ts";
 
 const TOPICS: TopicId[] = ["signs", "intersections", "overtaking", "pedestrians"];
@@ -48,9 +48,28 @@ describe("readiness", () => {
     expect(overallReadiness(scores, TOPICS)).toBe(44);
   });
 
-  it("lists the weakest topics first, ties in topic order", () => {
-    const scores = { signs: 80, intersections: 20, overtaking: 40, pedestrians: 20 };
-    expect(reviewNext(scores, TOPICS)).toEqual(["intersections", "pedestrians"]);
+  it("lists the weakest started topics first", () => {
+    const scores = { signs: 80, intersections: 20, overtaking: 40, pedestrians: 10 };
+    expect(reviewNext(scores, TOPICS, TOPICS)).toEqual(["pedestrians", "intersections"]);
+  });
+
+  it("breaks ties by roadmap (topic) order", () => {
+    const scores = { signs: 50, intersections: 20, overtaking: 50, pedestrians: 20 };
+    expect(reviewNext(scores, TOPICS, TOPICS)).toEqual(["intersections", "pedestrians"]);
+    // Nothing started at all: everything is 0, so it is pure roadmap order.
+    const zero = { signs: 0, intersections: 0, overtaking: 0, pedestrians: 0 };
+    expect(reviewNext(zero, TOPICS, [])).toEqual(["signs", "intersections"]);
+    // Order follows the list passed in, not the alphabet.
+    expect(reviewNext(zero, ["pedestrians", "signs", "overtaking", "intersections"], [])).toEqual(["pedestrians", "signs"]);
+  });
+
+  it("puts topics not started yet after started ones, even with a lower score", () => {
+    const scores = { signs: 80, intersections: 20, overtaking: 40, pedestrians: 0 };
+    expect(reviewNext(scores, TOPICS, ["signs", "intersections", "overtaking"])).toEqual(["intersections", "overtaking"]);
+  });
+
+  it("knows which topics are started", () => {
+    expect(startedTopics([at("overtaking", "quiz", true)], TOPICS)).toEqual(["overtaking"]);
   });
 
   it("colours bars like the design", () => {

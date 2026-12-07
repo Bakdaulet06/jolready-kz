@@ -13,7 +13,8 @@
   },
   "common": {
     "sample": "SAMPLE",
-    "comingSoon": "Раздел в разработке"
+    "comingSoon": "Раздел в разработке",
+    "breadcrumb": "Навигация"
   },
   "dashboard": {
     "title": "Твой путь к экзамену",
@@ -26,7 +27,8 @@
     "current": "сейчас",
     "later": "впереди",
     "summaryDone": "Урок · Тест {c}/{t} · Ситуации {s}/{st} — пройдено",
-    "summaryTodo": "Урок · Тест · {scenarios}"
+    "summaryTodo": "Урок · Тест · {scenarios}",
+    "summaryProgress": "Урок · Тест {c}/{t} · Ситуации {s}/{st}"
   },
   "step": {
     "lesson": "Урок: {title}",
@@ -55,7 +57,8 @@
     "lesson": "Повторить урок →"
   },
   "reset": {
-    "button": "Сбросить прогресс"
+    "button": "Сбросить прогресс",
+    "demo": "Демо-прогресс"
   },
   "footer": {
     "text": "JolReady KZ · Карта © OpenStreetMap contributors"
@@ -64,10 +67,24 @@
     "title": "Темы"
   },
   "lesson": {
-    "title": "Урок"
+    "label": "Урок · {n} мин",
+    "ifBroken": "Если нарушить: штраф {fine}",
+    "toQuiz": "Перейти к тесту",
+    "backToPath": "Назад к пути",
+    "notFound": "Урок не найден"
   },
   "quiz": {
-    "title": "Тест"
+    "header": "{topic} · тест",
+    "progress": "{n} из {t}",
+    "yourAnswer": "Ваш ответ",
+    "correctMark": "Верно",
+    "next": "Следующий вопрос",
+    "finish": "Завершить тест",
+    "doneTitle": "Тест пройден",
+    "doneScore": "Верно {c} из {t}",
+    "toPath": "Продолжить путь",
+    "again": "Пройти ещё раз",
+    "notFound": "Тест не найден"
   },
   "scenarios": {
     "title": "Все ситуации",

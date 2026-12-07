@@ -1,8 +1,10 @@
+import { useLocation } from "react-router-dom";
 import { lessons, quizzes, scenarios, topics } from "../data/index.ts";
+import type { TopicId } from "../types.ts";
 import { useT } from "../i18n/useT.ts";
 import { useProgress } from "../ProgressContext.ts";
 import { buildRoadmap } from "../logic/roadmap.ts";
-import { barTone, overallReadiness, recentMistakes, reviewNext, topicScores } from "../logic/readiness.ts";
+import { barTone, overallReadiness, recentMistakes, reviewNext, startedTopics, topicScores } from "../logic/readiness.ts";
 import RoadmapStage from "../components/RoadmapStage.tsx";
 import ReadinessCard from "../components/ReadinessCard.tsx";
 import TopicBar from "../components/TopicBar.tsx";
@@ -13,14 +15,17 @@ import ProgressBar from "../components/ui/ProgressBar.tsx";
 /** Home = the roadmap ("Путь") with the readiness panel beside it (design screen 1). */
 export default function Dashboard() {
   const { t, pick } = useT();
-  const { attempts, lessonsRead, reset } = useProgress();
+  const { attempts, lessonsRead, reset, seedDemo } = useProgress();
+  const { search } = useLocation();
+  const showDemo = import.meta.env.DEV || new URLSearchParams(search).get("demo") === "1";
 
   const topicIds = topics.map((tp) => tp.id);
   const stages = buildRoadmap({ topics, lessons, quizzes, scenarios, attempts, lessonsRead });
   const scores = topicScores(attempts, topicIds);
   const overall = overallReadiness(scores, topicIds);
-  const started = (id: string) => attempts.some((a) => a.topicId === id);
-  const review = reviewNext(scores, topicIds).map((id) => ({
+  const startedIds = startedTopics(attempts, topicIds);
+  const started = (id: TopicId) => startedIds.includes(id);
+  const review = reviewNext(scores, topicIds, startedIds).map((id) => ({
     topic: topics.find((tp) => tp.id === id)!,
     score: scores[id],
     mistakes: recentMistakes(attempts, id),
@@ -61,9 +66,16 @@ export default function Dashboard() {
           ))}
         </Box>
         <ReviewNext items={review} />
-        <button type="button" onClick={reset} className="text-[13px] text-muted hover:text-ink underline text-center min-h-11">
-          {t("reset.button")}
-        </button>
+        <div className="flex justify-center gap-5 text-[13px] text-muted">
+          <button type="button" onClick={reset} className="hover:text-ink underline min-h-11">
+            {t("reset.button")}
+          </button>
+          {showDemo && (
+            <button type="button" onClick={seedDemo} className="hover:text-ink underline min-h-11">
+              {t("reset.demo")}
+            </button>
+          )}
+        </div>
       </aside>
     </div>
   );

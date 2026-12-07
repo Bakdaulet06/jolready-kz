@@ -38,7 +38,6 @@ export default function ScenarioPlayer({ scenario, onNext }: Props) {
       kind: "scenario",
       topicId: scenario.topicId,
       correct,
-      ts: Date.now(),
       ...(triedBefore.current ? { retry: true } : {}),
     });
     triedBefore.current = true;

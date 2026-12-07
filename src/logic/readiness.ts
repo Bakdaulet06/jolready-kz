@@ -32,9 +32,24 @@ export function overallReadiness(scores: Record<TopicId, number>, topicIds: Topi
   return Math.round(topicIds.reduce((sum, id) => sum + scores[id], 0) / topicIds.length);
 }
 
-/** Topics sorted by score, lowest first (ties keep topic order); the first `n`. */
-export function reviewNext(scores: Record<TopicId, number>, topicIds: TopicId[], n = 2): TopicId[] {
-  return [...topicIds].sort((a, b) => scores[a] - scores[b]).slice(0, n);
+/**
+ * Topics to review, the first `n`:
+ * 1. topics already started (there is something to review), lowest score first;
+ * 2. then topics not started yet;
+ * ties always keep roadmap (topic) order.
+ */
+export function reviewNext(scores: Record<TopicId, number>, topicIds: TopicId[], started: TopicId[], n = 2): TopicId[] {
+  const rank = (id: TopicId) => (started.includes(id) ? 0 : 1);
+  return topicIds
+    .map((id, order) => ({ id, order }))
+    .sort((a, b) => rank(a.id) - rank(b.id) || scores[a.id] - scores[b.id] || a.order - b.order)
+    .slice(0, n)
+    .map((x) => x.id);
+}
+
+/** Topics with at least one attempt. */
+export function startedTopics(attempts: Attempt[], topicIds: TopicId[]): TopicId[] {
+  return topicIds.filter((id) => attempts.some((a) => a.topicId === id));
 }
 
 /** Wrong answers among the counted attempts, for the "Повторить" hint. */
