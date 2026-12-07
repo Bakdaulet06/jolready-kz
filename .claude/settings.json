@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($p = Start-Process -FilePath \"npx.cmd\" -ArgumentList \"vite\",\"--port\",\"5179\",\"--strictPort\" -PassThru -WindowStyle Hidden; Start-Sleep -Seconds 4; try { \\(Invoke-WebRequest -UseBasicParsing http://localhost:5179/scenarios\\).StatusCode; \\(Invoke-WebRequest -UseBasicParsing http://localhost:5179/src/data/scenarios.json\\).StatusCode } finally { Stop-Process -Id $p.Id -Force; Get-CimInstance Win32_Process -Filter \"CommandLine like '%vite%--port 5179%'\" | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue } }; npm audit --omit=dev)",
+      "PowerShell(git rm -q --cached .claude/settings.json)",
+      "PowerShell(git commit -q --amend --no-edit)",
+      "PowerShell($edge = @\\(\"C:\\\\Program Files \\(x86\\)\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\",\"C:\\\\Program Files\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\",\"C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\"\\) | Where-Object { Test-Path $_ } | Select-Object -First 1; $edge)"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "app": {
+    "name": "JolReady KZ"
+  },
+  "nav": {
+    "dashboard": "Басты бет",
+    "topics": "Тақырыптар",
+    "scenarios": "Жағдаяттар"
+  },
+  "lang": {
+    "label": "Тіл",
+    "ru": "РУС",
+    "kz": "ҚАЗ"
+  },
+  "common": {
+    "sample": "SAMPLE",
+    "comingSoon": "Бөлім әзірленуде"
+  },
+  "dashboard": {
+    "title": "Емтиханға дайындық"
+  },
+  "topics": {
+    "title": "Тақырыптар"
+  },
+  "lesson": {
+    "title": "Сабақ"
+  },
+  "quiz": {
+    "title": "Тест"
+  },
+  "scenarios": {
+    "title": "Жол жағдаяттары",
+    "realTag": "Алматы"
+  },
+  "scenario": {
+    "notFound": "Жағдаят табылмады",
+    "backToList": "Барлық жағдаяттарға",
+    "realPlace": "Нақты орын · Алматы",
+    "check": "Тексеру",
+    "undo": "Болдырмау",
+    "picked": "{total} ішінен {n} таңдалды",
+    "yourCar": "Сіздің көлігіңіз — {label}",
+    "carLabel": "{label} көлігі",
+    "correctOrder": "Дұрыс реті",
+    "typeNotReady": "Тапсырманың бұл түрі жақында қосылады"
+  },
+  "feedback": {
+    "correct": "Дұрыс!",
+    "wrong": "Қате",
+    "rule": "Ереже",
+    "fine": "Айыппұл",
+    "risk": "Неге қауіпті",
+    "retry": "Қайта көру",
+    "next": "Келесі"
+  }
+}

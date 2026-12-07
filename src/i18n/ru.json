@@ -1,0 +1,56 @@
+{
+  "app": {
+    "name": "JolReady KZ"
+  },
+  "nav": {
+    "dashboard": "Главная",
+    "topics": "Темы",
+    "scenarios": "Ситуации"
+  },
+  "lang": {
+    "label": "Язык",
+    "ru": "РУС",
+    "kz": "ҚАЗ"
+  },
+  "common": {
+    "sample": "SAMPLE",
+    "comingSoon": "Раздел в разработке"
+  },
+  "dashboard": {
+    "title": "Готовность к экзамену"
+  },
+  "topics": {
+    "title": "Темы"
+  },
+  "lesson": {
+    "title": "Урок"
+  },
+  "quiz": {
+    "title": "Тест"
+  },
+  "scenarios": {
+    "title": "Дорожные ситуации",
+    "realTag": "Алматы"
+  },
+  "scenario": {
+    "notFound": "Ситуация не найдена",
+    "backToList": "Ко всем ситуациям",
+    "realPlace": "Реальное место · Алматы",
+    "check": "Проверить",
+    "undo": "Отменить",
+    "picked": "Выбрано {n} из {total}",
+    "yourCar": "Ваша машина — {label}",
+    "carLabel": "Машина {label}",
+    "correctOrder": "Правильный порядок",
+    "typeNotReady": "Этот тип заданий скоро появится"
+  },
+  "feedback": {
+    "correct": "Верно!",
+    "wrong": "Неверно",
+    "rule": "Правило",
+    "fine": "Штраф",
+    "risk": "Чем опасно",
+    "retry": "Попробовать снова",
+    "next": "Дальше"
+  }
+}

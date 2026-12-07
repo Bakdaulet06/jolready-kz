@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JolReady KZ — design v2 (minimal)</title>
+<style>
+/* =====================================================
+   JolReady KZ — design tokens (v2, minimal)
+   One accent colour, thin borders, no shadows, no gradients.
+   ===================================================== */
+:root{
+  --ink:#141414;        /* main text, dark UI */
+  --ink-2:#3A3A3A;
+  --muted:#7A7A7A;      /* secondary text */
+  --line:#E6E6E3;       /* borders, dividers */
+  --soft:#F5F5F2;       /* subtle fills */
+  --bg:#FFFFFF;
+  --accent:#F2B705;     /* ONLY for: current step, primary button, your car */
+  --ok:#2F8F55;   --ok-soft:#EAF5EE;
+  --bad:#C9423F;  --bad-soft:#FBECEB;
+  --r:8px;              /* one radius for everything */
+  --font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:#E9E9E6;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit}
+
+/* mockup chrome — not part of the app */
+.sw{position:sticky;top:0;z-index:9;background:#141414;padding:8px 14px;display:flex;gap:4px;flex-wrap:wrap}
+.sw button{color:#AAA;font-size:13px;padding:6px 10px;border-radius:6px}
+.sw button.on{background:#fff;color:#141414;font-weight:600}
+.frame{display:none;max-width:1240px;margin:18px auto 50px;background:var(--bg);border:1px solid #D5D5D0}
+.frame.on{display:block}
+.frame.phone{max-width:390px;border:10px solid #141414;border-radius:34px;overflow:hidden}
+
+/* header */
+.hdr{border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1040px;margin:0 auto;padding:0 28px;height:60px;display:flex;align-items:center;gap:32px}
+.logo{font-weight:800;font-size:17px;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;background:var(--accent);display:inline-block}
+.nav{display:flex;gap:24px;font-size:14px}
+.nav a{text-decoration:none;color:var(--muted);padding:20px 0;border-bottom:2px solid transparent}
+.nav a.on{color:var(--ink);border-color:var(--ink)}
+.lang{margin-left:auto;font-size:13px;display:flex;gap:2px;border:1px solid var(--line);border-radius:var(--r);padding:2px}
+.lang button{padding:4px 10px;border-radius:6px;color:var(--muted);font-weight:600}
+.lang button.on{background:var(--ink);color:#fff}
+
+/* layout */
+.page{max-width:1040px;margin:0 auto;padding:40px 28px 64px}
+.h1{font-size:28px;font-weight:700;letter-spacing:-.5px}
+.sub{color:var(--muted);font-size:15px;margin-top:6px}
+.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.box{border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:var(--r);font-weight:600;font-size:15px}
+.btn-main{background:var(--ink);color:#fff}
+.btn-accent{background:var(--accent);color:var(--ink)}
+.btn-line{border:1px solid var(--line)}
+.btn-full{width:100%}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink)}
+.num{font-variant-numeric:tabular-nums}
+.sample{font-size:10px;color:var(--bad);border:1px dashed var(--bad);border-radius:4px;padding:0 4px;font-weight:700;margin-left:6px}
+.foot{border-top:1px solid var(--line);font-size:12px;color:var(--muted);padding:16px 28px;text-align:center}
+
+/* ================= ROADMAP ================= */
+.home{display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:start}
+.path{position:relative;margin-top:28px}
+.stage{position:relative;padding-left:56px;padding-bottom:28px}
+.stage:before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:var(--line)}
+.stage.done:before{background:var(--ink)}
+.stage:last-child:before{display:none}
+.stage-dot{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;border:2px solid var(--line);background:#fff;color:var(--muted)}
+.done .stage-dot{background:var(--ink);border-color:var(--ink);color:#fff}
+.now .stage-dot{border-color:var(--ink);color:var(--ink);box-shadow:0 0 0 4px var(--accent)}
+.stage-h{display:flex;align-items:baseline;gap:12px;min-height:36px;padding-top:6px}
+.stage-h b{font-size:18px}
+.stage-h .pct{margin-left:auto;font-size:14px;color:var(--muted)}
+.steps{margin-top:10px;border:1px solid var(--line);border-radius:var(--r)}
+.step{display:flex;align-items:center;gap:14px;padding:13px 16px;border-top:1px solid var(--line);font-size:15px}
+.step:first-child{border-top:0}
+.step .st{width:20px;height:20px;border-radius:50%;border:2px solid #CFCFCB;flex:none;display:grid;place-items:center}
+.step.ok .st{background:var(--ink);border-color:var(--ink)}
+.step.cur{background:#FFFBEA}
+.step.cur .st{border-color:var(--ink);background:var(--accent)}
+.step .meta{margin-left:auto;color:var(--muted);font-size:13px}
+.step .go{font-weight:600;font-size:14px;text-decoration:none;margin-left:12px;white-space:nowrap}
+.real{font-size:11px;font-weight:700;border:1px solid var(--ink);border-radius:4px;padding:1px 6px;margin-left:8px}
+.stage.later .stage-h b{color:var(--muted)}
+.collapsed{font-size:14px;color:var(--muted);margin-top:4px}
+
+/* side */
+.side{position:sticky;top:24px;display:grid;gap:16px}
+.big{font-size:56px;font-weight:700;letter-spacing:-2px;line-height:1}
+.trow{display:grid;grid-template-columns:1fr 40px;gap:4px 10px;align-items:center;font-size:14px;margin-top:12px}
+.trow .bar{grid-column:1/-1}
+
+/* lesson */
+.read{max-width:680px}
+.read p{font-size:17px;line-height:1.7;margin-bottom:16px}
+.remember{border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin:24px 0}
+.remember li{list-style:none;font-size:16px;line-height:1.5;margin:8px 0}
+.remember li:before{content:"— ";color:var(--muted)}
+
+/* quiz */
+.opt{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:16px;margin-bottom:10px}
+.opt .k{font-weight:700;color:var(--muted);width:16px}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.dim{color:var(--muted)}
+.opt .mark{margin-left:auto;font-weight:700;font-size:14px}
+
+/* feedback */
+.verdict{font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px}
+.verdict.bad{color:var(--bad)} .verdict.ok{color:var(--ok)}
+.facts{border-top:1px solid var(--line);margin-top:16px}
+.fact{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fact .label{padding-top:2px}
+
+/* scenario */
+.play{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.scene svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r)}
+.seq{display:flex;gap:8px;align-items:center;margin:10px 0 18px}
+.seq span{width:34px;height:34px;border-radius:6px;display:grid;place-items:center;font-weight:700;border:1px solid var(--line)}
+.seq span.f{background:var(--ink);color:#fff;border-color:var(--ink)}
+.map{position:relative;height:150px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.map small{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.9);font-size:10px;padding:2px 6px;color:#555}
+
+/* list */
+.row{display:grid;grid-template-columns:72px 1fr 150px 110px 24px;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row .th svg{display:block;width:72px;height:72px;border-radius:6px;border:1px solid var(--line)}
+
+/* phone */
+.phone .hdr-in{padding:0 16px;height:52px}
+.phone .page{padding:22px 16px 40px}
+.phone .stage{padding-left:48px}
+</style>
+</head>
+<body>
+
+<div class="sw" id="sw">
+  <button data-f="home" class="on">1 Путь (главная)</button>
+  <button data-f="lesson">2 Урок</button>
+  <button data-f="quiz">3 Тест</button>
+  <button data-f="play">4 Ситуация</button>
+  <button data-f="fail">5 Ошибка</button>
+  <button data-f="win">6 Верно</button>
+  <button data-f="list">7 Все ситуации</button>
+  <button data-f="mobile">8 Телефон</button>
+  <button data-f="style">9 Стиль</button>
+</div>
+
+<!-- ================= 1. HOME = ROADMAP ================= -->
+<div class="frame on" id="home">
+  <header class="hdr" data-nav="path"></header>
+  <main class="page home">
+    <section>
+      <h1 class="h1">Твой путь к экзамену</h1>
+      <p class="sub">4 темы. В каждой: урок, тест и ситуации на дороге.</p>
+
+      <div class="path">
+        <!-- stage 1: done -->
+        <div class="stage done">
+          <div class="stage-dot" data-ck></div>
+          <div class="stage-h"><b>Дорожные знаки</b><span class="pct num">80%</span></div>
+          <p class="collapsed">Урок · Тест 4/5 · Ситуации 1/1 — пройдено</p>
+        </div>
+
+        <!-- stage 2: current -->
+        <div class="stage now">
+          <div class="stage-dot">2</div>
+          <div class="stage-h"><b>Перекрёстки</b><span class="pct num">20%</span></div>
+          <div class="steps">
+            <div class="step ok"><span class="st" data-ck-s></span>Урок: нерегулируемые перекрёстки<span class="meta">3 мин</span></div>
+            <div class="step ok"><span class="st" data-ck-s></span>Тест<span class="meta num">2 / 5 верно</span></div>
+            <div class="step cur"><span class="st"></span><b>Ситуация: левый поворот на зелёный</b><span class="real">Алматы</span><span class="meta">пр. Абая × пр. Достык</span><a href="#" class="go">Начать →</a></div>
+            <div class="step"><span class="st"></span>Ситуация: Т-образный перекрёсток<span class="meta">порядок проезда</span></div>
+            <div class="step"><span class="st"></span>Ситуация: направо на красный?<span class="real">Алматы</span><span class="meta">ул. Толе би × ул. Желтоксан</span></div>
+          </div>
+        </div>
+
+        <!-- stage 3,4: later -->
+        <div class="stage later">
+          <div class="stage-dot">3</div>
+          <div class="stage-h"><b>Обгон и полосы</b><span class="pct num">40%</span></div>
+          <p class="collapsed">Урок · Тест · 1 ситуация</p>
+        </div>
+        <div class="stage later">
+          <div class="stage-dot">4</div>
+          <div class="stage-h"><b>Пешеходы</b><span class="pct num">0%</span></div>
+          <p class="collapsed">Урок · Тест · 1 ситуация</p>
+        </div>
+        <div class="stage later">
+          <div class="stage-dot" style="font-size:12px">★</div>
+          <div class="stage-h"><b>Пробный экзамен</b></div>
+          <p class="collapsed">Откроется, когда готовность будет 75%</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="box">
+        <div class="label">Готовность к экзамену</div>
+        <div class="big num" style="margin-top:10px">34%</div>
+        <div class="bar" style="margin-top:14px;height:6px"><i style="width:34%"></i></div>
+        <p class="sub" style="font-size:13px;margin-top:10px">Нужно 75%, чтобы считать себя готовым.</p>
+      </div>
+      <div class="box">
+        <div class="label">По темам</div>
+        <div class="trow"><span>Дорожные знаки</span><span class="num">80%</span><div class="bar"><i style="width:80%;background:var(--ok)"></i></div></div>
+        <div class="trow"><span>Перекрёстки</span><span class="num" style="color:var(--bad)">20%</span><div class="bar"><i style="width:20%;background:var(--bad)"></i></div></div>
+        <div class="trow"><span>Обгон и полосы</span><span class="num" style="color:var(--bad)">40%</span><div class="bar"><i style="width:40%;background:var(--bad)"></i></div></div>
+        <div class="trow"><span>Пешеходы</span><span class="num">0%</span><div class="bar"><i style="width:0"></i></div></div>
+      </div>
+      <div class="box" style="background:var(--soft);border-color:var(--soft)">
+        <div class="label">Повторить</div>
+        <p style="font-size:15px;margin-top:8px;line-height:1.5">Перекрёстки — 3 ошибки подряд в вопросах о повороте налево.</p>
+        <a href="#" style="font-size:14px;font-weight:600;display:inline-block;margin-top:10px">Повторить урок →</a>
+      </div>
+      <a href="#" style="font-size:13px;color:var(--muted);text-align:center">Сбросить прогресс</a>
+    </aside>
+  </main>
+  <div class="foot">JolReady KZ · Карта © OpenStreetMap contributors</div>
+</div>
+
+<!-- ================= 2. LESSON ================= -->
+<div class="frame" id="lesson">
+  <header class="hdr" data-nav="path"></header>
+  <main class="page">
+    <a href="#" class="sub" style="text-decoration:none;font-size:14px">← Путь / Перекрёстки</a>
+    <div class="read" style="margin-top:18px">
+      <div class="label">Урок · 3 мин</div>
+      <h1 class="h1" style="margin:8px 0 24px">Нерегулируемые перекрёстки</h1>
+      <div class="scene" data-scene="T" style="max-width:420px;margin-bottom:24px"></div>
+      <p>Если на перекрёстке нет светофора и регулировщика, очерёдность определяют знаки приоритета. Водитель на второстепенной дороге уступает всем, кто едет по главной.</p>
+      <p>Если знаков нет, перекрёсток равнозначный. Тогда уступи тому, кто приближается справа.</p>
+      <ul class="remember">
+        <li>Знак «Уступите дорогу» — ты на второстепенной.</li>
+        <li>Нет знаков — уступи машине справа.</li>
+        <li>Поворачиваешь налево — пропусти встречных.</li>
+      </ul>
+      <p style="font-size:14px;color:var(--muted)">Если нарушить: штраф 5 МРП<span class="sample">SAMPLE</span></p>
+      <div style="display:flex;gap:10px;margin-top:28px">
+        <button class="btn btn-main">Перейти к тесту</button>
+        <button class="btn btn-line">Назад к пути</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ================= 3. QUIZ ================= -->
+<div class="frame" id="quiz">
+  <header class="hdr" data-nav="path"></header>
+  <main class="page" style="max-width:720px">
+    <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--muted)"><span>Перекрёстки · тест</span><span class="num">3 из 5</span></div>
+    <div class="bar" style="margin-top:10px"><i style="width:60%"></i></div>
+    <h2 style="font-size:22px;font-weight:700;line-height:1.35;margin:32px 0 20px">Вы поворачиваете налево на зелёный. Навстречу прямо едет автомобиль. Как поступить?</h2>
+    <div class="opt dim"><span class="k">A</span>Повернуть первым — у меня зелёный</div>
+    <div class="opt wrong"><span class="k">B</span>Повернуть, если встречный мигает фарами<span class="mark" style="color:var(--bad)">Ваш ответ</span></div>
+    <div class="opt right"><span class="k">C</span>Пропустить встречного, потом повернуть<span class="mark" style="color:var(--ok)">Верно</span></div>
+    <div class="opt dim"><span class="k">D</span>Ждать красного сигнала</div>
+    <div style="margin-top:24px">
+      <div class="verdict bad">Неверно</div>
+      <p style="font-size:16px;line-height:1.6;margin-top:8px">При повороте налево вы уступаете встречным, которые едут прямо или направо. Мигание фарами — не разрешение.</p>
+      <div class="facts">
+        <div class="fact"><span class="label">Правило</span><span>п. 13.4<span class="sample">SAMPLE</span></span></div>
+        <div class="fact"><span class="label">Штраф</span><span>5 МРП</span></div>
+        <div class="fact"><span class="label">Риск</span><span>Боковое столкновение</span></div>
+      </div>
+      <button class="btn btn-main btn-full" style="margin-top:24px">Следующий вопрос</button>
+    </div>
+  </main>
+</div>
+
+<!-- ================= 4. PLAY ================= -->
+<div class="frame" id="play">
+  <header class="hdr" data-nav="path"></header>
+  <main class="page">
+    <a href="#" class="sub" style="text-decoration:none;font-size:14px">← Путь / Перекрёстки / Ситуация 1 из 3</a>
+    <div class="play" style="margin-top:18px">
+      <div class="scene" data-scene="play"></div>
+      <aside>
+        <div class="label">Реальное место · Алматы</div>
+        <h1 style="font-size:24px;font-weight:700;margin:8px 0 8px;letter-spacing:-.3px">Левый поворот на зелёный</h1>
+        <p style="font-size:15px;line-height:1.55;color:var(--ink-2)">Вы — жёлтая машина <b>A</b>. Нажмите на машины в том порядке, в котором они проедут перекрёсток.</p>
+        <div class="label" style="margin-top:22px">Ваш порядок</div>
+        <div class="seq"><span class="f">B</span><span></span></div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:8px">
+          <button class="btn btn-line">Отменить</button>
+          <button class="btn btn-accent">Проверить</button>
+        </div>
+        <div class="map" style="margin-top:28px" data-map></div>
+        <p style="font-size:13px;color:var(--muted);margin-top:8px">пр. Абая × пр. Достык, Алматы</p>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<!-- ================= 5. FAIL ================= -->
+<div class="frame" id="fail">
+  <header class="hdr" data-nav="path"></header>
+  <main class="page">
+    <a href="#" class="sub" style="text-decoration:none;font-size:14px">← Путь / Перекрёстки / Ситуация 1 из 3</a>
+    <div class="play" style="margin-top:18px">
+      <div class="scene" data-scene="crash"></div>
+      <aside>
+        <div class="verdict bad">Столкновение</div>
+        <p style="font-size:16px;line-height:1.6;margin-top:10px">Вы повернули первым, а машина <b>B</b> ехала прямо навстречу. При повороте налево её нужно пропустить — даже на зелёный.</p>
+        <div class="facts">
+          <div class="fact"><span class="label">Правило</span><span>п. 13.4<span class="sample">SAMPLE</span></span></div>
+          <div class="fact"><span class="label">Штраф</span><span>5 МРП</span></div>
+          <div class="fact"><span class="label">Риск</span><span>Боковой удар на скорости встречной машины</span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px">
+          <button class="btn btn-main">Ещё раз</button>
+          <button class="btn btn-line">Дальше</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<!-- ================= 6. WIN ================= -->
+<div class="frame" id="win">
+  <header class="hdr" data-nav="path"></header>
+  <main class="page">
+    <a href="#" class="sub" style="text-decoration:none;font-size:14px">← Путь / Перекрёстки / Ситуация 1 из 3</a>
+    <div class="play" style="margin-top:18px">
+      <div class="scene" data-scene="win"></div>
+      <aside>
+        <div class="verdict ok">Верно</div>
+        <p style="font-size:16px;line-height:1.6;margin-top:10px">Сначала проезжает встречная <b>B</b>, затем вы поворачиваете налево.</p>
+        <div class="box" style="margin-top:18px;padding:16px">
+          <div style="display:flex;justify-content:space-between;font-size:14px"><span>Перекрёстки</span><span class="num"><span style="color:var(--muted)">20% →</span> <b>28%</b></span></div>
+          <div class="bar" style="margin-top:10px"><i style="width:28%"></i></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><span class="label">Правило</span><span>п. 13.4<span class="sample">SAMPLE</span></span></div>
+        </div>
+        <button class="btn btn-main btn-full" style="margin-top:22px">Следующая ситуация</button>
+        <p style="font-size:13px;color:var(--muted);margin-top:10px;text-align:center">Шаг отмечен на пути ✓</p>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<!-- ================= 7. LIST ================= -->
+<div class="frame" id="list">
+  <header class="hdr" data-nav="list"></header>
+  <main class="page">
+    <h1 class="h1">Все ситуации</h1>
+    <p class="sub">5 ситуаций · 2 реальных перекрёстка Алматы</p>
+    <div style="margin-top:24px;border-top:1px solid var(--line)" id="rows"></div>
+  </main>
+</div>
+
+<!-- ================= 8. MOBILE ================= -->
+<div class="frame phone" id="mobile">
+  <header class="hdr"><div class="hdr-in"><div class="logo"><i></i>JolReady</div><div class="lang"><button class="on">РУС</button><button>ҚАЗ</button></div></div></header>
+  <main class="page">
+    <div style="display:flex;align-items:baseline;justify-content:space-between">
+      <h1 class="h1" style="font-size:22px">Твой путь</h1><span class="num" style="font-weight:700;font-size:22px">34%</span>
+    </div>
+    <div class="bar" style="margin-top:10px"><i style="width:34%"></i></div>
+    <div class="path">
+      <div class="stage done"><div class="stage-dot" data-ck></div><div class="stage-h"><b>Дорожные знаки</b><span class="pct">80%</span></div></div>
+      <div class="stage now"><div class="stage-dot">2</div><div class="stage-h"><b>Перекрёстки</b><span class="pct">20%</span></div>
+        <div class="steps">
+          <div class="step ok"><span class="st" data-ck-s></span>Урок</div>
+          <div class="step ok"><span class="st" data-ck-s></span>Тест<span class="meta">2/5</span></div>
+          <div class="step cur"><span class="st"></span><b>Левый поворот</b><span class="real">Алматы</span></div>
+          <div class="step"><span class="st"></span>Т-образный</div>
+        </div>
+        <button class="btn btn-accent btn-full" style="margin-top:12px">Продолжить</button>
+      </div>
+      <div class="stage later"><div class="stage-dot">3</div><div class="stage-h"><b>Обгон и полосы</b><span class="pct">40%</span></div></div>
+      <div class="stage later"><div class="stage-dot">4</div><div class="stage-h"><b>Пешеходы</b><span class="pct">0%</span></div></div>
+    </div>
+  </main>
+</div>
+
+<!-- ================= 9. STYLE ================= -->
+<div class="frame" id="style">
+  <main class="page">
+    <h1 class="h1">Стиль v2 — минимализм</h1>
+    <p class="sub">Правила для Claude Code. Всё, чего здесь нет, — не добавлять.</p>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:24px;font-size:12px;font-weight:600">
+      <div><div style="height:56px;background:#141414;border-radius:8px"></div>Ink #141414</div>
+      <div><div style="height:56px;background:#7A7A7A;border-radius:8px"></div>Muted #7A7A7A</div>
+      <div><div style="height:56px;border:1px solid #E6E6E3;border-radius:8px"></div>Line #E6E6E3</div>
+      <div><div style="height:56px;background:#F2B705;border-radius:8px"></div>Accent #F2B705</div>
+      <div><div style="height:56px;background:#2F8F55;border-radius:8px"></div>Ok #2F8F55</div>
+      <div><div style="height:56px;background:#C9423F;border-radius:8px"></div>Bad #C9423F</div>
+    </div>
+    <div class="box" style="margin-top:24px;font-size:15px;line-height:1.9">
+      1. Белый фон. Границы 1px #E6E6E3 вместо теней. Никаких градиентов и теней.<br>
+      2. Один радиус — 8px. Никаких «пилюль» и цветных плашек под иконками.<br>
+      3. Жёлтый — только: текущий шаг на пути, кнопка «Проверить»/«Продолжить», машина игрока.<br>
+      4. Зелёный/красный — только для верно/неверно и процентов по темам.<br>
+      5. Без эмодзи и декоративных иконок. Текст и цифры делают работу.<br>
+      6. Шрифт системный. Заголовок 28/700, текст 15–17/400, подписи 12 заглавными.<br>
+      7. Главная = путь (roadmap): этапы-темы, внутри шаги Урок → Тест → Ситуации. Статусы: пройдено / сейчас / впереди.<br>
+      8. Траектории в сцене — только после ответа.
+    </div>
+    <div style="display:flex;gap:10px;margin-top:20px"><button class="btn btn-main">Основная</button><button class="btn btn-accent">Проверить</button><button class="btn btn-line">Вторичная</button></div>
+  </main>
+</div>
+
+<script>
+const ck=c=>`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+document.querySelectorAll('[data-ck]').forEach(e=>e.innerHTML=ck('#fff'));
+document.querySelectorAll('[data-ck-s]').forEach(e=>e.innerHTML=`<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`);
+
+document.querySelectorAll('[data-nav]').forEach(h=>{const a=h.dataset.nav;
+  h.innerHTML=`<div class="hdr-in"><div class="logo"><i></i>JolReady KZ</div>
+  <nav class="nav"><a href="#" class="${a==='path'?'on':''}">Путь</a><a href="#" class="${a==='list'?'on':''}">Все ситуации</a></nav>
+  <div class="lang"><button class="on">РУС</button><button>ҚАЗ</button></div></div>`});
+
+/* ---- flat scene renderer ---- */
+function car(x,y,rot,fill,label,o={}){
+  const txt=fill==='#F2B705'?'#141414':'#fff';
+  return `<g transform="translate(${x} ${y}) rotate(${rot})">
+   ${o.sel?'<rect x="-17" y="-25" width="34" height="50" rx="6" fill="none" stroke="#141414" stroke-width="2" stroke-dasharray="4 3"/>':''}
+   <rect x="-12" y="-20" width="24" height="40" rx="4" fill="${fill}"/>
+   <rect x="-8" y="-14" width="16" height="6" rx="1" fill="rgba(255,255,255,.45)"/>
+   <g transform="rotate(${-rot})"><text y="5" font-size="13" font-weight="700" text-anchor="middle" fill="${txt}" font-family="Inter,Segoe UI,Arial">${label}</text>
+   ${o.n?`<g transform="translate(19 -21)"><rect x="-9" y="-9" width="18" height="18" rx="4" fill="#141414"/><text y="4" font-size="11" font-weight="700" text-anchor="middle" fill="#fff" font-family="Arial">${o.n}</text></g>`:''}</g></g>`;
+}
+function tl(x,y,s){const c={r:'#C9423F',g:'#2F8F55'};return `<g transform="translate(${x} ${y})"><rect x="-6" y="-15" width="12" height="30" rx="3" fill="#141414"/><circle cy="-7" r="3.5" fill="${s==='r'?c.r:'#444'}"/><circle cy="7" r="3.5" fill="${s==='g'?c.g:'#444'}"/></g>`}
+function scene(k){
+  const W=400,R=120,L=140,E=260,T=k==='T'||k==='tT';
+  let s=`<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="400" fill="#F5F5F2"/>`;
+  s+=`<rect x="${L}" y="${T?L:0}" width="${R}" height="${T?W-L:W}" fill="#5B5B58"/><rect x="0" y="${L}" width="${W}" height="${R}" fill="#5B5B58"/>`;
+  s+=`<g stroke="#fff" stroke-width="2" stroke-dasharray="14 10" opacity=".9">${T?'':`<line x1="200" y1="0" x2="200" y2="${L-16}"/>`}<line x1="200" y1="${E+16}" x2="200" y2="400"/><line x1="0" y1="200" x2="${L-16}" y2="200"/><line x1="${E+16}" y1="200" x2="400" y2="200"/></g>`;
+  s+=`<g fill="#fff" opacity=".9">`;for(let i=0;i<6;i++){s+=`<rect x="${L+7+i*19}" y="${E+3}" width="9" height="12"/>`;if(!T)s+=`<rect x="${L+7+i*19}" y="${L-15}" width="9" height="12"/>`;s+=`<rect x="${L-15}" y="${L+7+i*19}" width="12" height="9"/><rect x="${E+3}" y="${L+7+i*19}" width="12" height="9"/>`}s+=`</g>`;
+  if(T){
+    s+=`<g transform="translate(${E+26} ${E+26})"><rect x="-11" y="-11" width="22" height="22" transform="rotate(45)" fill="#fff" stroke="#141414" stroke-width="1.5"/><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" fill="#F2B705"/></g>`;
+    s+=`<g transform="translate(${L-26} ${E+26})"><polygon points="-12,-9 12,-9 0,12" fill="#fff" stroke="#C9423F" stroke-width="3.5" stroke-linejoin="round"/></g>`;
+    s+=car(230,E+55,0,'#F2B705','A')+car(60,230,90,'#555','B');
+    return s+'</svg>';
+  }
+  s+=tl(L-20,E+28,'g')+tl(E+20,L-28,'g')+tl(L-28,L-20,'r')+tl(E+28,E+20,'r');
+  if(k==='play'){s+=car(170,L-52,180,'#555','B',{n:1})+car(230,E+52,0,'#F2B705','A',{sel:1})+car(60,230,90,'#999','C');}
+  if(k==='crash'){
+    s+=`<path d="M230 ${E} Q230 190 ${L} 170" fill="none" stroke="#141414" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M170 ${L} L170 ${E}" fill="none" stroke="#141414" stroke-width="2.5" stroke-dasharray="6 6" opacity=".5"/>`;
+    s+=`<circle cx="180" cy="203" r="34" fill="none" stroke="#C9423F" stroke-width="3"/>`;
+    s+=car(170,182,180,'#555','B')+car(194,222,-55,'#F2B705','A');
+  }
+  if(k==='win'){
+    s+=`<path d="M170 ${L-30} L170 400" fill="none" stroke="#2F8F55" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M230 ${E+30} Q230 190 ${L-40} 170" fill="none" stroke="#2F8F55" stroke-width="2.5" stroke-dasharray="6 6"/>`;
+    s+=car(170,E+70,180,'#555','B',{n:1})+car(L-20,170,-90,'#F2B705','A',{n:2});
+  }
+  if(k==='t1')s+=car(170,L-52,180,'#555','B')+car(230,E+52,0,'#F2B705','A');
+  if(k==='t2')s+=car(230,E+52,0,'#F2B705','A')+`<rect x="${L}" y="${L-56}" width="60" height="40" fill="#F2B705" opacity=".35"/>`;
+  if(k==='t3')s+=car(230,E+52,0,'#F2B705','A')+car(60,230,90,'#555','B')+car(340,170,-90,'#999','C');
+  return s+'</svg>';
+}
+document.querySelectorAll('[data-scene]').forEach(e=>e.innerHTML=scene(e.dataset.scene));
+
+document.querySelectorAll('[data-map]').forEach(e=>e.innerHTML=`<svg viewBox="0 0 340 150" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="340" height="150" fill="#F2F0EA"/>
+ <g fill="#E4E1D8">${Array.from({length:12},(_,i)=>`<rect x="${(i%4)*86+6}" y="${Math.floor(i/4)*52+6}" width="${66+(i%3)*6}" height="38"/>`).join('')}</g>
+ <rect x="0" y="66" width="340" height="14" fill="#fff" stroke="#E8C56A"/><rect x="162" y="0" width="14" height="150" fill="#fff" stroke="#E8C56A"/>
+ <circle cx="169" cy="73" r="7" fill="#141414" stroke="#fff" stroke-width="3"/></svg><small>© OpenStreetMap contributors</small>`);
+
+const rows=[['t1','Левый поворот на зелёный','пр. Абая × пр. Достык','Порядок проезда','Не пройдено',1],
+ ['t2','Направо на красный?','ул. Толе би × ул. Желтоксан','Стоп или ехать','Пройдено',1],
+ ['T','Т-образный перекрёсток с главной','Перекрёстки','Порядок проезда','Не пройдено',0],
+ ['t2','Готовимся к левому повороту','Обгон и полосы','Выбор полосы','Не пройдено',0],
+ ['t3','Сосед остановился перед переходом','Пешеходы','Стоп или ехать','Не пройдено',0]];
+document.getElementById('rows').innerHTML=rows.map(r=>`<div class="row"><div class="th">${scene(r[0])}</div>
+ <div><b>${r[1]}</b>${r[5]?'<span class="real">Алматы</span>':''}<div style="font-size:13px;color:var(--muted);margin-top:3px">${r[2]}</div></div>
+ <span style="color:var(--muted);font-size:14px">${r[3]}</span><span style="font-size:14px;${r[4]==='Пройдено'?'color:var(--ok);font-weight:600':'color:var(--muted)'}">${r[4]}</span><span>→</span></div>`).join('');
+
+document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#sw button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.frame').forEach(f=>f.classList.toggle('on',f.id===b.dataset.f));scrollTo(0,0)});
+</script>
+</body>
+</html>

@@ -207,11 +207,7 @@ SVGs are needed. Later a designer can improve visuals inside the renderer withou
 - Real data must be droppable into `src/data/*.json` with **no code changes**.
 
 ## Design
-- Colours: asphalt `#1F2933` (primary dark), road yellow `#F2B705` (accent), green `#2E9E5B`
-  (correct), red `#D64545` (wrong), light grey `#F3F5F7` (cards), white background.
-- Font: system sans (Inter if available). Big readable text; buttons ≥ 44px tall.
-- Mobile-first: must look good at 375px width and on a laptop.
-- Simple, clean, card-based UI. Rounded cards, no clutter.
+Follow design/jolready-design-v2.html and its rules on screen 9
 
 ## Coding conventions
 - TypeScript strict. Shared types only in `types.ts`.
@@ -224,10 +220,10 @@ SVGs are needed. Later a designer can improve visuals inside the renderer withou
 
 ## Build order (follow this; check off as done)
 **Day 1**
-- [ ] Vite + React + TS + Tailwind + Router setup, layout, header with language switch
-- [ ] `types.ts`, sample data files, i18n hook, storage
-- [ ] SceneRenderer (cross layout first), cars, signs
-- [ ] ScenarioPlayer for `order` type + checking + FeedbackPanel (no animation yet)
+- [x] Vite + React + TS + Tailwind + Router setup, layout, header with language switch
+- [x] `types.ts`, sample data files, i18n hook, storage
+- [x] SceneRenderer (cross layout first), cars, signs  *(T and straight already render too)*
+- [x] ScenarioPlayer for `order` type + checking + FeedbackPanel (no animation yet)
 
 **Day 2**
 - [ ] Animations (correct pass + collision)
