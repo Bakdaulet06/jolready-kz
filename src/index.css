@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-asphalt: #1f2933;
+  --color-road: #f2b705;
+  --color-ok: #2e9e5b;
+  --color-bad: #d64545;
+  --color-card: #f3f5f7;
+
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  font-size: 17px;
+}
+
+body {
+  @apply bg-white text-asphalt antialiased;
+}
