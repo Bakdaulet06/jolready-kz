@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { C, carPosition, carRoute, exitSide, heading, laneOffset, queueIndexes, rightOf, roadWidth } from "./geometry.ts";
+import { C, carPosition, carRoute, exitSide, heading, laneOffset, laneStrip, queueIndexes, rightOf, roadWidth } from "./geometry.ts";
 import { scenarios } from "../../data/index.ts";
 
 describe("scene geometry", () => {
@@ -29,6 +29,20 @@ describe("scene geometry", () => {
     expect(laneOffset(two, 1)).toBe(30);
     expect(roadWidth(six)).toBe(216);
     expect(laneOffset(six, 3)).toBe(90);
+  });
+
+  it("puts lane strips ahead of the player, left to right, one lane wide", () => {
+    const scene = scenarios.find((s) => s.id === "s2-left-lane")!.scene;
+    const player = scene.cars.find((c) => c.isPlayer)!;
+    const pos = carPosition(scene, player, 0);
+    const strips = [1, 2, 3].map((k) => laneStrip(scene, player, k));
+    // Left to right for a northbound car, starting right of the centre line.
+    expect(strips[0].x).toBeGreaterThanOrEqual(C);
+    expect(strips[1].x).toBeGreaterThan(strips[0].x);
+    expect(strips[2].x).toBeGreaterThan(strips[1].x);
+    // Ahead of the car (above it) and roughly one lane (36) wide.
+    expect(strips[0].y + strips[0].height).toBeLessThan(pos.y);
+    expect(strips[0].width).toBeCloseTo(32);
   });
 
   it("queues cars in the same lane behind each other", () => {

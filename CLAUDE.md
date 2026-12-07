@@ -242,9 +242,9 @@ The approved design is `design/jolready-design-v2.html` (minimal style).
 
 **Day 2**
 - [ ] Animations (correct pass + collision)
-- [ ] `lane` and `stopgo` types, T and straight layouts
-- [ ] Real scenario layout + MiniMap
-- [ ] Topics, Lesson and Quiz pages with explanations + fine + risk
+- [x] `lane` and `stopgo` types, T and straight layouts
+- [x] Real scenario layout + MiniMap
+- [x] Topics, Lesson and Quiz pages with explanations + fine + risk
 
 **Day 3**
 - [x] Readiness logic + tests, Dashboard (score, bars, Review next, Reset progress)  *(Dashboard = roadmap Home)*

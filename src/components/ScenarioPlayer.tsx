@@ -6,7 +6,9 @@ import { checkScenarioAnswer } from "../logic/checkAnswer.ts";
 import SceneRenderer from "./scene/SceneRenderer.tsx";
 import FeedbackPanel from "./FeedbackPanel.tsx";
 import SampleBadge from "./SampleBadge.tsx";
-import Button from "./ui/Button.tsx";
+import OrderControls from "./OrderControls.tsx";
+import LaneControls from "./LaneControls.tsx";
+import StopGoControls from "./StopGoControls.tsx";
 
 // Leaflet is only needed on real-place scenarios: load it on demand.
 const MiniMap = lazy(() => import("./MiniMap.tsx"));
@@ -26,17 +28,19 @@ type Props = {
 export default function ScenarioPlayer({ scenario, onNext }: Props) {
   const { t, pick } = useT();
   const { recordAttempt } = useProgress();
-  const [picked, setPicked] = useState<string[]>([]);
+  const [picked, setPicked] = useState<string[]>([]); // order
+  const [lane, setLane] = useState<string | null>(null); // lane
   const [result, setResult] = useState<boolean | null>(null);
   const triedBefore = useRef(false);
 
-  const { scene, real } = scenario;
+  const { scene, real, answer } = scenario;
   const done = result !== null;
   const player = scene.cars.find((c) => c.isPlayer);
   const labelOf = (id: string) => scene.cars.find((c) => c.id === id)?.label ?? id;
+  const laneLabel = (id: string) => pick(scene.lanes?.find((l) => l.id === id)?.label) || id;
 
   const submit = (given: ScenarioAnswer) => {
-    const correct = checkScenarioAnswer(scenario.answer, given);
+    const correct = checkScenarioAnswer(answer, given);
     setResult(correct);
     recordAttempt({
       itemId: scenario.id,
@@ -50,14 +54,20 @@ export default function ScenarioPlayer({ scenario, onNext }: Props) {
 
   const retry = () => {
     setPicked([]);
+    setLane(null);
     setResult(null);
   };
 
-  // ---- order ----
-  const isOrder = scenario.type === "order";
   const tapCar = (id: string) => setPicked((p) => (p.includes(id) ? p : [...p, id]));
-  const badges = Object.fromEntries(picked.map((id, i) => [id, i + 1]));
-  const allPicked = picked.length === scene.cars.length;
+  const outcome = done ? (result ? "ok" : "bad") : undefined;
+
+  // What to say under "Неверно": the right answer, in the scenario's own terms.
+  const rightAnswer =
+    answer.type === "order"
+      ? answer.order.map(labelOf).join(" → ")
+      : answer.type === "lane"
+        ? laneLabel(answer.laneId)
+        : t(`scenario.${answer.action}`);
 
   return (
     <div className="grid gap-x-8 gap-y-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_1fr] items-start">
@@ -80,44 +90,40 @@ export default function ScenarioPlayer({ scenario, onNext }: Props) {
         <SceneRenderer
           scene={scene}
           label={pick(scenario.prompt)}
-          badges={isOrder ? badges : undefined}
-          routes={done ? (result ? "ok" : "bad") : "hidden"}
-          onCarClick={isOrder && !done ? tapCar : undefined}
+          badges={scenario.type === "order" ? Object.fromEntries(picked.map((id, i) => [id, i + 1])) : undefined}
+          routes={outcome ?? "hidden"}
+          onCarClick={scenario.type === "order" && !done ? tapCar : undefined}
+          laneSelect={
+            scenario.type === "lane"
+              ? {
+                  selectedId: lane ?? undefined,
+                  correctId: answer.type === "lane" ? answer.laneId : undefined,
+                  result: outcome,
+                  onSelect: done ? undefined : setLane,
+                }
+              : undefined
+          }
         />
       </div>
 
       <div className={done ? "lg:col-start-2 lg:row-start-1 lg:row-span-2" : "lg:col-start-2 lg:row-start-2"}>
-        {isOrder && !done && (
-          <>
-            <p className="label">{t("scenario.yourOrder")}</p>
-            <div className="flex gap-2 mt-2.5 mb-[18px]" aria-live="polite">
-              {scene.cars.map((_, i) => {
-                const id = picked[i];
-                return (
-                  <span
-                    key={i}
-                    className={`w-[34px] h-[34px] grid place-items-center rounded-[6px] font-bold border ${
-                      id ? "bg-ink text-white border-ink" : "border-line"
-                    }`}
-                  >
-                    {id ? labelOf(id) : ""}
-                  </span>
-                );
-              })}
-            </div>
-            <div className="grid grid-cols-[auto_1fr] gap-2">
-              <Button variant="line" onClick={() => setPicked((p) => p.slice(0, -1))} disabled={picked.length === 0}>
-                {t("scenario.undo")}
-              </Button>
-              <Button variant="accent" onClick={() => submit({ type: "order", order: picked })} disabled={!allPicked}>
-                {t("scenario.check")}
-              </Button>
-            </div>
-          </>
+        {!done && scenario.type === "order" && (
+          <OrderControls
+            slots={scene.cars.length}
+            pickedLabels={picked.map(labelOf)}
+            onUndo={() => setPicked((p) => p.slice(0, -1))}
+            onCheck={() => submit({ type: "order", order: picked })}
+          />
         )}
-
-        {/* lane and stopgo interactions arrive in the next step */}
-        {!isOrder && !done && <p className="sub">{t("scenario.typeNotReady")}</p>}
+        {!done && scenario.type === "lane" && (
+          <LaneControls
+            lanes={scene.lanes ?? []}
+            selectedId={lane}
+            onSelect={setLane}
+            onCheck={() => lane && submit({ type: "lane", laneId: lane })}
+          />
+        )}
+        {!done && scenario.type === "stopgo" && <StopGoControls onAnswer={(action) => submit({ type: "stopgo", action })} />}
 
         {real && !done && (
           <div className="mt-7">
@@ -138,9 +144,9 @@ export default function ScenarioPlayer({ scenario, onNext }: Props) {
             onRetry={retry}
             onNext={onNext}
           >
-            {!result && scenario.answer.type === "order" && (
+            {!result && (
               <p className="mt-2 text-[15px]">
-                {t("scenario.correctOrder")}: <b>{scenario.answer.order.map(labelOf).join(" → ")}</b>
+                {t(`scenario.rightAnswer.${answer.type}`)}: <b>{rightAnswer}</b>
               </p>
             )}
           </FeedbackPanel>

@@ -15,6 +15,7 @@ import {
   carRoute,
   heading,
   laneOffset,
+  laneStrip,
   laneWidth,
   lanesPerDir,
   queueIndexes,
@@ -36,6 +37,15 @@ const COLORS = {
 /** Routes stay hidden until the user has answered (design rule 8). */
 export type RouteMode = "hidden" | "ok" | "bad";
 
+/** Lane picking for "lane" scenarios. Lane ids map left to right onto lanes 1, 2, 3… of the player's direction. */
+export type LaneSelect = {
+  selectedId?: string;
+  /** After answering: the right lane, outlined in green. */
+  correctId?: string;
+  result?: "ok" | "bad";
+  onSelect?: (laneId: string) => void;
+};
+
 type Props = {
   scene: Scene;
   /** Accessible name for the whole picture (usually the scenario prompt). Empty = decorative. */
@@ -45,12 +55,15 @@ type Props = {
   routes?: RouteMode;
   /** When set, cars become buttons. */
   onCarClick?: (carId: string) => void;
+  /** When set (and the scene has lanes), lane strips are drawn and can be picked. */
+  laneSelect?: LaneSelect;
 };
 
 const line = (a: Vec, b: Vec) => ({ x1: a.x, y1: a.y, x2: b.x, y2: b.y });
 
-export default function SceneRenderer({ scene, label, badges, routes = "hidden", onCarClick }: Props) {
-  const { t } = useT();
+export default function SceneRenderer({ scene, label, badges, routes = "hidden", onCarClick, laneSelect }: Props) {
+  const { t, pick } = useT();
+  const player = scene.cars.find((c) => c.isPlayer);
   const sides = approaches(scene);
   const queues = queueIndexes(scene.cars);
   const lightAt = (side: Side) => scene.light?.find((l) => l.at === side);
@@ -117,6 +130,53 @@ export default function SceneRenderer({ scene, label, badges, routes = "hidden",
           </g>
         );
       })}
+
+      {/* Selectable lanes ("lane" scenarios) */}
+      {laneSelect &&
+        player &&
+        scene.lanes?.map((lane, i) => {
+          const r = laneStrip(scene, player, i + 1);
+          const selected = laneSelect.selectedId === lane.id;
+          const fill =
+            selected && laneSelect.result === "ok"
+              ? "fill-ok/50"
+              : selected && laneSelect.result === "bad"
+                ? "fill-bad/50"
+                : selected
+                  ? "fill-accent/45"
+                  : laneSelect.onSelect
+                    ? "fill-white/10 hover:fill-white/25"
+                    : "fill-transparent";
+          const select = laneSelect.onSelect;
+          return (
+            <g key={`lane-${lane.id}`}>
+              <rect
+                {...r}
+                rx={4}
+                className={`${fill} ${select ? "cursor-pointer outline-none focus-visible:stroke-white" : ""}`}
+                strokeWidth={2}
+                role={select ? "button" : undefined}
+                aria-label={select ? pick(lane.label) : undefined}
+                aria-pressed={select ? selected : undefined}
+                tabIndex={select ? 0 : undefined}
+                onClick={select ? () => select(lane.id) : undefined}
+                onKeyDown={
+                  select
+                    ? (e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          select(lane.id);
+                        }
+                      }
+                    : undefined
+                }
+              />
+              {laneSelect.correctId === lane.id && laneSelect.result === "bad" && (
+                <rect {...r} rx={4} fill="none" stroke={COLORS.ok} strokeWidth={3} strokeDasharray="6 4" pointerEvents="none" />
+              )}
+            </g>
+          );
+        })}
 
       {/* Routes — only after the answer */}
       {routes !== "hidden" &&

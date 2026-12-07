@@ -90,6 +90,27 @@ export function carPosition(scene: Scene, car: SceneCar, queue: number): Vec {
   return approachPoint(scene, car.from, along, laneOffset(roadFor(scene, car.from), car.lane ?? 1));
 }
 
+export type Rect = { x: number; y: number; width: number; height: number };
+
+/**
+ * Clickable area for lane `k` (1 = leftmost) in the direction of `car`: the stretch of road ahead of
+ * the car, out to the edge of the picture. Used by "lane" scenarios.
+ */
+export function laneStrip(scene: Scene, car: SceneCar, k: number): Rect {
+  const road = roadFor(scene, car.from);
+  const lw = laneWidth(road);
+  const centre = laneOffset(road, k);
+  const near = stopDistance(scene, car.from) + 4 - 8; // just in front of the car's bumper
+  const a = approachPoint(scene, car.from, near, centre - lw / 2 + 2);
+  const b = approachPoint(scene, car.from, -SIZE, centre + lw / 2 - 2);
+  return {
+    x: Math.min(a.x, b.x),
+    y: Math.min(a.y, b.y),
+    width: Math.abs(a.x - b.x),
+    height: Math.abs(a.y - b.y),
+  };
+}
+
 /** Number of cars ahead of each car in its own lane, in the order they appear in the data. */
 export function queueIndexes(cars: SceneCar[]): Record<string, number> {
   const seen: Record<string, number> = {};

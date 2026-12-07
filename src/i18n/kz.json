@@ -107,11 +107,17 @@
     "yourOrder": "Сіздің ретіңіз",
     "yourCar": "Сіз — сары {label} көлігісіз.",
     "carLabel": "{label} көлігі",
-    "correctOrder": "Дұрыс реті",
-    "typeNotReady": "Тапсырманың бұл түрі жақында қосылады",
     "crumb": "{t} ішінен {n}-жағдаят",
     "mapLabel": "Карта: {place}",
-    "mapCaption": "{place}, Алматы"
+    "mapCaption": "{place}, Алматы",
+    "chooseLane": "Жолақты таңдаңыз",
+    "stop": "Тоқтау",
+    "go": "Жүру",
+    "rightAnswer": {
+      "order": "Дұрыс реті",
+      "lane": "Дұрыс жолақ",
+      "stopgo": "Дұрыс жауап"
+    }
   },
   "feedback": {
     "correct": "Дұрыс",
