@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { C, carPosition, carRoute, exitSide, heading, queueIndexes, rightOf } from "./geometry.ts";
+import { C, carPosition, carRoute, exitSide, heading, laneOffset, queueIndexes, rightOf, roadWidth } from "./geometry.ts";
 import { scenarios } from "../../data/index.ts";
 
 describe("scene geometry", () => {
@@ -20,6 +20,15 @@ describe("scene geometry", () => {
     const route = carRoute(scene, a, carPosition(scene, a, 0));
     expect(exitSide(route.endHeading)).toBe("W");
     expect(exitSide(carRoute(scene, { ...a, turn: "right" }, carPosition(scene, a, 0)).endHeading)).toBe("E");
+  });
+
+  it("gives two-lane roads 120 units and wider roads 36 per lane", () => {
+    const two = { id: "a", dir: "NS", lanes: 2 } as const;
+    const six = { id: "b", dir: "NS", lanes: 6 } as const;
+    expect(roadWidth(two)).toBe(120);
+    expect(laneOffset(two, 1)).toBe(30);
+    expect(roadWidth(six)).toBe(216);
+    expect(laneOffset(six, 3)).toBe(90);
   });
 
   it("queues cars in the same lane behind each other", () => {

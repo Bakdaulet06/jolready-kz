@@ -34,6 +34,7 @@ If something here seems needed, stop and ask instead of building it.
 5. Open a Real Almaty scenario (scene + mini-map) → solve it.
 6. Back to Dashboard → readiness has gone up.
 7. Switch language to Kazakh → everything still works.
+8. Home is a roadmap; finishing a step marks it done and moves "current" to the next step.
 
 Also needed: a "Reset progress" button (Dashboard or settings) so the demo can be restarted.
 
@@ -164,7 +165,8 @@ SVGs are needed. Later a designer can improve visuals inside the renderer withou
 - On **correct**: animate cars passing in the correct order → green state → FeedbackPanel in green.
 - FeedbackPanel always shows: explanation, rule article, fine, risk. Buttons: "Try again", "Next".
 - Record each attempt in storage (see below). Only the **first attempt** per session counts toward
-  readiness, so retrying doesn't inflate the score.
+  readiness, so retrying doesn't inflate the score: later attempts are saved with `retry: true`.
+  A correct retry still marks the roadmap step done.
 - Real scenarios: layout is scene on the left, MiniMap on the right (stacked on mobile), with the
   place name as a title and a "Real place · Almaty" tag.
 
@@ -178,9 +180,15 @@ SVGs are needed. Later a designer can improve visuals inside the renderer withou
 - Write tests: empty state, all correct, mixed weights, only last 10 counted.
 
 ## Storage (logic/storage.ts)
-- One key: `jolready:v1` → `{ attempts: Attempt[], lang: "ru" | "kz" }`.
+- One key: `jolready:v1` → `{ attempts: Attempt[], lessonsRead: TopicId[], lang: "ru" | "kz" }`.
+  `Attempt.retry?: boolean` marks non-first tries. Saves without `lessonsRead` still load.
 - Wrap every read/write in try/catch; on bad data, fall back to an empty state.
-- `resetProgress()` clears attempts but keeps the language.
+- `resetProgress()` clears attempts and lessons read but keeps the language.
+
+## Roadmap (logic/roadmap.ts — pure + tested)
+- Lesson step done = topic in `lessonsRead`. Quiz done = every question of the topic answered.
+  Scenario done = any correct attempt (retries included).
+- Current stage = first unfinished topic; current step = its first unfinished step. Nothing is locked.
 
 ## i18n
 - Default language: Russian. Switch in the header, saved in storage.
@@ -207,7 +215,14 @@ SVGs are needed. Later a designer can improve visuals inside the renderer withou
 - Real data must be droppable into `src/data/*.json` with **no code changes**.
 
 ## Design
-Follow design/jolready-design-v2.html and its rules on screen 9
+The approved design is `design/jolready-design-v2.html` (minimal style).
+- Every screen must match it: layout, spacing, colors, typography.
+- Design tokens are the `:root` CSS variables in that file.
+- Follow the 8 rules on its screen 9 ("Стиль"). Do NOT add shadows, gradients,
+  emoji, decorative icons, colored icon tiles or colors not in the design.
+- Home page = roadmap ("Путь"): topic stages, steps Lesson → Quiz → Scenarios,
+  states done / current / upcoming computed from saved progress. Nothing is locked.
+- Scene paths/arrows are shown only AFTER the user answers.
 
 ## Coding conventions
 - TypeScript strict. Shared types only in `types.ts`.
@@ -232,7 +247,7 @@ Follow design/jolready-design-v2.html and its rules on screen 9
 - [ ] Topics, Lesson and Quiz pages with explanations + fine + risk
 
 **Day 3**
-- [ ] Readiness logic + tests, Dashboard (score, bars, Review next, Reset progress)
+- [x] Readiness logic + tests, Dashboard (score, bars, Review next, Reset progress)  *(Dashboard = roadmap Home)*
 - [ ] Full Kazakh/Russian pass over all screens
 - [ ] Mobile layout polish
 

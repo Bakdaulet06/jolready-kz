@@ -14,8 +14,8 @@ export default function Scenario() {
   if (!scenario) {
     return (
       <section>
-        <h1 className="text-2xl font-bold mb-3">{t("scenario.notFound")}</h1>
-        <Link to="/scenarios" className="underline">
+        <h1 className="h1 mb-3">{t("scenario.notFound")}</h1>
+        <Link to="/scenarios" className="sub underline">
           {t("scenario.backToList")}
         </Link>
       </section>
@@ -26,24 +26,24 @@ export default function Scenario() {
   const goNext = () => navigate(next ? `/scenario/${next.id}` : "/scenarios");
 
   return (
-    <section className="grid gap-3">
-      <Link to="/scenarios" className="text-sm underline opacity-70 w-fit">
+    <section>
+      <Link to="/scenarios" className="sub text-sm no-underline hover:text-ink">
         ← {t("scenario.backToList")}
       </Link>
 
-      {/* MiniMap goes next to the scene for real scenarios (Day 2). */}
-      {scenario.real && (
-        <p>
-          <span className="rounded-full bg-road px-2 py-0.5 text-xs font-semibold">{t("scenario.realPlace")}</span>
-          <span className="ml-2 font-semibold">{pick(scenario.real.place)}</span>
-        </p>
-      )}
-
-      <h1 className="text-2xl font-bold">
-        {pick(scenario.title)}
-        <SampleBadge sample={scenario.sample} />
-      </h1>
-      <p className="text-lg">{pick(scenario.prompt)}</p>
+      <div className="mt-[18px] mb-6">
+        {/* MiniMap goes next to the scene for real scenarios (Day 2). */}
+        {scenario.real && (
+          <p className="label">
+            {t("scenario.realPlace")} · {pick(scenario.real.place)}
+          </p>
+        )}
+        <h1 className="text-2xl font-bold tracking-[-0.3px] mt-2">
+          {pick(scenario.title)}
+          <SampleBadge sample={scenario.sample} />
+        </h1>
+        <p className="text-[15px] leading-[1.55] text-ink-2 mt-2">{pick(scenario.prompt)}</p>
+      </div>
 
       <ScenarioPlayer key={scenario.id} scenario={scenario} onNext={goNext} />
     </section>

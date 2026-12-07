@@ -14,9 +14,12 @@ export default function ProgressProvider({ children }: { children: ReactNode }) 
   const value = useMemo<ProgressValue>(
     () => ({
       attempts: state.attempts,
+      lessonsRead: state.lessonsRead,
       lang: state.lang,
       setLang: (lang) => setState((s) => ({ ...s, lang })),
       recordAttempt: (attempt) => setState((s) => ({ ...s, attempts: [...s.attempts, attempt] })),
+      markLessonRead: (topicId) =>
+        setState((s) => (s.lessonsRead.includes(topicId) ? s : { ...s, lessonsRead: [...s.lessonsRead, topicId] })),
       reset: () => setState(resetProgress),
     }),
     [state],

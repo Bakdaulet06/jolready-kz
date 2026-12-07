@@ -1,11 +1,13 @@
 import { createContext, useContext } from "react";
-import type { Attempt, Lang } from "./types.ts";
+import type { Attempt, Lang, TopicId } from "./types.ts";
 
 export type ProgressValue = {
   attempts: Attempt[];
+  lessonsRead: TopicId[];
   lang: Lang;
   setLang: (lang: Lang) => void;
   recordAttempt: (attempt: Attempt) => void;
+  markLessonRead: (topicId: TopicId) => void;
   reset: () => void;
 };
 

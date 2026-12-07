@@ -121,6 +121,8 @@ export type Attempt = {
   topicId: TopicId;
   correct: boolean;
   ts: number;
+  /** true = not the first try in that session. Retries mark steps done but don't count toward readiness. */
+  retry?: boolean;
 };
 
-export type StoredState = { attempts: Attempt[]; lang: Lang };
+export type StoredState = { attempts: Attempt[]; lessonsRead: TopicId[]; lang: Lang };

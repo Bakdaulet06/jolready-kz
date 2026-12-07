@@ -4,12 +4,11 @@ import type { Scene, SceneCar, SceneRoad, Side } from "../../types.ts";
 
 export const SIZE = 400;
 export const C = SIZE / 2;
-export const LANE_W = 28;
-export const CAR_L = 34;
-export const CAR_W = 18;
+export const CAR_L = 40;
+export const CAR_W = 24;
 /** Crosswalk: gap from the junction edge, and depth of the zebra band. */
-export const CROSSWALK_GAP = 6;
-export const CROSSWALK_DEPTH = 18;
+export const CROSSWALK_GAP = 4;
+export const CROSSWALK_DEPTH = 12;
 
 export type Vec = { x: number; y: number };
 
@@ -57,11 +56,13 @@ export function roadFor(scene: Scene, side: Side): SceneRoad | undefined {
   return scene.roads.find((r) => r.dir === dir);
 }
 
-export const roadWidth = (road?: SceneRoad) => (road ? road.lanes * LANE_W : 0);
+/** Two-lane roads are drawn 120 wide (like the design); wider roads get 36 per lane. */
+export const roadWidth = (road?: SceneRoad) => (!road ? 0 : road.lanes <= 2 ? 120 : road.lanes * 36);
+export const laneWidth = (road?: SceneRoad) => (road ? roadWidth(road) / road.lanes : 0);
 export const lanesPerDir = (road?: SceneRoad) => (road ? Math.max(1, Math.floor(road.lanes / 2)) : 1);
 
-/** Centre offset of lane `k` (1 = next to the centre line). */
-export const laneOffset = (k: number) => (k - 0.5) * LANE_W;
+/** Centre offset of lane `k` (1 = next to the centre line) on `road`. */
+export const laneOffset = (road: SceneRoad | undefined, k: number) => (k - 0.5) * laneWidth(road);
 
 /** Distance from the centre to the edge of the junction, for traffic arriving from `side`. */
 export function junctionEdge(scene: Scene, side: Side): number {
@@ -78,15 +79,15 @@ export function approachPoint(scene: Scene, side: Side, along: number, across: n
   return add(add(CENTER, mul(d, -(junctionEdge(scene, side) + along))), mul(rightOf(d), across));
 }
 
-/** Where the stop line sits, measured from the junction edge. */
-export function stopLineDistance(scene: Scene, side: Side): number {
+/** Where cars wait, measured from the junction edge (behind the crosswalk if there is one). */
+export function stopDistance(scene: Scene, side: Side): number {
   return hasCrosswalk(scene, side) ? CROSSWALK_GAP * 2 + CROSSWALK_DEPTH : 4;
 }
 
-/** Position of a car waiting at its stop line. `queue` = how many cars are ahead of it in the same lane. */
+/** Position of a car waiting at the junction. `queue` = how many cars are ahead of it in the same lane. */
 export function carPosition(scene: Scene, car: SceneCar, queue: number): Vec {
-  const along = stopLineDistance(scene, car.from) + 4 + CAR_L / 2 + queue * (CAR_L + 10);
-  return approachPoint(scene, car.from, along, laneOffset(car.lane ?? 1));
+  const along = stopDistance(scene, car.from) + 4 + CAR_L / 2 + queue * (CAR_L + 10);
+  return approachPoint(scene, car.from, along, laneOffset(roadFor(scene, car.from), car.lane ?? 1));
 }
 
 /** Number of cars ahead of each car in its own lane, in the order they appear in the data. */
@@ -111,11 +112,11 @@ export type Route = {
 
 /**
  * The path a car will take. `runOut` is how far past the junction it continues:
- * small for the intent arrow, large (off-screen) for animations.
+ * short for the drawn route, long (off-screen) for animations.
  */
-export function carRoute(scene: Scene, car: SceneCar, start: Vec, runOut = 30): Route {
+export function carRoute(scene: Scene, car: SceneCar, start: Vec, runOut = 40): Route {
   const d = heading(car.from);
-  const across = laneOffset(car.lane ?? 1);
+  const across = laneOffset(roadFor(scene, car.from), car.lane ?? 1);
   const front = add(start, mul(d, CAR_L / 2));
   const fmt = (p: Vec) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
 
@@ -131,7 +132,7 @@ export function carRoute(scene: Scene, car: SceneCar, start: Vec, runOut = 30): 
   const k2 = car.turn === "right" ? lanesPerDir(exitRoad) : 1;
 
   const entry = approachPoint(scene, car.from, 0, across);
-  const exit = add(add(CENTER, mul(d2, junctionEdge(scene, out))), mul(rightOf(d2), laneOffset(k2)));
+  const exit = add(add(CENTER, mul(d2, junctionEdge(scene, out))), mul(rightOf(d2), laneOffset(exitRoad, k2)));
   const control = add(entry, mul(d, dot(sub(exit, entry), d)));
   const end = add(exit, mul(d2, runOut));
 
@@ -140,11 +141,4 @@ export function carRoute(scene: Scene, car: SceneCar, start: Vec, runOut = 30): 
     end,
     endHeading: d2,
   };
-}
-
-/** Triangle points for an arrow head at `tip`, pointing along `d`. */
-export function arrowHead(tip: Vec, d: Vec, size = 7): string {
-  const r = rightOf(d);
-  const pts = [add(tip, mul(d, size)), add(tip, mul(r, size * 0.7)), add(tip, mul(r, -size * 0.7))];
-  return pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
 }

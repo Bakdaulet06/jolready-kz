@@ -23,8 +23,18 @@ describe("parseState", () => {
   });
 
   it("keeps valid attempts and language, drops invalid attempts", () => {
-    const raw = JSON.stringify({ lang: "kz", attempts: [attempt, { itemId: 5 }, { ...attempt, topicId: "x" }] });
-    expect(parseState(raw)).toEqual({ lang: "kz", attempts: [attempt] });
+    const retry = { ...attempt, retry: true };
+    const raw = JSON.stringify({ lang: "kz", attempts: [attempt, retry, { itemId: 5 }, { ...attempt, topicId: "x" }, { ...attempt, retry: "y" }] });
+    expect(parseState(raw)).toEqual({ lang: "kz", attempts: [attempt, retry], lessonsRead: [] });
+  });
+
+  it("loads lessonsRead, dropping unknown topics and duplicates", () => {
+    const raw = JSON.stringify({ lang: "ru", attempts: [], lessonsRead: ["signs", "nope", "signs", "pedestrians"] });
+    expect(parseState(raw).lessonsRead).toEqual(["signs", "pedestrians"]);
+  });
+
+  it("still loads saves from before lessonsRead existed", () => {
+    expect(parseState(JSON.stringify({ lang: "kz", attempts: [attempt] }))).toEqual({ lang: "kz", attempts: [attempt], lessonsRead: [] });
   });
 });
 
@@ -32,9 +42,10 @@ describe("load/save", () => {
   it("round-trips through localStorage under one key", () => {
     const storage = fakeStorage();
     vi.stubGlobal("localStorage", storage);
-    saveState({ lang: "kz", attempts: [attempt] });
+    const state = { lang: "kz" as const, attempts: [attempt], lessonsRead: ["signs" as const] };
+    saveState(state);
     expect(storage.getItem(STORAGE_KEY)).not.toBeNull();
-    expect(loadState()).toEqual({ lang: "kz", attempts: [attempt] });
+    expect(loadState()).toEqual(state);
   });
 
   it("falls back to an empty state when storage throws", () => {
@@ -52,7 +63,7 @@ describe("load/save", () => {
 });
 
 describe("resetProgress", () => {
-  it("clears attempts but keeps the language", () => {
-    expect(resetProgress({ lang: "kz", attempts: [attempt] })).toEqual({ lang: "kz", attempts: [] });
+  it("clears attempts and lessons read but keeps the language", () => {
+    expect(resetProgress({ lang: "kz", attempts: [attempt], lessonsRead: ["signs"] })).toEqual(emptyState("kz"));
   });
 });

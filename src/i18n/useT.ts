@@ -26,12 +26,23 @@ export function pickL10n(field: L10n | undefined, lang: Lang): string {
   return field[lang] || field.ru;
 }
 
+const PLURAL_RULES: Record<Lang, Intl.PluralRules> = {
+  ru: new Intl.PluralRules("ru"),
+  kz: new Intl.PluralRules("kk"),
+};
+
+/** Picks `base.one|few|many|other` for the number `n` and fills in {n}. */
+export function translatePlural(dict: Dict, lang: Lang, base: string, n: number): string {
+  return translate(dict, `${base}.${PLURAL_RULES[lang].select(n)}`, { n });
+}
+
 export function useT() {
   const { lang } = useProgress();
   return useMemo(
     () => ({
       lang,
       t: (key: string, vars?: Vars) => translate(DICTS[lang], key, vars),
+      plural: (base: string, n: number) => translatePlural(DICTS[lang], lang, base, n),
       pick: (field: L10n | undefined) => pickL10n(field, lang),
     }),
     [lang],

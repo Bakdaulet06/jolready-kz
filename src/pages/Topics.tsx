@@ -3,23 +3,24 @@ import { topics } from "../data/index.ts";
 import { useT } from "../i18n/useT.ts";
 import SampleBadge from "../components/SampleBadge.tsx";
 
+// Not in the main nav any more (the roadmap on "Путь" covers topics), but kept as a plain list.
 export default function Topics() {
   const { t, pick } = useT();
   return (
     <section>
-      <h1 className="text-2xl font-bold mb-4">{t("topics.title")}</h1>
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <h1 className="h1">{t("topics.title")}</h1>
+      <ul className="mt-6 border-t border-line">
         {topics.map((topic) => (
           <li key={topic.id}>
             <Link
               to={`/lesson/${topic.id}`}
-              className="flex items-center rounded-2xl bg-card p-4 min-h-11 hover:ring-2 hover:ring-road"
+              className="flex items-center justify-between py-3.5 border-b border-line text-[15px] hover:bg-soft"
             >
-              <span className="mr-3 text-xl" aria-hidden>
-                {topic.icon}
+              <span>
+                <b>{pick(topic.title)}</b>
+                <SampleBadge sample={topic.sample} />
               </span>
-              {pick(topic.title)}
-              <SampleBadge sample={topic.sample} />
+              <span aria-hidden>→</span>
             </Link>
           </li>
         ))}

@@ -3,9 +3,8 @@
     "name": "JolReady KZ"
   },
   "nav": {
-    "dashboard": "Главная",
-    "topics": "Темы",
-    "scenarios": "Ситуации"
+    "path": "Путь",
+    "allScenarios": "Все ситуации"
   },
   "lang": {
     "label": "Язык",
@@ -17,7 +16,49 @@
     "comingSoon": "Раздел в разработке"
   },
   "dashboard": {
-    "title": "Готовность к экзамену"
+    "title": "Твой путь к экзамену",
+    "titleShort": "Твой путь",
+    "sub": "В каждой теме: урок, тест и ситуации на дороге.",
+    "continue": "Продолжить"
+  },
+  "stage": {
+    "done": "пройдено",
+    "current": "сейчас",
+    "later": "впереди",
+    "summaryDone": "Урок · Тест {c}/{t} · Ситуации {s}/{st} — пройдено",
+    "summaryTodo": "Урок · Тест · {scenarios}"
+  },
+  "step": {
+    "lesson": "Урок: {title}",
+    "minutes": "{n} мин",
+    "quiz": "Тест",
+    "quizScore": "{c} / {t} верно",
+    "quizCount": "{n} вопросов",
+    "scenario": "Ситуация: {title}",
+    "start": "Начать →"
+  },
+  "scenariosCount": {
+    "one": "{n} ситуация",
+    "few": "{n} ситуации",
+    "many": "{n} ситуаций",
+    "other": "{n} ситуации"
+  },
+  "readiness": {
+    "title": "Готовность к экзамену",
+    "hint": "Нужно {n}%, чтобы считать себя готовым.",
+    "byTopic": "По темам"
+  },
+  "review": {
+    "title": "Повторить",
+    "mistakes": "ошибок в последних ответах: {n}",
+    "notStarted": "ещё не начато",
+    "lesson": "Повторить урок →"
+  },
+  "reset": {
+    "button": "Сбросить прогресс"
+  },
+  "footer": {
+    "text": "JolReady KZ · Карта © OpenStreetMap contributors"
   },
   "topics": {
     "title": "Темы"
@@ -29,28 +70,38 @@
     "title": "Тест"
   },
   "scenarios": {
-    "title": "Дорожные ситуации",
-    "realTag": "Алматы"
+    "title": "Все ситуации",
+    "sub": "Ситуаций: {n} · реальных перекрёстков Алматы: {real}",
+    "realTag": "Алматы",
+    "done": "Пройдено",
+    "notDone": "Не пройдено"
+  },
+  "scenarioType": {
+    "order": "Порядок проезда",
+    "lane": "Выбор полосы",
+    "stopgo": "Стоп или ехать"
   },
   "scenario": {
     "notFound": "Ситуация не найдена",
-    "backToList": "Ко всем ситуациям",
+    "backToList": "Все ситуации",
     "realPlace": "Реальное место · Алматы",
     "check": "Проверить",
     "undo": "Отменить",
-    "picked": "Выбрано {n} из {total}",
-    "yourCar": "Ваша машина — {label}",
+    "yourOrder": "Ваш порядок",
+    "yourCar": "Вы — жёлтая машина {label}",
     "carLabel": "Машина {label}",
     "correctOrder": "Правильный порядок",
     "typeNotReady": "Этот тип заданий скоро появится"
   },
   "feedback": {
-    "correct": "Верно!",
+    "correct": "Верно",
     "wrong": "Неверно",
+    "retry": "Ещё раз",
+    "next": "Дальше"
+  },
+  "facts": {
     "rule": "Правило",
     "fine": "Штраф",
-    "risk": "Чем опасно",
-    "retry": "Попробовать снова",
-    "next": "Дальше"
+    "risk": "Риск"
   }
 }

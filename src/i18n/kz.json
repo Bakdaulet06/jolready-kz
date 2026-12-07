@@ -3,9 +3,8 @@
     "name": "JolReady KZ"
   },
   "nav": {
-    "dashboard": "Басты бет",
-    "topics": "Тақырыптар",
-    "scenarios": "Жағдаяттар"
+    "path": "Жол",
+    "allScenarios": "Барлық жағдаяттар"
   },
   "lang": {
     "label": "Тіл",
@@ -17,7 +16,49 @@
     "comingSoon": "Бөлім әзірленуде"
   },
   "dashboard": {
-    "title": "Емтиханға дайындық"
+    "title": "Емтиханға жолың",
+    "titleShort": "Жолың",
+    "sub": "Әр тақырыпта: сабақ, тест және жол жағдаяттары.",
+    "continue": "Жалғастыру"
+  },
+  "stage": {
+    "done": "өтілді",
+    "current": "қазір",
+    "later": "алда",
+    "summaryDone": "Сабақ · Тест {c}/{t} · Жағдаяттар {s}/{st} — өтілді",
+    "summaryTodo": "Сабақ · Тест · {scenarios}"
+  },
+  "step": {
+    "lesson": "Сабақ: {title}",
+    "minutes": "{n} мин",
+    "quiz": "Тест",
+    "quizScore": "{t} ішінен {c} дұрыс",
+    "quizCount": "{n} сұрақ",
+    "scenario": "Жағдаят: {title}",
+    "start": "Бастау →"
+  },
+  "scenariosCount": {
+    "one": "{n} жағдаят",
+    "few": "{n} жағдаят",
+    "many": "{n} жағдаят",
+    "other": "{n} жағдаят"
+  },
+  "readiness": {
+    "title": "Емтиханға дайындық",
+    "hint": "Дайын деп санау үшін {n}% қажет.",
+    "byTopic": "Тақырыптар бойынша"
+  },
+  "review": {
+    "title": "Қайталау",
+    "mistakes": "соңғы жауаптардағы қателер: {n}",
+    "notStarted": "әлі басталмаған",
+    "lesson": "Сабақты қайталау →"
+  },
+  "reset": {
+    "button": "Прогресті тастау"
+  },
+  "footer": {
+    "text": "JolReady KZ · Карта © OpenStreetMap contributors"
   },
   "topics": {
     "title": "Тақырыптар"
@@ -29,28 +70,38 @@
     "title": "Тест"
   },
   "scenarios": {
-    "title": "Жол жағдаяттары",
-    "realTag": "Алматы"
+    "title": "Барлық жағдаяттар",
+    "sub": "Жағдаяттар: {n} · Алматының нақты қиылыстары: {real}",
+    "realTag": "Алматы",
+    "done": "Өтілді",
+    "notDone": "Өтілмеді"
+  },
+  "scenarioType": {
+    "order": "Өту реті",
+    "lane": "Жолақты таңдау",
+    "stopgo": "Тоқтау немесе жүру"
   },
   "scenario": {
     "notFound": "Жағдаят табылмады",
-    "backToList": "Барлық жағдаяттарға",
+    "backToList": "Барлық жағдаяттар",
     "realPlace": "Нақты орын · Алматы",
     "check": "Тексеру",
     "undo": "Болдырмау",
-    "picked": "{total} ішінен {n} таңдалды",
-    "yourCar": "Сіздің көлігіңіз — {label}",
+    "yourOrder": "Сіздің ретіңіз",
+    "yourCar": "Сіз — сары {label} көлігісіз",
     "carLabel": "{label} көлігі",
     "correctOrder": "Дұрыс реті",
     "typeNotReady": "Тапсырманың бұл түрі жақында қосылады"
   },
   "feedback": {
-    "correct": "Дұрыс!",
+    "correct": "Дұрыс",
     "wrong": "Қате",
+    "retry": "Тағы бір рет",
+    "next": "Келесі"
+  },
+  "facts": {
     "rule": "Ереже",
     "fine": "Айыппұл",
-    "risk": "Неге қауіпті",
-    "retry": "Қайта көру",
-    "next": "Келесі"
+    "risk": "Қауіп"
   }
 }

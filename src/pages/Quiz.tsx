@@ -7,8 +7,8 @@ export default function Quiz() {
   const { t } = useT();
   return (
     <section>
-      <h1 className="text-2xl font-bold mb-2">{t("quiz.title")}</h1>
-      <p className="opacity-60">
+      <h1 className="h1">{t("quiz.title")}</h1>
+      <p className="sub mt-1.5">
         {t("common.comingSoon")} · {topicId}
       </p>
     </section>

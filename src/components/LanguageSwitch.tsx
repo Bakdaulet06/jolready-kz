@@ -9,16 +9,14 @@ export default function LanguageSwitch() {
   const { t, lang } = useT();
 
   return (
-    <div role="group" aria-label={t("lang.label")} className="flex rounded-lg bg-white/10 p-0.5">
+    <div role="group" aria-label={t("lang.label")} className="flex gap-0.5 border border-line rounded-box p-0.5 text-[13px]">
       {LANGS.map((l) => (
         <button
           key={l}
           type="button"
           onClick={() => setLang(l)}
           aria-pressed={lang === l}
-          className={`min-h-11 min-w-11 px-2 rounded-md text-sm font-semibold ${
-            lang === l ? "bg-road text-asphalt" : "text-white hover:bg-white/10"
-          }`}
+          className={`h-8 px-2.5 rounded-[6px] font-semibold ${lang === l ? "bg-ink text-white" : "text-muted hover:text-ink"}`}
         >
           {t(`lang.${l}`)}
         </button>

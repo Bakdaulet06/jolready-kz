@@ -7,7 +7,7 @@ const LANGS: Lang[] = ["ru", "kz"];
 const TOPICS: TopicId[] = ["signs", "intersections", "overtaking", "pedestrians"];
 
 export function emptyState(lang: Lang = "ru"): StoredState {
-  return { attempts: [], lang };
+  return { attempts: [], lessonsRead: [], lang };
 }
 
 function isAttempt(v: unknown): v is Attempt {
@@ -18,18 +18,22 @@ function isAttempt(v: unknown): v is Attempt {
     (a.kind === "quiz" || a.kind === "scenario") &&
     TOPICS.includes(a.topicId) &&
     typeof a.correct === "boolean" &&
-    typeof a.ts === "number"
+    typeof a.ts === "number" &&
+    (a.retry === undefined || typeof a.retry === "boolean")
   );
 }
 
-/** Turns whatever is in storage into a valid state. Never throws. */
+/** Turns whatever is in storage into a valid state. Never throws. Older saves without lessonsRead still load. */
 export function parseState(raw: string | null): StoredState {
   if (!raw) return emptyState();
   try {
     const data = JSON.parse(raw) as Partial<StoredState> | null;
     const lang = data && LANGS.includes(data.lang as Lang) ? (data.lang as Lang) : "ru";
     const attempts = Array.isArray(data?.attempts) ? data.attempts.filter(isAttempt) : [];
-    return { attempts, lang };
+    const lessonsRead = Array.isArray(data?.lessonsRead)
+      ? [...new Set(data.lessonsRead.filter((t): t is TopicId => TOPICS.includes(t)))]
+      : [];
+    return { attempts, lessonsRead, lang };
   } catch {
     return emptyState();
   }
@@ -51,7 +55,7 @@ export function saveState(state: StoredState): void {
   }
 }
 
-/** Clears all attempts but keeps the chosen language. */
+/** Clears all progress (attempts and lessons read) but keeps the chosen language. */
 export function resetProgress(state: StoredState): StoredState {
-  return { ...state, attempts: [] };
+  return { ...state, attempts: [], lessonsRead: [] };
 }

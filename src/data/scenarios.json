@@ -21,8 +21,8 @@
       ],
       "cars": [
         { "id": "A", "from": "S", "turn": "left", "lane": 1, "color": "#F2B705", "isPlayer": true, "label": "A" },
-        { "id": "B", "from": "W", "turn": "straight", "lane": 1, "color": "#3B82F6", "label": "B" },
-        { "id": "C", "from": "E", "turn": "left", "lane": 1, "color": "#9CA3AF", "label": "C" }
+        { "id": "B", "from": "W", "turn": "straight", "lane": 1, "color": "#141414", "label": "B" },
+        { "id": "C", "from": "E", "turn": "left", "lane": 1, "color": "#999999", "label": "C" }
       ]
     },
     "answer": { "type": "order", "order": ["B", "C", "A"] },
@@ -54,7 +54,7 @@
       "signs": [],
       "cars": [
         { "id": "A", "from": "S", "turn": "left", "lane": 2, "color": "#F2B705", "isPlayer": true, "label": "A" },
-        { "id": "B", "from": "S", "turn": "straight", "lane": 3, "color": "#9CA3AF", "label": "B" }
+        { "id": "B", "from": "S", "turn": "straight", "lane": 3, "color": "#999999", "label": "B" }
       ],
       "lanes": [
         { "id": "l1", "label": { "ru": "Левая полоса", "kz": "Сол жақ жолақ" } },
@@ -92,7 +92,7 @@
       "crosswalks": [{ "at": "S", "pedestrian": true }],
       "cars": [
         { "id": "A", "from": "S", "turn": "straight", "lane": 2, "color": "#F2B705", "isPlayer": true, "label": "A" },
-        { "id": "B", "from": "S", "turn": "straight", "lane": 1, "color": "#6B7280", "label": "B" }
+        { "id": "B", "from": "S", "turn": "straight", "lane": 1, "color": "#141414", "label": "B" }
       ]
     },
     "answer": { "type": "stopgo", "action": "stop" },
@@ -138,7 +138,7 @@
       ],
       "cars": [
         { "id": "A", "from": "S", "turn": "left", "lane": 1, "color": "#F2B705", "isPlayer": true, "label": "A" },
-        { "id": "B", "from": "N", "turn": "straight", "lane": 1, "color": "#3B82F6", "label": "B" }
+        { "id": "B", "from": "N", "turn": "straight", "lane": 1, "color": "#141414", "label": "B" }
       ]
     },
     "answer": { "type": "order", "order": ["B", "A"] },
@@ -184,7 +184,7 @@
       ],
       "cars": [
         { "id": "A", "from": "S", "turn": "right", "lane": 1, "color": "#F2B705", "isPlayer": true, "label": "A" },
-        { "id": "B", "from": "W", "turn": "straight", "lane": 2, "color": "#3B82F6", "label": "B" }
+        { "id": "B", "from": "W", "turn": "straight", "lane": 2, "color": "#141414", "label": "B" }
       ]
     },
     "answer": { "type": "stopgo", "action": "stop" },

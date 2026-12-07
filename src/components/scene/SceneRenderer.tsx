@@ -1,60 +1,71 @@
 import type { Scene, Side } from "../../types.ts";
 import { useT } from "../../i18n/useT.ts";
-import Car, { type BadgeTone } from "./Car.tsx";
+import Car from "./Car.tsx";
 import Sign from "./Sign.tsx";
 import TrafficLight from "./TrafficLight.tsx";
 import {
   C,
   CROSSWALK_DEPTH,
   CROSSWALK_GAP,
-  LANE_W,
   SIZE,
   angleOf,
   approachPoint,
   approaches,
-  arrowHead,
   carPosition,
   carRoute,
   heading,
-  lanesPerDir,
   laneOffset,
+  laneWidth,
+  lanesPerDir,
   queueIndexes,
   roadFor,
   roadWidth,
-  stopLineDistance,
+  stopDistance,
   type Vec,
 } from "./geometry.ts";
 
+/** Flat palette from design v2. */
 const COLORS = {
-  ground: "#DDE3E8",
-  road: "#4B5563",
-  marking: "#F9FAFB",
+  ground: "#F5F5F2",
+  road: "#5B5B58",
+  marking: "#FFFFFF",
+  ink: "#141414",
+  ok: "#2F8F55",
 };
+
+/** Routes stay hidden until the user has answered (design rule 8). */
+export type RouteMode = "hidden" | "ok" | "bad";
 
 type Props = {
   scene: Scene;
-  /** Accessible name for the whole picture (usually the scenario prompt). */
+  /** Accessible name for the whole picture (usually the scenario prompt). Empty = decorative. */
   label: string;
   /** Number badge per car id, e.g. the order the user tapped them in. */
   badges?: Record<string, number>;
-  badgeTone?: BadgeTone;
+  routes?: RouteMode;
   /** When set, cars become buttons. */
   onCarClick?: (carId: string) => void;
 };
 
 const line = (a: Vec, b: Vec) => ({ x1: a.x, y1: a.y, x2: b.x, y2: b.y });
 
-export default function SceneRenderer({ scene, label, badges, badgeTone, onCarClick }: Props) {
+export default function SceneRenderer({ scene, label, badges, routes = "hidden", onCarClick }: Props) {
   const { t } = useT();
   const sides = approaches(scene);
   const queues = queueIndexes(scene.cars);
   const lightAt = (side: Side) => scene.light?.find((l) => l.at === side);
-  const signAt = (side: Side) => scene.signs.filter((s) => s.at === side);
+  const signsAt = (side: Side) => scene.signs.filter((s) => s.at === side);
   const crosswalkAt = (side: Side) => scene.crosswalks?.find((c) => c.at === side);
-  const far = SIZE; // markings run well past the edge of the picture; the SVG clips them
+  const far = SIZE; // markings run past the edge of the picture; the SVG clips them
 
   return (
-    <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="group" aria-label={label} className="block w-full h-auto select-none">
+    <svg
+      viewBox={`0 0 ${SIZE} ${SIZE}`}
+      role={label ? "group" : undefined}
+      aria-label={label || undefined}
+      aria-hidden={label ? undefined : true}
+      className="block w-full h-auto select-none"
+    >
       <rect width={SIZE} height={SIZE} fill={COLORS.ground} />
 
       {/* Roads */}
@@ -65,87 +76,78 @@ export default function SceneRenderer({ scene, label, badges, badgeTone, onCarCl
         return <rect key={road.id} x={C - w / 2} y={top} width={w} height={SIZE - top} fill={COLORS.road} />;
       })}
 
-      {/* Lane markings, drawn per approach so they stop at the junction */}
-      {sides.map((side) => {
+      {/* Dashed lane lines, per approach, stopping short of the junction.
+          A straight road has no junction: draw it once, edge to edge, so the dashes don't jump in the middle. */}
+      {(scene.layout === "straight" ? sides.slice(0, 1) : sides).map((side) => {
         const road = roadFor(scene, side);
-        const half = roadWidth(road) / 2;
-        const lanes = lanesPerDir(road);
-        const offsets: { o: number; dashed: boolean; edge?: boolean }[] = [{ o: 0, dashed: false }];
-        for (let j = 1; j < lanes; j++) offsets.push({ o: j * LANE_W, dashed: true }, { o: -j * LANE_W, dashed: true });
-        offsets.push({ o: half - 3, dashed: false, edge: true }, { o: -(half - 3), dashed: false, edge: true });
+        const lw = laneWidth(road);
+        const offsets = [0];
+        for (let j = 1; j < lanesPerDir(road); j++) offsets.push(j * lw, -j * lw);
+        const start = scene.layout === "straight" ? -far : 16;
         return (
-          <g key={`mark-${side}`}>
-            {offsets.map(({ o, dashed, edge }) => (
-              <line
-                key={o}
-                {...line(approachPoint(scene, side, 0, o), approachPoint(scene, side, far, o))}
-                stroke={COLORS.marking}
-                strokeWidth={edge ? 1.5 : 2}
-                strokeDasharray={dashed ? "12 10" : undefined}
-                opacity={edge ? 0.6 : 0.9}
-              />
+          <g key={`mark-${side}`} stroke={COLORS.marking} strokeWidth={2} strokeDasharray="14 10" opacity={0.9}>
+            {offsets.map((o) => (
+              <line key={o} {...line(approachPoint(scene, side, start, o), approachPoint(scene, side, far, o))} />
             ))}
           </g>
         );
       })}
 
-      {/* Crosswalks */}
+      {/* Crosswalks as white blocks */}
       {sides.map((side) => {
-        const cw = crosswalkAt(side);
-        if (!cw) return null;
+        if (!crosswalkAt(side)) return null;
         const half = roadWidth(roadFor(scene, side)) / 2;
-        const stripes: number[] = [];
-        for (let o = -half + 6; o <= half - 6; o += 10) stripes.push(o);
+        const blocks: number[] = [];
+        for (let o = -half + 7; o + 9 <= half; o += 19) blocks.push(o);
         return (
-          <g key={`cw-${side}`}>
-            {stripes.map((o) => (
-              <line
-                key={o}
-                {...line(approachPoint(scene, side, CROSSWALK_GAP, o), approachPoint(scene, side, CROSSWALK_GAP + CROSSWALK_DEPTH, o))}
-                stroke={COLORS.marking}
-                strokeWidth={5}
-              />
-            ))}
+          <g key={`cw-${side}`} fill={COLORS.marking} opacity={0.9}>
+            {blocks.map((o) => {
+              const a = approachPoint(scene, side, CROSSWALK_GAP, o);
+              const b = approachPoint(scene, side, CROSSWALK_GAP + CROSSWALK_DEPTH, o + 9);
+              return (
+                <rect
+                  key={o}
+                  x={Math.min(a.x, b.x)}
+                  y={Math.min(a.y, b.y)}
+                  width={Math.abs(a.x - b.x)}
+                  height={Math.abs(a.y - b.y)}
+                />
+              );
+            })}
           </g>
         );
       })}
 
-      {/* Stop lines where there is a sign, a light or a crosswalk */}
-      {sides.map((side) => {
-        if (!lightAt(side) && signAt(side).length === 0 && !crosswalkAt(side)) return null;
-        const d = stopLineDistance(scene, side) + (crosswalkAt(side) ? 0 : 2);
-        const width = lanesPerDir(roadFor(scene, side)) * LANE_W;
-        return (
-          <line
-            key={`stop-${side}`}
-            {...line(approachPoint(scene, side, d, 1), approachPoint(scene, side, d, width - 1))}
-            stroke={COLORS.marking}
-            strokeWidth={4}
-          />
-        );
-      })}
-
-      {/* Intended route of each car */}
-      {scene.cars.map((car) => {
-        const route = carRoute(scene, car, carPosition(scene, car, queues[car.id]));
-        return (
-          <g key={`route-${car.id}`} opacity={0.85} pointerEvents="none">
-            <path d={route.path} fill="none" stroke={car.color} strokeWidth={3} strokeDasharray="6 5" strokeLinecap="round" />
-            <polygon points={arrowHead(route.end, route.endHeading)} fill={car.color} />
-          </g>
-        );
-      })}
+      {/* Routes — only after the answer */}
+      {routes !== "hidden" &&
+        scene.cars.map((car) => {
+          const route = carRoute(scene, car, carPosition(scene, car, queues[car.id]));
+          const stroke = routes === "ok" ? COLORS.ok : COLORS.ink;
+          const faded = routes === "bad" && !car.isPlayer;
+          return (
+            <path
+              key={`route-${car.id}`}
+              d={route.path}
+              fill="none"
+              stroke={stroke}
+              strokeWidth={2.5}
+              strokeDasharray="6 6"
+              opacity={faded ? 0.5 : 1}
+              pointerEvents="none"
+            />
+          );
+        })}
 
       {/* Signs and lights at the roadside, on the driver's right */}
       {sides.map((side) => {
         const half = roadWidth(roadFor(scene, side)) / 2;
         const light = lightAt(side);
-        const signBase = stopLineDistance(scene, side) + (light ? 46 : 20);
+        const base = stopDistance(scene, side);
         return (
           <g key={`side-${side}`}>
-            {light && <TrafficLight state={light.state} pos={approachPoint(scene, side, stopLineDistance(scene, side) + 12, half + 13)} />}
-            {signAt(side).map((sign, i) => (
-              <Sign key={`${sign.kind}-${i}`} kind={sign.kind} pos={approachPoint(scene, side, signBase + i * 28, half + 15)} />
+            {light && <TrafficLight state={light.state} pos={approachPoint(scene, side, base + 14, half + 14)} />}
+            {signsAt(side).map((sign, i) => (
+              <Sign key={`${sign.kind}-${i}`} kind={sign.kind} pos={approachPoint(scene, side, base + (light ? 50 : 22) + i * 30, half + 18)} />
             ))}
           </g>
         );
@@ -154,33 +156,29 @@ export default function SceneRenderer({ scene, label, badges, badgeTone, onCarCl
       {/* Pedestrians on crosswalks, in front of lane 1 */}
       {sides.map((side) => {
         if (!crosswalkAt(side)?.pedestrian) return null;
-        const p = approachPoint(scene, side, CROSSWALK_GAP + CROSSWALK_DEPTH / 2, laneOffset(1));
+        const p = approachPoint(scene, side, CROSSWALK_GAP + CROSSWALK_DEPTH / 2, laneOffset(roadFor(scene, side), 1));
         return (
           <g key={`ped-${side}`} transform={`translate(${p.x} ${p.y}) rotate(${angleOf(heading(side)) + 90})`} aria-hidden>
-            <ellipse rx={10} ry={6} fill="#2563EB" stroke="#FFFFFF" strokeWidth={2} />
-            <circle r={5} fill="#FCD9B6" stroke="#1F2933" strokeWidth={1.2} />
+            <ellipse rx={10} ry={6} fill={COLORS.ink} />
+            <circle r={4.5} fill="#FFFFFF" stroke={COLORS.ink} strokeWidth={1.5} />
           </g>
         );
       })}
 
       {/* Cars on top */}
-      {scene.cars.map((car) => {
-        const pos = carPosition(scene, car, queues[car.id]);
-        return (
-          <Car
-            key={car.id}
-            pos={pos}
-            angle={angleOf(heading(car.from))}
-            color={car.color}
-            label={car.label}
-            isPlayer={car.isPlayer}
-            badge={badges?.[car.id]}
-            badgeTone={badgeTone}
-            ariaLabel={t("scenario.carLabel", { label: car.label })}
-            onClick={onCarClick ? () => onCarClick(car.id) : undefined}
-          />
-        );
-      })}
+      {scene.cars.map((car) => (
+        <Car
+          key={car.id}
+          pos={carPosition(scene, car, queues[car.id])}
+          angle={angleOf(heading(car.from))}
+          color={car.color}
+          label={car.label}
+          isPlayer={car.isPlayer}
+          badge={badges?.[car.id]}
+          ariaLabel={t("scenario.carLabel", { label: car.label })}
+          onClick={onCarClick ? () => onCarClick(car.id) : undefined}
+        />
+      ))}
     </svg>
   );
 }
