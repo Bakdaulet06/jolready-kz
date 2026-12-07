@@ -105,10 +105,13 @@
     "check": "Проверить",
     "undo": "Отменить",
     "yourOrder": "Ваш порядок",
-    "yourCar": "Вы — жёлтая машина {label}",
+    "yourCar": "Вы — жёлтая машина {label}.",
     "carLabel": "Машина {label}",
     "correctOrder": "Правильный порядок",
-    "typeNotReady": "Этот тип заданий скоро появится"
+    "typeNotReady": "Этот тип заданий скоро появится",
+    "crumb": "Ситуация {n} из {t}",
+    "mapLabel": "Карта: {place}",
+    "mapCaption": "{place}, Алматы"
   },
   "feedback": {
     "correct": "Верно",

@@ -105,10 +105,13 @@
     "check": "Тексеру",
     "undo": "Болдырмау",
     "yourOrder": "Сіздің ретіңіз",
-    "yourCar": "Сіз — сары {label} көлігісіз",
+    "yourCar": "Сіз — сары {label} көлігісіз.",
     "carLabel": "{label} көлігі",
     "correctOrder": "Дұрыс реті",
-    "typeNotReady": "Тапсырманың бұл түрі жақында қосылады"
+    "typeNotReady": "Тапсырманың бұл түрі жақында қосылады",
+    "crumb": "{t} ішінен {n}-жағдаят",
+    "mapLabel": "Карта: {place}",
+    "mapCaption": "{place}, Алматы"
   },
   "feedback": {
     "correct": "Дұрыс",
