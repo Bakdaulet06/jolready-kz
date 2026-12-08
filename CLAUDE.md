@@ -180,9 +180,9 @@ Rules so the real content drops in later with **no code changes**:
 - [x] LessonDone, ModuleTest
 
 **Day 2**
-- [ ] Home (readiness, Continue card, module progress, quick links)
-- [ ] Reference: RefHome, signs list + sign card, rules, fines, terms, signals, dtp, search — all cross-links
-- [ ] Situations list (+ open scenario), Builder placeholder
+- [x] Home (readiness, Continue card, module progress, quick links)
+- [x] Reference: RefHome, signs list + sign card, rules, fines, terms, signals, dtp, search — all cross-links
+- [x] Situations list (+ open scenario), Builder placeholder
 - [ ] Kazakh pass on all screens, mobile pass
 - [ ] Demo script end to end, `npm run build` + `npm run test` pass, no console errors. **Feature freeze.**
 

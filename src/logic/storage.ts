@@ -69,6 +69,26 @@ export function loadState(): StoredState {
   }
 }
 
+/** Reference items opened lately (reference home "Недавно открытые"). Not progress: reset keeps it. */
+export const RECENT_KEY = "jolready:v2:recent";
+
+export function loadRecent(): string[] {
+  try {
+    const list: unknown = JSON.parse(localStorage.getItem(RECENT_KEY) ?? "[]");
+    return Array.isArray(list) ? list.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveRecent(ids: string[]): void {
+  try {
+    localStorage.setItem(RECENT_KEY, JSON.stringify(ids));
+  } catch {
+    // Storage blocked: the list just won't persist.
+  }
+}
+
 export function saveState(state: StoredState): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
