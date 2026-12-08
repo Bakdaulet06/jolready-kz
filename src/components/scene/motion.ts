@@ -145,3 +145,14 @@ export function posesAt(plan: MotionPlan, t: number): Record<string, Pose> {
   return result;
 }
 
+
+/** "Найди нарушителя": after the answer only the violator drives its route, off the picture. */
+export function planSingleCar(scene: Scenario["scene"], carId: string): MotionPlan {
+  const queues = queueIndexes(scene.cars);
+  const paths: Record<string, Vec[]> = {};
+  for (const car of scene.cars) {
+    const start = carPosition(scene, car, queues[car.id]);
+    paths[car.id] = [start, ...carRoute(scene, car, start, RUN_OUT).points];
+  }
+  return withEnd({ paths, starts: paths[carId] ? { [carId]: 0 } : {}, end: 0 });
+}

@@ -175,7 +175,7 @@ Rules so the real content drops in later with **no code changes**:
 - [x] Read `content/TEMPLATES.md` + `content/REFERENCE_TEMPLATES.md`; types covering every template field
 - [x] Sample `course.json` + `ref/*.json` in the template shape; `npm run validate`; `progress.ts` (done / locked / current) with tests
 - [x] Lessons: LessonsPath, ModulePage, StepLayout + StepOutline
-- [ ] Step components: theory, truefalse, mcq, signMatch, spotViolator, fine, scenario, finalRound
+- [x] Step components: theory, truefalse, mcq, signMatch, spotViolator, fine, scenario, finalRound
       (scenario + spotViolator reuse the existing animated ScenarioPlayer / SceneRenderer)
 - [ ] LessonDone, ModuleTest
 

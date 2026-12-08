@@ -1,19 +1,19 @@
-import { Navigate, useParams } from "react-router-dom";
+import { useState } from "react";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { useProgress } from "../ProgressContext.ts";
-import { useT } from "../i18n/useT.ts";
 import { course } from "../data/index.ts";
-import { neighbourSteps, stepLocked, stepPath } from "../logic/progress.ts";
+import { isDone, neighbourSteps, stepLocked, stepPath, stepWeight } from "../logic/progress.ts";
 import StepLayout from "../components/lesson/StepLayout.tsx";
-import Button from "../components/ui/Button.tsx";
+import StepView from "../components/lesson/steps/StepView.tsx";
+import type { AnswerOptions, FrameProps } from "../components/lesson/steps/common.tsx";
+import type { Lesson, Module, Step } from "../types.ts";
 
 /**
- * /lessons/:moduleId/:lessonId/:stepId — finds the step in the data and shows it in StepLayout.
- * A locked step (theory not done yet) sends the learner to the lesson's theory.
- * The stage per step type (steps/*) comes in the next build item.
+ * /lessons/:moduleId/:lessonId/:stepId — finds the step in the data and shows its component inside
+ * StepLayout. A locked step (theory not done yet) sends the learner to the lesson's theory.
  */
 export default function StepPage() {
   const { moduleId, lessonId, stepId } = useParams();
-  const { t } = useT();
   const { steps } = useProgress();
 
   const module = course.modules.find((m) => m.id === moduleId);
@@ -23,22 +23,29 @@ export default function StepPage() {
   if (!lesson || !step) return <Navigate to={`/lessons/${module.id}`} replace />;
   if (stepLocked(lesson, step.id, steps)) return <Navigate to={stepPath({ module, lesson, step: lesson.steps[0] })} replace />;
 
-  const { next } = neighbourSteps(lesson, step.id);
-  const nextTo = next ? stepPath({ module, lesson, step: next }) : `/lessons/${module.id}/${lesson.id}/done`;
+  // key: a new step is a fresh session (fresh answer state, fresh "first try").
+  return <LessonStep key={step.id} module={module} lesson={lesson} step={step} />;
+}
 
-  return (
-    <StepLayout
-      key={step.id}
-      module={module}
-      lesson={lesson}
-      step={step}
-      action={
-        <Button size="md" to={nextTo}>
-          {t("stepPage.next")}
-        </Button>
-      }
-    >
-      <p className="font-body text-body-md text-light-on-surface-variant">{t("stepPage.soon")}</p>
-    </StepLayout>
-  );
+function LessonStep({ module, lesson, step }: { module: Module; lesson: Lesson; step: Step }) {
+  const navigate = useNavigate();
+  const { steps, answerStep, completeStep } = useProgress();
+  // Only the first answer counts toward readiness: a step done before this visit is a retry.
+  const [doneBefore] = useState(() => isDone(steps, step.id));
+
+  const { next } = neighbourSteps(lesson, step.id);
+  const onNext = () => navigate(next ? stepPath({ module, lesson, step: next }) : `/lessons/${module.id}/${lesson.id}/done`);
+
+  const answer = (correct: boolean, options: AnswerOptions = {}) =>
+    answerStep({
+      stepId: options.unitId ?? step.id,
+      moduleId: module.id,
+      weight: options.unitId ? 1 : stepWeight(step),
+      correct,
+      retry: doneBefore || !!options.retry,
+    });
+
+  const frame = (props: FrameProps) => <StepLayout module={module} lesson={lesson} step={step} {...props} />;
+
+  return <StepView step={step} frame={frame} answer={answer} complete={() => completeStep(step.id)} onNext={onNext} />;
 }

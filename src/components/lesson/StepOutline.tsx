@@ -242,7 +242,7 @@ function Materials({ lesson }: { lesson: Lesson }) {
         fines.map((f) => ({
           id: f.id,
           to: `/ref/fines/${f.id}`,
-          code: f.mrp !== undefined ? t("outline.mrp", { n: f.mrp }) : "—",
+          code: f.mrp !== undefined ? t("money.mrp", { n: f.mrp }) : "—",
           text: f.mrp !== undefined ? `${pick(f.violation)} · ${formatKzt(f.mrp)}` : pick(f.violation),
         })),
       )}

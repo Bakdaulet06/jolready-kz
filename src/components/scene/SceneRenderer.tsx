@@ -27,19 +27,12 @@ import {
   type Vec,
 } from "./geometry.ts";
 import type { Pose } from "./motion.ts";
+import { SCENE } from "./palette.ts";
 
-/** Flat palette from design v2. */
-const COLORS = {
-  ground: "#F5F5F2",
-  road: "#5B5B58",
-  marking: "#FFFFFF",
-  ink: "#141414",
-  ok: "#2F8F55",
-  bad: "#C9423F",
-};
+const COLORS = SCENE;
 
-/** Routes stay hidden until the user has answered (design rule 8). */
-export type RouteMode = "hidden" | "ok" | "bad";
+/** Routes stay hidden until the user has answered. "alert" = the violator's path, in red. */
+export type RouteMode = "hidden" | "ok" | "bad" | "alert";
 
 /** Lane picking for "lane" scenarios. Lane ids map left to right onto lanes 1, 2, 3… of the player's direction. */
 export type LaneSelect = {
@@ -65,11 +58,15 @@ type Props = {
   poses?: Record<string, Pose>;
   /** One red/green flash over the picture (after the animation). */
   flash?: "ok" | "bad";
+  /** Only draw these cars' routes (default: all). */
+  routeCars?: string[];
+  /** Cars drawn in the alert style (the violator after the answer). */
+  alertCars?: string[];
 };
 
 const line = (a: Vec, b: Vec) => ({ x1: a.x, y1: a.y, x2: b.x, y2: b.y });
 
-export default function SceneRenderer({ scene, label, badges, routes = "hidden", onCarClick, laneSelect, poses, flash }: Props) {
+export default function SceneRenderer({ scene, label, badges, routes = "hidden", onCarClick, laneSelect, poses, flash, routeCars, alertCars }: Props) {
   const { t, pick } = useT();
   const player = scene.cars.find((c) => c.isPlayer);
   const sides = approaches(scene);
@@ -154,23 +151,24 @@ export default function SceneRenderer({ scene, label, badges, routes = "hidden",
         scene.lanes?.map((lane, i) => {
           const r = laneStrip(scene, player, i + 1);
           const selected = laneSelect.selectedId === lane.id;
-          const fill =
+          // Chosen lane: yellow while picking, then green or red. Idle lanes only show on hover.
+          const tint =
             selected && laneSelect.result === "ok"
-              ? "fill-ok/50"
+              ? { fill: COLORS.ok, fillOpacity: 0.5 }
               : selected && laneSelect.result === "bad"
-                ? "fill-bad/50"
+                ? { fill: COLORS.bad, fillOpacity: 0.5 }
                 : selected
-                  ? "fill-accent/45"
-                  : laneSelect.onSelect
-                    ? "fill-white/10 hover:fill-white/25"
-                    : "fill-transparent";
+                  ? { fill: COLORS.yellow, fillOpacity: 0.55 }
+                  : undefined;
           const select = laneSelect.onSelect;
+          const idle = select ? "fill-white/10 hover:fill-white/25" : "fill-transparent";
           return (
             <g key={`lane-${lane.id}`}>
               <rect
                 {...r}
                 rx={4}
-                className={`${fill} ${select ? "cursor-pointer outline-none focus-visible:stroke-white" : ""}`}
+                {...tint}
+                className={`${tint ? "" : idle} ${select ? "cursor-pointer outline-none focus-visible:stroke-white" : ""}`}
                 strokeWidth={2}
                 role={select ? "button" : undefined}
                 aria-label={select ? pick(lane.label) : undefined}
@@ -198,8 +196,9 @@ export default function SceneRenderer({ scene, label, badges, routes = "hidden",
       {/* Routes — only after the answer */}
       {routes !== "hidden" &&
         scene.cars.map((car) => {
+          if (routeCars && !routeCars.includes(car.id)) return null;
           const route = carRoute(scene, car, carPosition(scene, car, queues[car.id]));
-          const stroke = routes === "ok" ? COLORS.ok : COLORS.ink;
+          const stroke = routes === "ok" ? COLORS.ok : routes === "alert" ? COLORS.bad : COLORS.ink;
           const faded = routes === "bad" && !car.isPlayer;
           return (
             <path
@@ -207,8 +206,8 @@ export default function SceneRenderer({ scene, label, badges, routes = "hidden",
               d={route.path}
               fill="none"
               stroke={stroke}
-              strokeWidth={2.5}
-              strokeDasharray="6 6"
+              strokeWidth={routes === "alert" ? 3 : 2.5}
+              strokeDasharray={routes === "alert" ? "6 4" : "6 6"}
               opacity={faded ? 0.5 : 1}
               pointerEvents="none"
             />
@@ -237,7 +236,7 @@ export default function SceneRenderer({ scene, label, badges, routes = "hidden",
         return (
           <g key={`ped-${side}`} transform={`translate(${p.x} ${p.y}) rotate(${angleOf(heading(side)) + 90})`} aria-hidden>
             <ellipse rx={10} ry={6} fill={COLORS.ink} />
-            <circle r={4.5} fill="#FFFFFF" stroke={COLORS.ink} strokeWidth={1.5} />
+            <circle r={4.5} fill={COLORS.white} stroke={COLORS.ink} strokeWidth={1.5} />
           </g>
         );
       })}
@@ -248,9 +247,9 @@ export default function SceneRenderer({ scene, label, badges, routes = "hidden",
           key={car.id}
           pos={poses?.[car.id]?.pos ?? carPosition(scene, car, queues[car.id])}
           angle={poses?.[car.id]?.angle ?? angleOf(heading(car.from))}
-          color={car.color ?? COLORS.ink}
           label={car.label}
           isPlayer={car.isPlayer}
+          tone={alertCars?.includes(car.id) ? "alert" : undefined}
           badge={badges?.[car.id]}
           ariaLabel={t("scenario.carLabel", { label: car.label })}
           onClick={onCarClick ? () => onCarClick(car.id) : undefined}

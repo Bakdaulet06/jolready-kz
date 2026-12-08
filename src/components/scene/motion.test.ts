@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Scenario, ScenarioAnswer } from "../../types.ts";
 import scenariosJson from "../../data/scenarios.json";
-import { planMotion, poseAlong, posesAt } from "./motion.ts";
+import { planMotion, planSingleCar, poseAlong, posesAt } from "./motion.ts";
 
 const scenarios = scenariosJson as Scenario[];
 const byId = (id: string) => scenarios.find((s) => s.id === id)!;
@@ -87,5 +87,23 @@ describe("planMotion", () => {
     const plan = planMotion(byId("s2-left-lane"), { type: "lane", laneId: "l2" }, false);
     expect(plan.starts).toEqual({});
     expect(plan.end).toBe(0);
+  });
+});
+
+describe("planSingleCar", () => {
+  it("drives only the named car, off the picture", () => {
+    const scene = byId("s1-main-road").scene;
+    const plan = planSingleCar(scene, "B");
+    expect(Object.keys(plan.starts)).toEqual(["B"]);
+    expect(plan.end).toBeGreaterThan(0);
+    const end = posesAt(plan, plan.end);
+    const start = posesAt(plan, 0);
+    expect(end.A).toEqual(start.A);
+    const { x, y } = end.B.pos;
+    expect(x < 0 || x > 400 || y < 0 || y > 400).toBe(true);
+  });
+
+  it("does nothing for an unknown car", () => {
+    expect(planSingleCar(byId("s1-main-road").scene, "Z").end).toBe(0);
   });
 });
