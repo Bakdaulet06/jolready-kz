@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { useProgress } from "../ProgressContext.ts";
 import { course } from "../data/index.ts";
-import { isDone, neighbourSteps, stepLocked, stepPath, stepWeight } from "../logic/progress.ts";
+import { isDone, nextOpenStep, stepLocked, stepPath, stepWeight } from "../logic/progress.ts";
 import StepLayout from "../components/lesson/StepLayout.tsx";
 import StepView from "../components/lesson/steps/StepView.tsx";
 import type { AnswerOptions, FrameProps } from "../components/lesson/steps/common.tsx";
@@ -33,8 +33,11 @@ function LessonStep({ module, lesson, step }: { module: Module; lesson: Lesson; 
   // Only the first answer counts toward readiness: a step done before this visit is a retry.
   const [doneBefore] = useState(() => isDone(steps, step.id));
 
-  const { next } = neighbourSteps(lesson, step.id);
-  const onNext = () => navigate(next ? stepPath({ module, lesson, step: next }) : `/lessons/${module.id}/${lesson.id}/done`);
+  // "Далее": the next step still to do (after "Повторить ошибки" only the reopened ones), else the lesson summary.
+  const onNext = () => {
+    const next = nextOpenStep(lesson, steps, step.id);
+    navigate(next ? stepPath({ module, lesson, step: next }) : `/lessons/${module.id}/${lesson.id}/done`);
+  };
 
   const answer = (correct: boolean, options: AnswerOptions = {}) =>
     answerStep({

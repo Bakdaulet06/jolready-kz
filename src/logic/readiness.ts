@@ -75,3 +75,14 @@ export function readinessTone(score: number, hasAttempts = true): Tone {
   if (score >= 50) return "warning";
   return "error";
 }
+
+/**
+ * When the latest run through these graded ids started: the earliest of their latest attempts.
+ * Used for "readiness before → after" on the lesson-complete screen. undefined = no attempts.
+ */
+export function runStart(attempts: Attempt[], unitIds: string[]): number | undefined {
+  const latest = unitIds
+    .map((id) => attempts.filter((a) => a.stepId === id).reduce<number | undefined>((m, a) => (m === undefined || a.ts > m ? a.ts : m), undefined))
+    .filter((ts): ts is number => ts !== undefined);
+  return latest.length ? Math.min(...latest) : undefined;
+}

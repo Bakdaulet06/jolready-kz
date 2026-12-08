@@ -220,5 +220,34 @@
   "feedbackBox": {
     "fine": "Айыппұл: {text}",
     "risk": "Қауіп: {text}"
+  },
+  "lessonDone": {
+    "kicker": "{n}-сабақ",
+    "title": "{n}-сабақ өтілді",
+    "result": "Нәтиже",
+    "resultValue": "{t} ішінен {c} дұрыс",
+    "repeat": "Қателерді қайталау ({n})",
+    "nextLesson": "Келесі сабақ →",
+    "toTest": "Бақылауға →",
+    "toModule": "Модульге →"
+  },
+  "moduleTest": {
+    "lockedTitle": "Бақылау жабық",
+    "lockedText": "Бақылау жұмысын ашу үшін модульдің барлық сабақтарын өтіңіз.",
+    "backToLessons": "Сабақтарға оралу",
+    "title": "Бақылау · {n}-модуль",
+    "info": "{total} тапсырма · {needed} дұрыс жауап керек",
+    "start": "Бастау",
+    "continue": "Жалғастыру ({total} ішінен {done})",
+    "passTitle": "{t} ішінен {c} — модуль өтілді ✓",
+    "passText": "{n}-модуль «{title}» есептелді.",
+    "nextOpen": "{n}-модуль ашылды.",
+    "nextModule": "Келесі модульге →",
+    "toLessons": "Сабақтарға →",
+    "failTitle": "{t} ішінен {c} — {t} ішінен {needed} керек",
+    "failText": "Модульді жабу үшін қайталап көріңіз.",
+    "retry": "Қайта көру",
+    "task": "Тапсырма {n} / {total}",
+    "finish": "Аяқтау"
   }
 }

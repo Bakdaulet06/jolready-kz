@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   currentStep, findStep, gradedUnits, lessonDone, lessonResult, lessonStepStates, moduleDone, moduleStates,
   moduleStepProgress, practicePath, stepLocked, stepPath, stepWeight, testResult, testUnlocked, type StepMap,
-  lessonEntryStep, lessonState, moduleCurrentStep, neighbourSteps, stepPosition,
+  lessonEntryStep, lessonState, moduleCurrentStep, neighbourSteps, stepPosition, nextOpenStep, retryIds, afterLesson,
 } from "./progress.ts";
 import type { Course, Lesson, Module, Step } from "../types.ts";
 
@@ -133,5 +133,26 @@ describe("screen helpers", () => {
     expect(stepPosition(L11, "1.1.3").percent).toBe(100);
     expect(neighbourSteps(L11, "1.1.2")).toEqual({ prev: L11.steps[0], next: L11.steps[2] });
     expect(neighbourSteps(L11, "1.1.3").next).toBeUndefined();
+  });
+});
+
+describe("after a lesson", () => {
+  it("goes to the next open step, wrapping to earlier reopened ones", () => {
+    expect(nextOpenStep(L11, done("1.1.1"), "1.1.1")?.id).toBe("1.1.2");
+    expect(nextOpenStep(L11, done("1.1.1", "1.1.3"), "1.1.3")?.id).toBe("1.1.2");
+    expect(nextOpenStep(L11, done("1.1.1", "1.1.2"), "1.1.3")).toBeUndefined();
+  });
+
+  it("reopens wrong steps with their final-round questions", () => {
+    expect(retryIds(L21, ["2.1.2", "2.1.3"])).toEqual(["2.1.2", "2.1.3", "2.1.3.q1", "2.1.3.q2"]);
+  });
+
+  it("continues to the next lesson, then the test, then the module page", () => {
+    const m1 = course.modules[0];
+    const all = done("1.1.1", "1.1.2", "1.1.3");
+    expect(afterLesson(m1, L11, all)).toEqual({ kind: "test", path: "/lessons/1/test" });
+    const two = { ...m1, lessons: [L11, L21] };
+    expect(afterLesson(two, L11, all)).toEqual({ kind: "lesson", path: "/lessons/1/2.1/2.1.1" });
+    expect(afterLesson(course.modules[1], L21, done("2.1.1", "2.1.2", "2.1.3"))).toEqual({ kind: "module", path: "/lessons/2" });
   });
 });

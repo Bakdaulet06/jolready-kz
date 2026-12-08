@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { moduleScore, moduleScoreBefore, moduleScores, overallReadiness, readinessTone, recentMistakes, reviewNext, startedModules } from "./readiness.ts";
+import { runStart, moduleScore, moduleScoreBefore, moduleScores, overallReadiness, readinessTone, recentMistakes, reviewNext, startedModules } from "./readiness.ts";
 import type { Attempt } from "../types.ts";
 
 const MODULES = ["1", "2", "3", "4"];
@@ -73,5 +73,15 @@ describe("readiness", () => {
     expect(readinessTone(50)).toBe("warning");
     expect(readinessTone(49)).toBe("error");
     expect(readinessTone(0, false)).toBe("neutral");
+  });
+});
+
+describe("runStart", () => {
+  it("is the earliest of the latest attempts per unit", () => {
+    const a1 = { stepId: "x", moduleId: "1", weight: 1 as const, correct: false, ts: 1 };
+    const a2 = { stepId: "x", moduleId: "1", weight: 1 as const, correct: true, ts: 10 };
+    const b = { stepId: "y", moduleId: "1", weight: 1 as const, correct: true, ts: 12 };
+    expect(runStart([a1, a2, b], ["x", "y"])).toBe(10);
+    expect(runStart([a1], ["z"])).toBeUndefined();
   });
 });

@@ -177,7 +177,7 @@ Rules so the real content drops in later with **no code changes**:
 - [x] Lessons: LessonsPath, ModulePage, StepLayout + StepOutline
 - [x] Step components: theory, truefalse, mcq, signMatch, spotViolator, fine, scenario, finalRound
       (scenario + spotViolator reuse the existing animated ScenarioPlayer / SceneRenderer)
-- [ ] LessonDone, ModuleTest
+- [x] LessonDone, ModuleTest
 
 **Day 2**
 - [ ] Home (readiness, Continue card, module progress, quick links)

@@ -186,3 +186,28 @@ export function neighbourSteps(lesson: Lesson, stepId: string): { prev?: Step; n
   const i = lesson.steps.findIndex((s) => s.id === stepId);
   return { prev: i > 0 ? lesson.steps[i - 1] : undefined, next: i >= 0 ? lesson.steps[i + 1] : undefined };
 }
+
+/**
+ * "Далее": the next not-done step after this one, else the first not-done step before it
+ * (after "Повторить ошибки" only the reopened steps are left). undefined = nothing left → lesson complete.
+ */
+export function nextOpenStep(lesson: Lesson, steps: StepMap, currentId: string): Step | undefined {
+  const i = lesson.steps.findIndex((s) => s.id === currentId);
+  const open = (s: Step) => s.id !== currentId && !isDone(steps, s.id);
+  return lesson.steps.slice(i + 1).find(open) ?? lesson.steps.slice(0, Math.max(i, 0)).find(open);
+}
+
+/** Ids to forget for "Повторить ошибки": the wrong steps and, for a final round, its questions. */
+export function retryIds(lesson: Lesson, wrongSteps: string[]): string[] {
+  return lesson.steps.filter((s) => wrongSteps.includes(s.id)).flatMap((s) => [s.id, ...gradedUnits(s).filter((id) => id !== s.id)]);
+}
+
+/** Where to go after a finished lesson: the next lesson, else the module test, else the module page. */
+export function afterLesson(module: Module, lesson: Lesson, steps: StepMap): { kind: "lesson" | "test" | "module"; path: string } {
+  const i = module.lessons.findIndex((l) => l.id === lesson.id);
+  const next = module.lessons[i + 1];
+  const entry = next && lessonEntryStep(next, steps);
+  if (next && entry) return { kind: "lesson", path: stepPath({ module, lesson: next, step: entry }) };
+  if (module.test.length && testUnlocked(module, steps)) return { kind: "test", path: `/lessons/${module.id}/test` };
+  return { kind: "module", path: `/lessons/${module.id}` };
+}

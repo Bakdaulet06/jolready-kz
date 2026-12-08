@@ -220,5 +220,34 @@
   "feedbackBox": {
     "fine": "Штраф: {text}",
     "risk": "Риск: {text}"
+  },
+  "lessonDone": {
+    "kicker": "Урок {n}",
+    "title": "Урок {n} пройден",
+    "result": "Результат",
+    "resultValue": "{c} из {t} верно",
+    "repeat": "Повторить ошибки ({n})",
+    "nextLesson": "Следующий урок →",
+    "toTest": "К контрольной →",
+    "toModule": "К модулю →"
+  },
+  "moduleTest": {
+    "lockedTitle": "Контрольная закрыта",
+    "lockedText": "Пройдите все уроки модуля, чтобы открыть контрольную работу.",
+    "backToLessons": "Вернуться к урокам",
+    "title": "Контрольная · Модуль {n}",
+    "info": "{total} заданий · нужно {needed} верных",
+    "start": "Начать",
+    "continue": "Продолжить ({done} из {total})",
+    "passTitle": "{c} из {t} — модуль пройден ✓",
+    "passText": "Модуль {n} «{title}» засчитан.",
+    "nextOpen": "Открыт Модуль {n}.",
+    "nextModule": "К следующему модулю →",
+    "toLessons": "К урокам →",
+    "failTitle": "{c} из {t} — нужно {needed} из {t}",
+    "failText": "Попробуйте ещё раз, чтобы закрыть модуль.",
+    "retry": "Попробовать ещё раз",
+    "task": "Задание {n} / {total}",
+    "finish": "Завершить"
   }
 }
