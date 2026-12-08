@@ -170,7 +170,7 @@ Rules so the real content drops in later with **no code changes**:
 
 ## Build order (check off as done)
 **Day 1**
-- [ ] Branch `redesign`; Tailwind tokens + fonts + icons from the design
+- [x] Branch `redesign`; Tailwind tokens + fonts + icons from the design
 - [ ] AppShell + Sidebar + routes (empty pages), BottomTabs on mobile
 - [ ] Read `content/TEMPLATES.md` + `content/REFERENCE_TEMPLATES.md`; types covering every template field
 - [ ] Sample `course.json` + `ref/*.json` in the template shape; `npm run validate`; `progress.ts` (done / locked / current) with tests
@@ -200,3 +200,13 @@ Rules so the real content drops in later with **no code changes**:
 - Keep logic in `src/logic/` as pure, tested functions. TypeScript strict.
 - No new dependencies beyond the stack without asking.
 - Tick items in "Build order" as they are finished.
+
+## Notes
+- **Commands:** `npm run dev` · `build` (tsc -b + vite) · `test` (vitest) · `lint` · `validate`.
+- **Environment:** Windows + PowerShell. Tailwind is **v4** (`@tailwindcss/vite`): load `tailwind.config.js` with `@config` in `src/index.css` (no PostCSS config). React Router 7, framer-motion 15. Smoke-test with `npx.cmd vite --port 5179 --strictPort`. Edge is installed for headless screenshots.
+- **Scene conventions:** `cross` = NS × EW road; `T` = EW through road + a stem to the S; `straight` = one road, no junction. `roads[].lanes` = total lanes in both directions. `at` on signs, lights and crosswalks = the approach from that side. `cars[].lane`: 1 = leftmost lane in the car's own direction. `lanes[]` for `lane` scenarios are listed left to right (`l1` = leftmost). Scene SVG is 400×400, drawn from data by `SceneRenderer`.
+- **Retries:** only the first attempt per player session counts toward readiness; later attempts are stored with `retry: true`. A retry still marks the step done.
+- **Mini-map:** react-leaflet, lazy-loaded, zoom 17, static (no drag or zoom). The pin is a CircleMarker, so Leaflet's broken default icon is never used. The OSM attribution must always show. Import `leaflet/dist/leaflet.css`.
+- **i18n:** `t("key")` for UI strings, `pick(l10n)` for content. A missing key renders the key itself. `<html lang>` is `kk` for Kazakh.
+- **Storage:** every read and write is in try/catch; bad data falls back to an empty state.
+- **Reduced motion:** with `prefers-reduced-motion`, the scene result shows at once (no driving, flash or shake).
