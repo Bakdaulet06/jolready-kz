@@ -61,7 +61,9 @@ export default function StepLayout({ module, lesson, step, action, meta, childre
                 {lesson.number} {pick(lesson.title)} · {step.id} {stepLabel(step, t, pick)}
               </span>
             </div>
-            {meta && <div className="flex items-center gap-2 font-mono text-label-sm text-light-on-surface-variant shrink-0">{meta}</div>}
+            {meta && (
+              <div className="flex items-center justify-end gap-2 font-mono text-label-sm text-light-on-surface-variant text-right sm:shrink-0">{meta}</div>
+            )}
           </div>
           <div className="flex-1 p-4 md:p-8 max-w-4xl w-full flex flex-col gap-6">{children}</div>
         </main>

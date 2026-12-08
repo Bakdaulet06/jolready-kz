@@ -105,11 +105,11 @@ export function resetProgress(state: StoredState): StoredState {
 /**
  * The demo-script starting point (replaces any progress, keeps the language), built by position so it
  * keeps working when real content replaces the samples:
- * - module 1: every lesson done, then its test answered 8/10 (the first scene step and the first
- *   quick question wrong) → passed;
- * - module 2: lesson 1 done (its first true/false wrong), lesson 2 steps 1–4 done and right
- *   → the current step is lesson 2, step 5.
- * With the sample course: module 1 = 9/12 = 75 %, module 2 = 10/11 = 91 %, overall (75 + 91 + 0 + 0) / 4 ≈ 42 %.
+ * - module 1: every lesson done and its test answered 10/10 → passed;
+ * - module 2: lesson 1 done (its first true/false and its first road-scene step wrong), lesson 2 steps 1–4
+ *   done and right → the current step is lesson 2, step 5.
+ * With the sample course: module 1 = 100 %, module 2 = 8/11 = 73 %, overall (100 + 73 + 0 + 0) / 4 ≈ 43 %.
+ * Lesson 2.2 then done with only step 5 wrong (demo script) → module 2 = 83 %, overall ≈ 46 %: readiness goes up.
  */
 export function seedDemoProgress(state: StoredState, course: Course, now = Date.now()): StoredState {
   const plan: { step: Step; moduleId: string; correct: boolean | null }[] = [];
@@ -123,15 +123,14 @@ export function seedDemoProgress(state: StoredState, course: Course, now = Date.
 
   if (m1) {
     m1.lessons.forEach((l) => answerAll(l.steps, m1.id));
-    const wrongScene = firstOf(m1.test, (s) => s.type === "scenario" || s.type === "spotViolator");
-    const wrongQuick = firstOf(m1.test, (s) => s.type === "truefalse" || s.type === "mcq");
-    answerAll(m1.test, m1.id, (s) => s === wrongScene || s === wrongQuick);
+    answerAll(m1.test, m1.id);
   }
   if (m2) {
     const [l1, l2] = m2.lessons;
     if (l1) {
-      const wrong = firstOf(l1.steps, (s) => s.type === "truefalse");
-      answerAll(l1.steps, m2.id, (s) => s === wrong);
+      const wrongQuick = firstOf(l1.steps, (s) => s.type === "truefalse");
+      const wrongScene = firstOf(l1.steps, (s) => s.type === "scenario" || s.type === "spotViolator");
+      answerAll(l1.steps, m2.id, (s) => s === wrongQuick || s === wrongScene);
     }
     if (l2) answerAll(l2.steps.slice(0, 4), m2.id);
   }

@@ -99,7 +99,7 @@ Links are by id (`relatedRule: "rule-58"`, `fineId: "fine-594-2"`, `practice: "2
 - **Readiness** (keep existing tie-break rules): per module, last 10 answered attempts; scenario/spotViolator weigh 2, others 1. Overall = average of modules. Colors: ≥ 75 success, 50–74 warning, < 50 error.
 - **Lesson complete screen:** X of N correct, readiness before → after, "Повторить ошибки (n)" reopens the wrong steps.
 - **Module test:** 10 steps, pass = 7/10.
-- `seedDemoProgress()` (dev or `?demo=1`): module 1 done, lesson 2.1 done, lesson 2.2 steps 1–4 done → current step 2.2.5. Readiness ≈ 42%.
+- `seedDemoProgress()` (dev or `?demo=1`): module 1 done, lesson 2.1 done, lesson 2.2 steps 1–4 done → current step 2.2.5. Readiness ≈ 43% (module 1 = 100, module 2 = 73), rising to ≈ 46% after lesson 2.2.
 - "Сбросить прогресс" clears progress, keeps language.
 
 ---
@@ -183,11 +183,11 @@ Rules so the real content drops in later with **no code changes**:
 - [x] Home (readiness, Continue card, module progress, quick links)
 - [x] Reference: RefHome, signs list + sign card, rules, fines, terms, signals, dtp, search — all cross-links
 - [x] Situations list (+ open scenario), Builder placeholder
-- [ ] Kazakh pass on all screens, mobile pass
-- [ ] Demo script end to end, `npm run build` + `npm run test` pass, no console errors. **Feature freeze.**
+- [x] Kazakh pass on all screens, mobile pass
+- [x] Demo script end to end, `npm run build` + `npm run test` pass, no console errors. **Feature freeze.**
 
 ## Demo script
-1. Главная → readiness 42%, "Продолжить" → step 2.2.5.
+1. Главная → readiness 43%, "Продолжить" → step 2.2.5.
 2. Solve "Найди нарушителя" wrong → feedback with rule + fine → Далее.
 3. 2.2.6 fine → 2.2.7 scenario → 2.2.8 final round → "Урок 2.2 пройден", readiness goes up.
 4. Module page: checklist all ✓ for 2.2, lesson 2.3 tasks locked until its theory.

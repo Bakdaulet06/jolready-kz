@@ -26,7 +26,7 @@ export default function StepOutline({ module, lesson, step }: Props) {
   return (
     <section
       aria-label={t("outline.label")}
-      className="w-full lg:w-80 shrink-0 border-b lg:border-b-0 lg:border-r border-light-outline-variant bg-light-surface-container-lowest flex flex-col"
+      className="order-last lg:order-none w-full lg:w-80 shrink-0 border-t lg:border-t-0 lg:border-r border-light-outline-variant bg-light-surface-container-lowest flex flex-col"
     >
       <div className="grid grid-cols-2 border-b border-light-outline-variant" role="tablist">
         {(["program", "materials"] as const).map((id) => (
