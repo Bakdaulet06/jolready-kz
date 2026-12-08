@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { checkQuizAnswer, checkScenarioAnswer } from "./checkAnswer.ts";
-import type { QuizQuestion, ScenarioAnswer } from "../types.ts";
+import { checkFine, checkMcq, checkScenarioAnswer, checkSignMatch, checkTrueFalse, checkViolator } from "./checkAnswer.ts";
+import type { FineStep, McqStep, ScenarioAnswer, SpotViolatorStep, TrueFalseStep } from "../types.ts";
 
 describe("checkScenarioAnswer", () => {
   const order: ScenarioAnswer = { type: "order", order: ["B", "C", "A"] };
@@ -27,10 +27,24 @@ describe("checkScenarioAnswer", () => {
   });
 });
 
-describe("checkQuizAnswer", () => {
-  const q = { correctIndex: 2 } as QuizQuestion;
-  it("compares the chosen index with the correct one", () => {
-    expect(checkQuizAnswer(q, 2)).toBe(true);
-    expect(checkQuizAnswer(q, 0)).toBe(false);
+describe("step checks", () => {
+  it("mcq compares the chosen index", () => {
+    const q = { correct: 2 } as McqStep;
+    expect(checkMcq(q, 2)).toBe(true);
+    expect(checkMcq(q, 0)).toBe(false);
+  });
+
+  it("true/false, fine and violator compare the answer", () => {
+    expect(checkTrueFalse({ answer: false } as TrueFalseStep, false)).toBe(true);
+    expect(checkTrueFalse({ answer: false } as TrueFalseStep, true)).toBe(false);
+    expect(checkFine({ correctMrp: 10 } as FineStep, 10)).toBe(true);
+    expect(checkFine({ correctMrp: 10 } as FineStep, 5)).toBe(false);
+    expect(checkViolator({ violator: "B" } as SpotViolatorStep, "B")).toBe(true);
+    expect(checkViolator({ violator: "B" } as SpotViolatorStep, "A")).toBe(false);
+  });
+
+  it("sign matching is right only with no wrong taps", () => {
+    expect(checkSignMatch(0)).toBe(true);
+    expect(checkSignMatch(1)).toBe(false);
   });
 });

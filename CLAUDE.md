@@ -172,8 +172,8 @@ Rules so the real content drops in later with **no code changes**:
 **Day 1**
 - [x] Branch `redesign`; Tailwind tokens + fonts + icons from the design
 - [x] AppShell + Sidebar + routes (empty pages), BottomTabs on mobile
-- [ ] Read `content/TEMPLATES.md` + `content/REFERENCE_TEMPLATES.md`; types covering every template field
-- [ ] Sample `course.json` + `ref/*.json` in the template shape; `npm run validate`; `progress.ts` (done / locked / current) with tests
+- [x] Read `content/TEMPLATES.md` + `content/REFERENCE_TEMPLATES.md`; types covering every template field
+- [x] Sample `course.json` + `ref/*.json` in the template shape; `npm run validate`; `progress.ts` (done / locked / current) with tests
 - [ ] Lessons: LessonsPath, ModulePage, StepLayout + StepOutline
 - [ ] Step components: theory, truefalse, mcq, signMatch, spotViolator, fine, scenario, finalRound
       (scenario + spotViolator reuse the existing animated ScenarioPlayer / SceneRenderer)

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { C, carPosition, carRoute, exitSide, heading, laneOffset, laneStrip, queueIndexes, rightOf, roadWidth } from "./geometry.ts";
+import { C, approaches, closedSide, carPosition, carRoute, exitSide, heading, laneOffset, laneStrip, queueIndexes, rightOf, roadWidth } from "./geometry.ts";
 import { scenarios } from "../../data/index.ts";
 
 describe("scene geometry", () => {
@@ -52,5 +52,21 @@ describe("scene geometry", () => {
       { id: "z", from: "S", turn: "straight", lane: 2, color: "", label: "" },
     ] as const;
     expect(queueIndexes([...cars])).toEqual({ x: 0, y: 1, z: 0 });
+  });
+});
+
+describe("T junction closed side", () => {
+  const t = scenarios.find((s) => s.id === "s1-main-road")!.scene;
+  it("has no road to the north by default, as before", () => {
+    expect(approaches(t).sort()).toEqual(["E", "S", "W"]);
+    expect(closedSide(t)).toBe("N");
+  });
+  it("can close any other side", () => {
+    expect(approaches({ ...t, closed: "E" }).sort()).toEqual(["N", "S", "W"]);
+  });
+  it("cross and straight scenes have no closed side", () => {
+    const cross = scenarios.find((s) => s.id === "almaty-abay-dostyk")!.scene;
+    expect(closedSide(cross)).toBeUndefined();
+    expect(approaches(cross).sort()).toEqual(["E", "N", "S", "W"]);
   });
 });

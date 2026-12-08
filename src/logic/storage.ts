@@ -1,47 +1,69 @@
 // localStorage persistence. Every read/write is guarded: bad or missing data falls back to an empty state.
-import type { Attempt, Lang, QuizQuestion, Scenario, StoredState, TopicId } from "../types.ts";
+import type { Attempt, Course, Lang, Step, StepProgress, StoredState } from "../types.ts";
+import { stepWeight } from "./progress.ts";
 
-export const STORAGE_KEY = "jolready:v1";
+export const STORAGE_KEY = "jolready:v2";
+/** The v1 app's key: only the language is carried over. */
+export const V1_KEY = "jolready:v1";
 
 const LANGS: Lang[] = ["ru", "kz"];
-const TOPICS: TopicId[] = ["signs", "intersections", "overtaking", "pedestrians"];
 
 export function emptyState(lang: Lang = "ru"): StoredState {
-  return { attempts: [], lessonsRead: [], lang };
+  return { lang, steps: {}, attempts: [] };
 }
 
 function isAttempt(v: unknown): v is Attempt {
   const a = v as Attempt;
   return (
     !!a &&
-    typeof a.itemId === "string" &&
-    (a.kind === "quiz" || a.kind === "scenario") &&
-    TOPICS.includes(a.topicId) &&
+    typeof a.stepId === "string" &&
+    typeof a.moduleId === "string" &&
+    (a.weight === 1 || a.weight === 2) &&
     typeof a.correct === "boolean" &&
     typeof a.ts === "number" &&
     (a.retry === undefined || typeof a.retry === "boolean")
   );
 }
 
-/** Turns whatever is in storage into a valid state. Never throws. Older saves without lessonsRead still load. */
+function isStepProgress(v: unknown): v is StepProgress {
+  const p = v as StepProgress;
+  return !!p && typeof p.done === "boolean" && (p.correct === null || typeof p.correct === "boolean") && typeof p.ts === "number";
+}
+
+const langOf = (data: { lang?: unknown } | null): Lang => (data && LANGS.includes(data.lang as Lang) ? (data.lang as Lang) : "ru");
+
+/** Turns whatever is in storage into a valid state. Never throws. */
 export function parseState(raw: string | null): StoredState {
   if (!raw) return emptyState();
   try {
     const data = JSON.parse(raw) as Partial<StoredState> | null;
-    const lang = data && LANGS.includes(data.lang as Lang) ? (data.lang as Lang) : "ru";
     const attempts = Array.isArray(data?.attempts) ? data.attempts.filter(isAttempt) : [];
-    const lessonsRead = Array.isArray(data?.lessonsRead)
-      ? [...new Set(data.lessonsRead.filter((t): t is TopicId => TOPICS.includes(t)))]
-      : [];
-    return { attempts, lessonsRead, lang };
+    const steps: Record<string, StepProgress> = {};
+    if (data?.steps && typeof data.steps === "object") {
+      for (const [id, p] of Object.entries(data.steps)) if (isStepProgress(p)) steps[id] = p;
+    }
+    return { lang: langOf(data), steps, attempts };
   } catch {
     return emptyState();
   }
 }
 
+/** Language from a v1 save, if there is one. */
+function v1Lang(): Lang | undefined {
+  const raw = localStorage.getItem(V1_KEY);
+  if (!raw) return undefined;
+  try {
+    return langOf(JSON.parse(raw) as { lang?: unknown } | null);
+  } catch {
+    return undefined;
+  }
+}
+
 export function loadState(): StoredState {
   try {
-    return parseState(localStorage.getItem(STORAGE_KEY));
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return parseState(raw);
+    return emptyState(v1Lang());
   } catch {
     return emptyState();
   }
@@ -55,45 +77,60 @@ export function saveState(state: StoredState): void {
   }
 }
 
-/** Clears all progress (attempts and lessons read) but keeps the chosen language. */
+/** Clears all progress but keeps the chosen language. */
 export function resetProgress(state: StoredState): StoredState {
-  return { ...state, attempts: [], lessonsRead: [] };
+  return { ...state, steps: {}, attempts: [] };
 }
 
-type DemoContent = { quizzes: QuizQuestion[]; scenarios: Scenario[] };
-
 /**
- * Realistic progress for the demo (replaces any current progress, keeps the language):
- * - Signs ≈ 80%: lesson read, quiz taken twice (latest 4/5), its first scenario solved → stage done.
- * - Intersections ≈ 20%: lesson read, quiz taken twice (latest 2/5), no scenarios yet →
- *   the current step is its first scenario.
- * - Overtaking ≈ 40%: quiz 2/5, lesson not read.
- * - Pedestrians 0%: nothing.
- * Built from the content files, so it keeps working when real content replaces the samples.
+ * The demo-script starting point (replaces any progress, keeps the language), built by position so it
+ * keeps working when real content replaces the samples:
+ * - module 1: every lesson done, then its test answered 8/10 (the first scene step and the first
+ *   quick question wrong) → passed;
+ * - module 2: lesson 1 done (its first true/false wrong), lesson 2 steps 1–4 done and right
+ *   → the current step is lesson 2, step 5.
+ * With the sample course: module 1 = 9/12 = 75 %, module 2 = 10/11 = 91 %, overall (75 + 91 + 0 + 0) / 4 ≈ 42 %.
  */
-export function seedDemoProgress(state: StoredState, content: DemoContent, now = Date.now()): StoredState {
-  const plan: [TopicId, Attempt["kind"], number | string, boolean][] = [];
-  const quiz = (topic: TopicId, i: number, correct: boolean) => plan.push([topic, "quiz", i, correct]);
+export function seedDemoProgress(state: StoredState, course: Course, now = Date.now()): StoredState {
+  const plan: { step: Step; moduleId: string; correct: boolean | null }[] = [];
+  const [m1, m2] = course.modules;
 
-  // Signs: run 1 = 3/5, run 2 fixes questions 2, 3, 5 → 8 answers, 6 correct, latest 4/5 → (6 + 2) / 10 = 80%.
-  [true, false, true, false, true].forEach((ok, i) => quiz("signs", i, ok));
-  [1, 2, 4].forEach((i) => quiz("signs", i, true));
-  const signsScenario = content.scenarios.find((s) => s.topicId === "signs");
-  if (signsScenario) plan.push(["signs", "scenario", signsScenario.id, true]);
+  const answerAll = (steps: Step[], moduleId: string, isWrong: (s: Step) => boolean = () => false) =>
+    steps.forEach((step) => plan.push({ step, moduleId, correct: step.type === "theory" ? null : !isWrong(step) }));
 
-  // Intersections: run 1 = 0/5, run 2 = 2/5 → 2 / 10 = 20%.
-  [0, 1, 2, 3, 4].forEach((i) => quiz("intersections", i, false));
-  [true, true, false, false, false].forEach((ok, i) => quiz("intersections", i, ok));
+  /** Marks the first step matching `pick` wrong. */
+  const firstOf = (steps: Step[], pick: (s: Step) => boolean) => steps.find(pick);
 
-  // Overtaking: 2/5 = 40%.
-  [true, true, false, false, false].forEach((ok, i) => quiz("overtaking", i, ok));
+  if (m1) {
+    m1.lessons.forEach((l) => answerAll(l.steps, m1.id));
+    const wrongScene = firstOf(m1.test, (s) => s.type === "scenario" || s.type === "spotViolator");
+    const wrongQuick = firstOf(m1.test, (s) => s.type === "truefalse" || s.type === "mcq");
+    answerAll(m1.test, m1.id, (s) => s === wrongScene || s === wrongQuick);
+  }
+  if (m2) {
+    const [l1, l2] = m2.lessons;
+    if (l1) {
+      const wrong = firstOf(l1.steps, (s) => s.type === "truefalse");
+      answerAll(l1.steps, m2.id, (s) => s === wrong);
+    }
+    if (l2) answerAll(l2.steps.slice(0, 4), m2.id);
+  }
 
+  const steps: Record<string, StepProgress> = {};
   const attempts: Attempt[] = [];
-  plan.forEach(([topicId, kind, ref, correct], n) => {
-    const itemId = typeof ref === "string" ? ref : content.quizzes.filter((q) => q.topicId === topicId)[ref]?.id;
-    if (!itemId) return;
-    attempts.push({ itemId, kind, topicId, correct, ts: now - (plan.length - n) * 60_000 });
+  plan.forEach(({ step, moduleId, correct }, n) => {
+    const ts = now - (plan.length - n) * 60_000;
+    steps[step.id] = { done: true, correct, ts };
+    if (correct === null) return;
+    if (step.type === "finalRound") {
+      step.questions.forEach((q) => {
+        steps[q.id] = { done: true, correct, ts };
+        attempts.push({ stepId: q.id, moduleId, weight: 1, correct, ts });
+      });
+      return;
+    }
+    attempts.push({ stepId: step.id, moduleId, weight: stepWeight(step), correct, ts });
   });
 
-  return { ...state, attempts, lessonsRead: ["signs", "intersections"] };
+  return { ...state, steps, attempts };
 }

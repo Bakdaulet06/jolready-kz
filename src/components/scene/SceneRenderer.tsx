@@ -12,6 +12,7 @@ import {
   angleOf,
   approachPoint,
   approaches,
+  closedSide,
   carPosition,
   carRoute,
   heading,
@@ -91,9 +92,18 @@ export default function SceneRenderer({ scene, label, badges, routes = "hidden",
       {/* Roads */}
       {scene.roads.map((road) => {
         const w = roadWidth(road);
-        if (road.dir === "EW") return <rect key={road.id} x={0} y={C - w / 2} width={SIZE} height={w} fill={COLORS.road} />;
-        const top = scene.layout === "T" ? C - roadWidth(roadFor(scene, "E")) / 2 : 0;
-        return <rect key={road.id} x={C - w / 2} y={top} width={w} height={SIZE - top} fill={COLORS.road} />;
+        // T junction: the road that meets the closed side stops at the far edge of the through road.
+        const closed = closedSide(scene);
+        if (road.dir === "EW") {
+          const half = roadWidth(roadFor(scene, "N")) / 2;
+          const x0 = closed === "W" ? C - half : 0;
+          const x1 = closed === "E" ? C + half : SIZE;
+          return <rect key={road.id} x={x0} y={C - w / 2} width={x1 - x0} height={w} fill={COLORS.road} />;
+        }
+        const half = roadWidth(roadFor(scene, "E")) / 2;
+        const y0 = closed === "N" ? C - half : 0;
+        const y1 = closed === "S" ? C + half : SIZE;
+        return <rect key={road.id} x={C - w / 2} y={y0} width={w} height={y1 - y0} fill={COLORS.road} />;
       })}
 
       {/* Dashed lane lines, per approach, stopping short of the junction.
@@ -238,7 +248,7 @@ export default function SceneRenderer({ scene, label, badges, routes = "hidden",
           key={car.id}
           pos={poses?.[car.id]?.pos ?? carPosition(scene, car, queues[car.id])}
           angle={poses?.[car.id]?.angle ?? angleOf(heading(car.from))}
-          color={car.color}
+          color={car.color ?? COLORS.ink}
           label={car.label}
           isPlayer={car.isPlayer}
           badge={badges?.[car.id]}

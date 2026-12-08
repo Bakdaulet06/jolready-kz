@@ -1,9 +1,10 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { animate, motion, useReducedMotion } from "framer-motion";
-import type { Scenario, ScenarioAnswer } from "../types.ts";
+import type { L10n, Scenario, ScenarioAnswer } from "../types.ts";
 import { useT } from "../i18n/useT.ts";
-import { useProgress } from "../ProgressContext.ts";
 import { checkScenarioAnswer } from "../logic/checkAnswer.ts";
+import { formatKzt } from "../logic/money.ts";
+import { fineById } from "../data/index.ts";
 import SceneRenderer from "./scene/SceneRenderer.tsx";
 import FeedbackPanel from "./FeedbackPanel.tsx";
 import SampleBadge from "./SampleBadge.tsx";
@@ -18,7 +19,17 @@ const MiniMap = lazy(() => import("./MiniMap.tsx"));
 type Props = {
   scenario: Scenario;
   onNext: () => void;
+  /** Called on every check; `retry` = not the first try in this session (see CLAUDE.md Notes). */
+  onResult?: (correct: boolean, retry: boolean) => void;
 };
+
+/** "10 МРП · 43 250 ₸" in both languages, from the linked fine. TEMP until the item-5 restyle. */
+function fineText(fineId: string | undefined): L10n | undefined {
+  const fine = fineById(fineId);
+  if (!fine) return undefined;
+  if (fine.mrp === undefined) return fine.penalty;
+  return { ru: `${fine.mrp} МРП · ${formatKzt(fine.mrp)}`, kz: `${fine.mrp} АЕК · ${formatKzt(fine.mrp)}` };
+}
 
 /**
  * Interaction + checking + feedback for one scenario (design screens 4–6):
@@ -29,9 +40,8 @@ type Props = {
  * After a check the cars drive (scene/motion.ts): on a wrong answer they stop where they meet,
  * then the scene flashes red (and shakes on a collision) or green, and only then the feedback shows.
  */
-export default function ScenarioPlayer({ scenario, onNext }: Props) {
+export default function ScenarioPlayer({ scenario, onNext, onResult }: Props) {
   const { t, pick } = useT();
-  const { recordAttempt } = useProgress();
   const [picked, setPicked] = useState<string[]>([]); // order
   const [lane, setLane] = useState<string | null>(null); // lane
   const [result, setResult] = useState<boolean | null>(null);
@@ -74,13 +84,7 @@ export default function ScenarioPlayer({ scenario, onNext }: Props) {
     const motionPlan = planMotion(scenario, given, correct);
     const instant = !!reduceMotion || motionPlan.end === 0;
     setAnim({ plan: motionPlan, t: instant ? motionPlan.end : 0, finished: instant });
-    recordAttempt({
-      itemId: scenario.id,
-      kind: "scenario",
-      topicId: scenario.topicId,
-      correct,
-      ...(triedBefore.current ? { retry: true } : {}),
-    });
+    onResult?.(correct, triedBefore.current);
     triedBefore.current = true;
   };
 
@@ -180,7 +184,7 @@ export default function ScenarioPlayer({ scenario, onNext }: Props) {
             correct={result}
             explanation={scenario.explanation}
             rule={scenario.rule}
-            fine={scenario.fine}
+            fine={fineText(scenario.fineId)}
             risk={scenario.risk}
             onRetry={retry}
             onNext={onNext}
