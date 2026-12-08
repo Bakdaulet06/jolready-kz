@@ -1,57 +1,26 @@
 @import "tailwindcss";
 
-/* Design tokens from design/jolready-design-v2.html (:root). Tailwind v4: this block is the config.
-   One accent, thin borders, no shadows, no gradients, one radius. */
-@theme {
-  --color-*: initial;
-  --color-white: #ffffff;
-  --color-transparent: transparent;
-  --color-ink: #141414;
-  --color-ink-2: #3a3a3a;
-  --color-muted: #7a7a7a;
-  --color-line: #e6e6e3;
-  --color-soft: #f5f5f2;
-  --color-accent: #f2b705;
-  --color-step-now: #fffbea; /* current roadmap step row */
-  --color-ok: #2f8f55;
-  --color-ok-soft: #eaf5ee;
-  --color-bad: #c9423f;
-  --color-bad-soft: #fbeceb;
-
-  --radius-box: 8px;
-  --radius-tag: 4px;
-
-  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-}
+/* Design tokens: tailwind.config.js is copied unchanged from design/jolready-design-v3.html. */
+@config "../tailwind.config.js";
 
 @layer base {
   body {
-    @apply bg-white text-ink font-sans antialiased;
+    @apply bg-light-surface-container-lowest text-light-on-surface font-body antialiased;
   }
   button {
     cursor: pointer;
   }
 }
 
-@layer components {
-  .h1 {
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    line-height: 1.2;
-  }
-  .sub {
-    font-size: 15px;
-    color: var(--color-muted);
-  }
-  .label {
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-muted);
-  }
-  .num {
-    font-variant-numeric: tabular-nums;
-  }
+/* From the design's <style>: icon font sizing (icons are sized with text-[Npx]). */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
 }

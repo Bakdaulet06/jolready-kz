@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { barTone, overallReadiness, recentMistakes, reviewNext, startedTopics, topicScore, topicScores } from "./readiness.ts";
-import type { Attempt, TopicId } from "../types.ts";
+import { runStart, moduleScore, moduleScoreBefore, moduleScores, overallReadiness, readinessTone, recentMistakes, reviewNext, startedModules } from "./readiness.ts";
+import type { Attempt } from "../types.ts";
 
-const TOPICS: TopicId[] = ["signs", "intersections", "overtaking", "pedestrians"];
+const MODULES = ["1", "2", "3", "4"];
 let clock = 0;
-const at = (topicId: TopicId, kind: Attempt["kind"], correct: boolean, extra: Partial<Attempt> = {}): Attempt => ({
-  itemId: `${kind}-${clock}`,
-  kind,
-  topicId,
+const at = (moduleId: string, weight: 1 | 2, correct: boolean, extra: Partial<Attempt> = {}): Attempt => ({
+  stepId: `${moduleId}.x.${clock}`,
+  moduleId,
+  weight,
   correct,
   ts: ++clock,
   ...extra,
@@ -15,67 +15,73 @@ const at = (topicId: TopicId, kind: Attempt["kind"], correct: boolean, extra: Pa
 
 describe("readiness", () => {
   it("is 0 everywhere with no attempts", () => {
-    const scores = topicScores([], TOPICS);
+    const scores = moduleScores([], MODULES);
     expect(Object.values(scores)).toEqual([0, 0, 0, 0]);
-    expect(overallReadiness(scores, TOPICS)).toBe(0);
+    expect(overallReadiness(scores, MODULES)).toBe(0);
+    expect(overallReadiness({}, [])).toBe(0);
   });
 
-  it("is 100 for a topic with only correct answers", () => {
-    expect(topicScore([at("signs", "quiz", true), at("signs", "scenario", true)], "signs")).toBe(100);
+  it("is 100 for a module with only correct answers", () => {
+    expect(moduleScore([at("1", 1, true), at("1", 2, true)], "1")).toBe(100);
   });
 
-  it("weighs scenarios 2 and quiz answers 1", () => {
-    // scenario correct (2) + quiz wrong (1) → 2/3
-    expect(topicScore([at("signs", "scenario", true), at("signs", "quiz", false)], "signs")).toBe(67);
-    // scenario wrong (2) + quiz correct (1) → 1/3
-    expect(topicScore([at("signs", "scenario", false), at("signs", "quiz", true)], "signs")).toBe(33);
+  it("weighs scene steps 2 and the rest 1", () => {
+    expect(moduleScore([at("1", 2, true), at("1", 1, false)], "1")).toBe(67);
+    expect(moduleScore([at("1", 2, false), at("1", 1, true)], "1")).toBe(33);
   });
 
-  it("counts only the last 10 attempts of a topic", () => {
-    const old = [at("signs", "quiz", false), at("signs", "quiz", false)];
-    const recent = Array.from({ length: 10 }, () => at("signs", "quiz", true));
-    expect(topicScore([...old, ...recent], "signs")).toBe(100);
+  it("counts only the last 10 attempts of a module", () => {
+    const old = [at("1", 1, false), at("1", 1, false)];
+    const recent = Array.from({ length: 10 }, () => at("1", 1, true));
+    expect(moduleScore([...old, ...recent], "1")).toBe(100);
   });
 
   it("ignores retries", () => {
-    const attempts = [at("signs", "scenario", false), at("signs", "scenario", true, { retry: true })];
-    expect(topicScore(attempts, "signs")).toBe(0);
-    expect(recentMistakes(attempts, "signs")).toBe(1);
+    const attempts = [at("1", 2, false), at("1", 2, true, { retry: true })];
+    expect(moduleScore(attempts, "1")).toBe(0);
+    expect(recentMistakes(attempts, "1")).toBe(1);
   });
 
-  it("averages the 4 topics for the overall score", () => {
-    const scores = { signs: 100, intersections: 50, overtaking: 0, pedestrians: 25 };
-    expect(overallReadiness(scores, TOPICS)).toBe(44);
+  it("gives the score before a moment in time", () => {
+    const a = at("2", 1, true);
+    const b = at("2", 1, false);
+    expect(moduleScoreBefore([a, b], "2", b.ts)).toBe(100);
+    expect(moduleScore([a, b], "2")).toBe(50);
   });
 
-  it("lists the weakest started topics first", () => {
-    const scores = { signs: 80, intersections: 20, overtaking: 40, pedestrians: 10 };
-    expect(reviewNext(scores, TOPICS, TOPICS)).toEqual(["pedestrians", "intersections"]);
+  it("averages the modules for the overall score", () => {
+    expect(overallReadiness({ "1": 100, "2": 50, "3": 0, "4": 25 }, MODULES)).toBe(44);
   });
 
-  it("breaks ties by roadmap (topic) order", () => {
-    const scores = { signs: 50, intersections: 20, overtaking: 50, pedestrians: 20 };
-    expect(reviewNext(scores, TOPICS, TOPICS)).toEqual(["intersections", "pedestrians"]);
-    // Nothing started at all: everything is 0, so it is pure roadmap order.
-    const zero = { signs: 0, intersections: 0, overtaking: 0, pedestrians: 0 };
-    expect(reviewNext(zero, TOPICS, [])).toEqual(["signs", "intersections"]);
-    // Order follows the list passed in, not the alphabet.
-    expect(reviewNext(zero, ["pedestrians", "signs", "overtaking", "intersections"], [])).toEqual(["pedestrians", "signs"]);
+  it("lists the weakest started modules first, ties in course order", () => {
+    expect(reviewNext({ "1": 80, "2": 20, "3": 40, "4": 10 }, MODULES, MODULES)).toEqual(["4", "2"]);
+    expect(reviewNext({ "1": 50, "2": 20, "3": 50, "4": 20 }, MODULES, MODULES)).toEqual(["2", "4"]);
+    expect(reviewNext({}, MODULES, [])).toEqual(["1", "2"]);
   });
 
-  it("puts topics not started yet after started ones, even with a lower score", () => {
-    const scores = { signs: 80, intersections: 20, overtaking: 40, pedestrians: 0 };
-    expect(reviewNext(scores, TOPICS, ["signs", "intersections", "overtaking"])).toEqual(["intersections", "overtaking"]);
+  it("puts modules not started yet after started ones", () => {
+    expect(reviewNext({ "1": 80, "2": 20, "3": 40, "4": 0 }, MODULES, ["1", "2", "3"])).toEqual(["2", "3"]);
   });
 
-  it("knows which topics are started", () => {
-    expect(startedTopics([at("overtaking", "quiz", true)], TOPICS)).toEqual(["overtaking"]);
+  it("knows which modules are started", () => {
+    expect(startedModules([at("3", 1, true)], MODULES)).toEqual(["3"]);
   });
 
-  it("colours bars like the design", () => {
-    expect(barTone(0, false)).toBe("ink");
-    expect(barTone(80, true)).toBe("ok");
-    expect(barTone(60, true)).toBe("ink");
-    expect(barTone(20, true)).toBe("bad");
+  it("colours scores: ≥ 75 success, 50–74 warning, < 50 error, nothing yet neutral", () => {
+    expect(readinessTone(75)).toBe("success");
+    expect(readinessTone(74)).toBe("warning");
+    expect(readinessTone(50)).toBe("warning");
+    expect(readinessTone(49)).toBe("error");
+    expect(readinessTone(0, false)).toBe("neutral");
+  });
+});
+
+describe("runStart", () => {
+  it("is the earliest of the latest attempts per unit", () => {
+    const a1 = { stepId: "x", moduleId: "1", weight: 1 as const, correct: false, ts: 1 };
+    const a2 = { stepId: "x", moduleId: "1", weight: 1 as const, correct: true, ts: 10 };
+    const b = { stepId: "y", moduleId: "1", weight: 1 as const, correct: true, ts: 12 };
+    expect(runStart([a1, a2, b], ["x", "y"])).toBe(10);
+    expect(runStart([a1], ["z"])).toBeUndefined();
   });
 });

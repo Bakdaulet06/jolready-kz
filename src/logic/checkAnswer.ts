@@ -1,4 +1,5 @@
-import type { QuizQuestion, ScenarioAnswer } from "../types.ts";
+// Answer checks for every step type. Pure functions.
+import type { FineStep, McqStep, ScenarioAnswer, SpotViolatorStep, TrueFalseStep } from "../types.ts";
 
 /** True when the user's answer matches the expected one. Different answer types never match. */
 export function checkScenarioAnswer(expected: ScenarioAnswer, given: ScenarioAnswer): boolean {
@@ -16,6 +17,13 @@ export function checkScenarioAnswer(expected: ScenarioAnswer, given: ScenarioAns
   }
 }
 
-export function checkQuizAnswer(question: QuizQuestion, chosenIndex: number): boolean {
-  return chosenIndex === question.correctIndex;
-}
+export const checkMcq = (step: McqStep, chosenIndex: number) => chosenIndex === step.correct;
+
+export const checkTrueFalse = (step: TrueFalseStep, said: boolean) => said === step.answer;
+
+export const checkFine = (step: FineStep, mrp: number) => mrp === step.correctMrp;
+
+export const checkViolator = (step: SpotViolatorStep, carId: string) => carId === step.violator;
+
+/** Sign matching counts as correct only when every pair was found without a wrong tap. */
+export const checkSignMatch = (wrongTaps: number) => wrongTaps === 0;

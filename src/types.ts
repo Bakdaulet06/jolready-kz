@@ -1,53 +1,34 @@
-// All shared types for JolReady KZ. Keep in sync with the data model in CLAUDE.md.
+// All shared types for JolReady KZ v2. Every field of content/TEMPLATES.md and
+// content/REFERENCE_TEMPLATES.md has a place here (the template label is in the comment).
+// Conventions:
+// - "Пункт ПДД"  → `rule: string`, the display text ("SAMPLE п. 13.12").
+// - "Штраф: __ МРП, ст. __ КоАП" → `fineId`, a link into ref/fines.json (amounts live in one place).
+// - Lists written separately in RU and KZ → `L10n[]`, paired by position.
+// - Every content item may carry `sample: true` (placeholder) and `verify: true` (the team wrote ПРОВЕРИТЬ).
 
 export type Lang = "ru" | "kz";
 
-/** Every user-facing content string is localized. */
+/** Every user-facing content string is localized. Missing Kazakh → "[KZ] " + Russian. */
 export type L10n = { ru: string; kz: string };
 
-export type TopicId = "signs" | "intersections" | "overtaking" | "pedestrians";
+type ContentFlags = { sample?: boolean; verify?: boolean };
 
-/** Compass side of the scene (N = top of the SVG). */
+/** Compass side of the scene (N = top of the SVG). Template: Север / Юг / Запад / Восток. */
 export type Side = "N" | "S" | "E" | "W";
-
-export type Topic = {
-  id: TopicId;
-  title: L10n;
-  icon: string;
-  sample?: boolean;
-};
-
-export type Lesson = {
-  topicId: TopicId;
-  title: L10n;
-  body: L10n[]; // paragraphs
-  keyRules: L10n[];
-  sample?: boolean;
-};
-
-export type QuizQuestion = {
-  id: string;
-  topicId: TopicId;
-  question: L10n;
-  image?: string;
-  options: L10n[];
-  correctIndex: number;
-  explanation: L10n;
-  rule: string; // ПДД article, e.g. "п. 13.11"
-  fine?: L10n; // e.g. { ru: "5 МРП", kz: "5 АЕК" }
-  risk?: L10n;
-  sample?: boolean;
-};
 
 // ---------- Scenes ----------
 
 /**
  * Scene conventions (the renderer relies on these):
- * - "cross": NS road × EW road. "T": EW through road + stem going S. "straight": one road, no junction.
+ * - "cross": NS road × EW road. "T": one through road + a stem; `closed` is the side with no road
+ *   (default "N": EW through road, stem going S). "straight": one road, no junction.
  * - `SceneRoad.lanes` = total lanes on the road, both directions together (2 = one lane each way).
- * - `at: Side` on signs, lights and crosswalks = the approach from that side, i.e. it applies to
- *   traffic arriving from that side.
- * - `SceneCar.lane` = lane number in the car's own direction, 1 = leftmost (closest to centre line).
+ * - `at: Side` on signs, lights and crosswalks = the approach from that side.
+ * - `SceneCar.lane` = lane number in the car's own direction, 1 = leftmost (next to the centre line).
+ *
+ * Template "Въезды" → per side: нет = `closed` (T junction) · главная дорога = sign mainRoad ·
+ * уступите дорогу = giveWay · стоп = stop · светофор зелёный / красный = `light`.
+ * Template "Машины: A (ВЫ) — с юга, налево" → car { label: "A", from: "S", turn: "left", isPlayer: true }.
  */
 export type SceneLayout = "cross" | "T" | "straight";
 
@@ -65,7 +46,8 @@ export type SceneCar = {
   from: Side;
   turn: Turn;
   lane?: number;
-  color: string;
+  /** Optional: the design draws every car white and the player's car yellow. */
+  color?: string;
   isPlayer?: boolean;
   label: string;
 };
@@ -77,52 +59,285 @@ export type SceneCrosswalk = { at: Side; pedestrian?: boolean };
 
 export type Scene = {
   layout: SceneLayout;
+  /** T junction only: the side with no road (template "Въезд: нет"). Default "N". */
+  closed?: Side;
   roads: SceneRoad[];
   signs: SceneSign[];
   light?: SceneLight[];
   cars: SceneCar[];
-  lanes?: SceneLane[]; // selectable lanes for type "lane"
-  crosswalks?: SceneCrosswalk[]; // addition to the CLAUDE.md model, optional
+  /** Selectable lanes for "lane" scenarios, left to right. */
+  lanes?: SceneLane[];
+  crosswalks?: SceneCrosswalk[];
 };
 
-// ---------- Scenarios ----------
+// ---------- Scenarios (template «Ситуация») ----------
 
-export type ScenarioType = "order" | "lane" | "stopgo";
+export type ScenarioType = "order" | "lane" | "stopgo"; // Вид: Порядок проезда / Выбор полосы / Стоп или ехать
 
 export type ScenarioAnswer =
-  | { type: "order"; order: string[] } // car ids in passing order
-  | { type: "lane"; laneId: string }
-  | { type: "stopgo"; action: "stop" | "go" };
+  | { type: "order"; order: string[] } // "B → A → C": car ids in passing order
+  | { type: "lane"; laneId: string } // "полоса 2"
+  | { type: "stopgo"; action: "stop" | "go" }; // "стоп"
 
+/** Реальное место: "Алматы, __ × __" (coordinates are looked up on import). */
 export type RealPlace = { place: L10n; lat: number; lng: number };
 
-export type Scenario = {
+export type Scenario = ContentFlags & {
   id: string;
-  topicId: TopicId;
-  title: L10n;
-  prompt: L10n;
-  type: ScenarioType;
-  real?: RealPlace; // present = Real Almaty scenario
-  scene: Scene;
-  answer: ScenarioAnswer;
+  title: L10n; // Название
+  prompt: L10n; // Задание
+  type: ScenarioType; // Вид
+  real?: RealPlace; // Реальное место
+  scene: Scene; // Перекрёсток + Въезды + Машины
+  answer: ScenarioAnswer; // Правильный ответ
   wrongAnimation?: "collision" | "nearMiss";
+  explanation: L10n; // Объяснение
+  rule: string; // Пункт ПДД
+  fineId?: string; // Штраф
+  risk: L10n; // Риск
+};
+
+// ---------- Course (TEMPLATES.md) ----------
+
+export type TheoryCard = {
+  title: L10n; // Заголовок
+  text: L10n; // Текст (до 60 слов)
+  image?: string; // Картинка: описание словами или файл / нет
+  scene?: Scene; // optional drawn picture instead of an image
+  rule?: string; // shown on the card (design); falls back to the step's rules
+  takeaway?: L10n; // "Главное запомнить" box on the card (design)
+};
+
+export type TheoryStep = ContentFlags & {
+  id: string;
+  type: "theory";
+  title: L10n;
+  cards: TheoryCard[]; // КАРТОЧКА 1…5
+  keyPoints: L10n[]; // ГЛАВНОЕ ЗАПОМНИТЬ
+  rules: string[]; // ПУНКТЫ ПДД
+};
+
+export type TrueFalseStep = ContentFlags & {
+  id: string;
+  type: "truefalse";
+  statement: L10n; // Утверждение
+  answer: boolean; // Ответ: Верно / Неверно
   explanation: L10n;
   rule: string;
-  fine: L10n;
-  risk: L10n;
-  sample?: boolean; // true = placeholder content
+};
+
+export type McqStep = ContentFlags & {
+  id: string;
+  type: "mcq";
+  question: L10n; // Вопрос
+  options: L10n[]; // Варианты A) B) C) D)
+  correct: number; // Правильный: letter → 0-based index
+  explanation: L10n;
+  rule: string;
+  fineId?: string; // Штраф / нет
+};
+
+export type SignMatchPair = {
+  signId: string; // "Знак 2.4" → "sign-2.4"
+  meaning: L10n; // значение RU / KZ
+  /** Shape description shown next to the picture instead of the sign's name (design), e.g. "Перевёрнутый треугольник". */
+  label?: L10n;
+};
+
+export type SignMatchStep = ContentFlags & { id: string; type: "signMatch"; pairs: SignMatchPair[] };
+
+export type SpotViolatorStep = ContentFlags & {
+  id: string;
+  type: "spotViolator";
+  prompt: L10n; // Задание
+  scene: Scene; // Перекрёсток + Въезды + Машины
+  violator: string; // Нарушитель (car id)
+  explanation: L10n;
+  rule: string;
+  fineId?: string;
+};
+
+export type FineStep = ContentFlags & {
+  id: string;
+  type: "fine";
+  violation: L10n; // Нарушение
+  optionsMrp: number[]; // Варианты
+  correctMrp: number; // Правильный
+  article: string; // Статья КоАП
+  explanation: L10n;
+};
+
+export type ScenarioStep = ContentFlags & { id: string; type: "scenario"; scenarioId: string };
+
+export type QuickQuestion = McqStep | TrueFalseStep;
+
+export type FinalRoundStep = ContentFlags & {
+  id: string;
+  type: "finalRound";
+  questions: QuickQuestion[]; // 5 вопросов «Выбор ответа» / «Верно/Неверно»
+};
+
+export type Step =
+  | TheoryStep
+  | TrueFalseStep
+  | McqStep
+  | SignMatchStep
+  | SpotViolatorStep
+  | FineStep
+  | ScenarioStep
+  | FinalRoundStep;
+
+export type StepType = Step["type"];
+
+export type Lesson = ContentFlags & {
+  id: string; // "2.2"
+  number: string; // УРОК
+  title: L10n; // НАЗВАНИЕ
+  steps: Step[];
+};
+
+export type Module = ContentFlags & {
+  id: string; // "2"
+  number: number;
+  title: L10n;
+  /** Subtitle in the step header, e.g. "Раздел 13 ПДД РК" (design). */
+  caption?: L10n;
+  lessons: Lesson[];
+  test: Step[]; // КОНТРОЛЬНАЯ: 10 заданий, ids "2.test.1"
+};
+
+export type Course = { modules: Module[] };
+
+// ---------- Reference (REFERENCE_TEMPLATES.md) ----------
+
+export type SignGroup = "warning" | "priority" | "prohibitory" | "mandatory" | "special" | "info" | "service" | "plates";
+
+export type RefSign = ContentFlags & {
+  id: string; // sign-2.4
+  number: string; // Номер
+  name: L10n; // Название
+  group: SignGroup; // Группа
+  image?: string; // Картинка: file in public/signs/
+  meaning: L10n; // Значение
+  howTo: L10n[]; // Как применять
+  exceptions?: L10n; // Исключения / нет
+  rule: string; // Пункт ПДД
+  relatedRule?: string; // rule id for the link next to the fine (design)
+  fineId?: string; // Штраф / нет
+  confuseWith: string[]; // Не путать с: sign ids
+  practice?: string; // Потренироваться: step id "2.2.3"
+};
+
+export type RefMarking = ContentFlags & {
+  id: string; // mark-1.1
+  number: string;
+  name: L10n;
+  kind: "horizontal" | "vertical"; // Вид
+  image?: string;
+  meaning: L10n;
+  crossable: { value: "yes" | "no" | "conditional"; note?: L10n }; // Можно пересекать: Да / Нет / Только в случаях…
+  howTo: L10n[];
+  rule: string;
+  relatedRule?: string;
+  fineId?: string;
+  confuseWith: string[]; // mark ids
+  practice?: string;
+};
+
+export type RefSignal = ContentFlags & {
+  id: string; // signal-green-arrow
+  name: L10n;
+  kind: "light" | "arrow" | "gesture" | "pedestrianLight"; // Светофор / Стрелка / Жест регулировщика / Пешеходный светофор
+  image?: string; // описание или файл
+  driver: L10n[]; // Что означает для водителя (the design shows it as a list)
+  pedestrian?: L10n; // Что означает для пешехода / нет
+  commonMistake?: L10n; // Частая ошибка / нет
+  rule: string;
+  relatedRule?: string;
+  fineId?: string;
+  practice?: string;
+};
+
+export type RuleTopic = "intersections" | "overtaking" | "speed" | "parking" | "pedestrians" | "railway" | "general";
+
+export type RefRule = ContentFlags & {
+  id: string; // rule-58
+  topic: RuleTopic; // Тема
+  number: string; // Пункт ПДД
+  title: L10n; // Заголовок
+  plain: L10n; // Простыми словами
+  official: L10n; // Официальный текст
+  mistakes: L10n[]; // Частые ошибки
+  signs: string[]; // Связанные знаки
+  terms: string[]; // Связанные термины
+  fineId?: string; // Штраф
+  practice?: string; // Потренироваться
+};
+
+export type RefFine = ContentFlags & {
+  id: string; // fine-594-2
+  violation: L10n; // Нарушение
+  topic: string; // Тема (open list; label from i18n "refTopic.<id>")
+  article: string; // Статья КоАП: "ст. 594, ч. 2"
+  mrp?: number; // Сумма (tenge are always computed: mrp × MRP_KZT)
+  penalty?: L10n; // when the punishment is not money, e.g. "Лишение прав на 6 мес."
+  repeat?: { mrp?: number; text?: L10n }; // Повторно в течение года / нет
+  otherConsequences?: L10n; // Другие последствия / нет
+  relatedRule: string; // Связанное правило
+};
+
+export type RefTerm = ContentFlags & {
+  id: string; // term-glavnaya-doroga
+  term: L10n; // Термин
+  plain: L10n; // Простыми словами
+  official: L10n; // Официальное определение
+  example: L10n; // Пример
+  signs: string[]; // Связанные знаки
+  rules: string[]; // Связанные правила
+};
+
+export type RefDtp = ContentFlags & {
+  id: string; // dtp-bez-postradavshih
+  title: L10n; // Название
+  steps: { action: L10n; note?: L10n }[]; // Шаги + Пояснение
+  dont: L10n[]; // Чего нельзя делать
+  rule: string; // Пункт ПДД
+  fineId?: string; // Штраф за нарушение порядка / нет
+};
+
+export type Reference = {
+  signs: RefSign[];
+  markings: RefMarking[];
+  signals: RefSignal[];
+  rules: RefRule[];
+  fines: RefFine[];
+  terms: RefTerm[];
+  dtp: RefDtp[];
 };
 
 // ---------- Progress ----------
 
+export type StepProgress = {
+  done: boolean;
+  /** null = no right/wrong (theory). */
+  correct: boolean | null;
+  ts: number;
+};
+
+/** One answer that counts toward readiness. Final-round questions use "<stepId>.q<n>". */
 export type Attempt = {
-  itemId: string;
-  kind: "quiz" | "scenario";
-  topicId: TopicId;
+  stepId: string;
+  moduleId: string;
+  /** scenario / spotViolator = 2, everything else = 1. */
+  weight: 1 | 2;
   correct: boolean;
   ts: number;
-  /** true = not the first try in that session. Retries mark steps done but don't count toward readiness. */
+  /** true = not the first try in that session: marks the step done but doesn't count toward readiness. */
   retry?: boolean;
 };
 
-export type StoredState = { attempts: Attempt[]; lessonsRead: TopicId[]; lang: Lang };
+export type StoredState = {
+  lang: Lang;
+  steps: Record<string, StepProgress>;
+  attempts: Attempt[];
+};

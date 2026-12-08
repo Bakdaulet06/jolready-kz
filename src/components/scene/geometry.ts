@@ -40,15 +40,18 @@ export function exitSide(d: Vec): Side {
   return d.x > 0 ? "E" : "W";
 }
 
+/** The side with no road: only T junctions have one (default N, the stem goes S). */
+export const closedSide = (scene: Scene): Side | undefined => (scene.layout === "T" ? (scene.closed ?? "N") : undefined);
+
 /** Sides of the picture that have a road leading into it. */
 export function approaches(scene: Scene): Side[] {
-  const sides: Side[] = [];
   const ns = scene.roads.some((r) => r.dir === "NS");
   const ew = scene.roads.some((r) => r.dir === "EW");
-  if (ns && scene.layout !== "T") sides.push("N");
-  if (ns) sides.push("S");
+  const closed = closedSide(scene);
+  const sides: Side[] = [];
+  if (ns) sides.push("N", "S");
   if (ew) sides.push("E", "W");
-  return sides;
+  return sides.filter((s) => s !== closed);
 }
 
 export function roadFor(scene: Scene, side: Side): SceneRoad | undefined {
