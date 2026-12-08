@@ -1,262 +1,202 @@
-# CLAUDE.md — JolReady KZ
+# CLAUDE.md — JolReady KZ (v2 — redesign)
 
 ## What this project is
-JolReady KZ is an interactive driving-theory trainer for Kazakhstan (ПДД РК).
-Most Kazakhstan ПДД apps are ticket-style tests (picture + 4 answers). JolReady makes learners
-**act** in top-down road scenes: click cars in the order they pass, pick a lane, decide stop or go.
-A wrong answer plays a short animation of the conflict, then shows the rule, the fine and the risk.
+JolReady KZ is a web app for learning Kazakhstan's road rules (ПДД РК) for the driving theory exam.
+Learners go through **modules → lessons → steps** (theory, then mixed practice tasks, then a final road scenario),
+look things up in a **reference book** (signs, rules, fines…), and practise road **situations**.
 
-This is a **university final-project demo**, not a production app.
-- Deadline: working demo in **4 days**.
-- One developer, using Claude Code.
-- No real content yet → build everything on **sample data**, swap in real data later
-  without changing code.
+University final-project **demo**, not production. Deadline: **2 days**. One developer + Claude Code.
+Content is still being written → everything runs on **sample data** that can be replaced without code changes.
 
-## Demo scope (must work)
-1. **Scenario trainer** (main feature): 4–5 scenarios, 3 interaction types: `order`, `lane`, `stopgo`.
-2. **Real city mode**: 1–2 scenarios marked as real Almaty intersections, with a small OpenStreetMap
-   mini-map + pin next to the scene.
-3. **Lessons + quizzes**: 4 topics, short lesson text, 5 quiz questions per topic, every answer explained.
-4. **"If you break it"**: every scenario and quiz answer shows the fine (in MRP/МРП) and the real-world risk.
-5. **Readiness score**: dashboard with overall %, per-topic bars, and a "Review next" list.
-6. **Kazakh / Russian switch** on every screen.
+> This file REPLACES the previous CLAUDE.md. The app is being rebuilt on a new design and a new structure.
+> Old pages/components that don't match this file must be removed (see "Migration").
 
-## Out of scope (do NOT build)
-Login/auth, backend, database, admin panel, payments, AI features, videos, spaced repetition,
-instructor dashboard, PWA/offline. Progress lives in `localStorage` only.
-If something here seems needed, stop and ask instead of building it.
+---
 
-## Demo script (the app must support this exact path)
-1. Open Dashboard → readiness is low, weakest topic is "Intersections".
-2. Open the Intersections lesson → read → take its quiz.
-3. Open a scenario → answer wrong on purpose → conflict animation → rule + fine + risk.
-4. Retry → answer correctly → success state.
-5. Open a Real Almaty scenario (scene + mini-map) → solve it.
-6. Back to Dashboard → readiness has gone up.
-7. Switch language to Kazakh → everything still works.
-8. Home is a roadmap; finishing a step marks it done and moves "current" to the next step.
+## Design (source of truth)
+- The approved design is **`design/jolready-design-v3.html`**. Every screen must match it: layout, spacing, colors, typography, components.
+- Open it in a browser to see the screens. Each screen is a `<template id="tpl-ROUTE">`; its behaviour is in `<script type="text/plain" id="js-ROUTE">`.
+- **Design tokens:** copy the `tailwind.config` from that file (colors, borderRadius, spacing, fontFamily, fontSize, transitions) into `tailwind.config.js` **unchanged**. Use the token class names (`bg-light-surface-container-low`, `text-label-md`, `border-warning`…), never raw hex.
+- Fonts: Onest (headings/labels), Noto Sans (body), JetBrains Mono (numbers/codes). Icons: Material Symbols Outlined. Load them in `index.html`.
+- Accent = `warning` family (current item, primary button, active nav). `success` / `light-error` only for correct / wrong and fines.
+- Do not invent new styles. If a screen isn't in the design, compose it from the same components.
+- **Road scenes in the design are static pictures.** They define only the look (colors, layout, panel next to the scene).
+  The **behaviour comes from the existing code and must be kept**: tapping cars in order with number badges, Undo/Check,
+  lane and stop/go choices, the correct-pass animation, the collision animation on a wrong answer, paths shown only after
+  the answer. Restyle these to the design; do not replace them with static images.
 
-Also needed: a "Reset progress" button (Dashboard or settings) so the demo can be restarted.
+---
+
+## App structure and routes
+App-wide **left sidebar** (as in the design): Главная, Уроки, Ситуации, Конструктор, Справочник; at the bottom РУС/ҚАЗ switch and "Сбросить прогресс". Mobile: the sidebar becomes a bottom tab bar with the same 5 items.
+
+| Route | Screen (design template) |
+|---|---|
+| `/` | Главная — `tpl-home` |
+| `/lessons` | Module path — `tpl-lessons` (view "path") |
+| `/lessons/:moduleId` | Module page — `tpl-lessons` (view "module") |
+| `/lessons/:moduleId/:lessonId/:stepId` | Step screen — `tpl-l221` … `tpl-l228` (one layout per step type) |
+| `/lessons/:moduleId/:lessonId/done` | Lesson complete — `tpl-lessons` (view "complete") |
+| `/lessons/:moduleId/test` | Module test — `tpl-lessons` (view "exam") |
+| `/situations` | Situations list — `tpl-situations` |
+| `/builder` | Builder — `tpl-builder` (placeholder for now) |
+| `/ref` | Reference home — `tpl-ref` |
+| `/ref/signs`, `/ref/signs/:id` | `tpl-ref-signs`, `tpl-ref-sign` |
+| `/ref/signals/:id` | `tpl-ref-signal` |
+| `/ref/rules`, `/ref/rules/:id` | `tpl-ref-rules` (list + detail on one screen) |
+| `/ref/fines`, `/ref/fines/:id` | `tpl-ref-fines` (table + detail on one screen) |
+| `/ref/terms`, `/ref/terms/:id` | `tpl-ref-terms` |
+| `/ref/dtp/:id` | `tpl-ref-dtp` |
+| `/ref/search?q=` | `tpl-ref-search` |
+
+Links between screens follow the `WIRING` object at the bottom of the design file (e.g. sign → its rule, rule → its fine, "Потренироваться" → a lesson step).
+
+---
 
 ## Tech stack
-- React 18 + Vite + TypeScript
-- React Router (pages)
-- Tailwind CSS for styling
-- framer-motion for scene animations
-- react-leaflet + leaflet for the mini-map (OpenStreetMap tiles)
-- i18n: a small custom hook over JSON files (no i18n library needed)
-- Vitest for unit tests of pure logic (scoring, answer checking)
+React 18 + Vite + TypeScript · React Router · Tailwind (tokens from the design) · framer-motion (scene animation) · react-leaflet (mini-map, OSM attribution required) · Vitest.
+No backend, no auth. Progress in `localStorage`.
 
-Commands:
+---
+
+## Data model (all content is data — nothing hard-coded in components)
+Every user-facing content string is `{ ru: string; kz: string }` (type `L10n`). Missing Kazakh → put `"[KZ] " + Russian`.
+
+### Course — `src/data/course.json`
+```ts
+type Module = { id: string; number: number; title: L10n; lessons: Lesson[]; test: Step[] };
+type Lesson = { id: string; number: string /* "2.2" */; title: L10n; steps: Step[] };
+type Step =
+  | { id: string; type: 'theory'; title: L10n; cards: { title: L10n; text: L10n; rule: string; takeaway?: L10n; scene?: Scene }[] }
+  | { id: string; type: 'truefalse'; statement: L10n; answer: boolean; explanation: L10n; rule: string }
+  | { id: string; type: 'signMatch'; pairs: { signId: string; meaning: L10n }[] }
+  | { id: string; type: 'mcq'; question: L10n; options: L10n[]; correct: number; explanation: L10n; rule: string; fineId?: string }
+  | { id: string; type: 'spotViolator'; scene: Scene; violator: string; explanation: L10n; rule: string; fineId?: string }
+  | { id: string; type: 'fine'; violation: L10n; optionsMrp: number[]; correctMrp: number; article: string; explanation: L10n }
+  | { id: string; type: 'scenario'; scenarioId: string }
+  | { id: string; type: 'finalRound'; questions: (Step & { type: 'mcq' | 'truefalse' })[] };
 ```
-npm install
-npm run dev       # local dev server
-npm run build     # production build (must pass before any demo)
-npm run test      # vitest
-npm run lint
-```
+Step ids are `"2.2.5"` style. The first step of every lesson is `theory`.
+
+### Situations — `src/data/scenarios.json`
+Keep the existing `Scenario` / `Scene` types (order / lane / stopgo, `real` for Almaty places).
+
+### Reference — `src/data/ref/*.json`
+`signs.json`, `markings.json`, `signals.json`, `rules.json`, `fines.json`, `terms.json`, `dtp.json`.
+Fields follow `content/REFERENCE_TEMPLATES.md` exactly (ids like `sign-2.4`, `rule-58`, `fine-594-2`, `term-…`).
+Links are by id (`relatedRule: "rule-58"`, `fineId: "fine-594-2"`, `practice: "2.2.3"`).
+
+### Money
+`1 МРП = 4325 ₸` (2026) in **one** constant `MRP_KZT` in `src/logic/money.ts`. Always show "N МРП · X ₸" computed from it.
+
+---
+
+## Progress logic (`src/logic/` — pure functions + Vitest tests)
+- Storage key `jolready:v2`: `{ lang, steps: { [stepId]: { done: boolean; correct: boolean | null; ts } }, attempts: Attempt[] }`.
+- **Step done** when the user answered it (correct or not) or finished the theory cards. Done = ✓ in all checklists.
+- **Unlocking:** in a lesson, all task steps are locked until the theory step is done. The module test unlocks when all lessons of the module are done. Mock exam (end of path) unlocks at readiness ≥ 75%.
+- **Current step** = first not-done step of the first not-finished lesson. "Продолжить" everywhere opens it.
+- **Readiness** (keep existing tie-break rules): per module, last 10 answered attempts; scenario/spotViolator weigh 2, others 1. Overall = average of modules. Colors: ≥ 75 success, 50–74 warning, < 50 error.
+- **Lesson complete screen:** X of N correct, readiness before → after, "Повторить ошибки (n)" reopens the wrong steps.
+- **Module test:** 10 steps, pass = 7/10.
+- `seedDemoProgress()` (dev or `?demo=1`): module 1 done, lesson 2.1 done, lesson 2.2 steps 1–4 done → current step 2.2.5. Readiness ≈ 42%.
+- "Сбросить прогресс" clears progress, keeps language.
+
+---
+
+## Migration (what to do with the old code)
+**Keep and adapt:**
+- `logic/storage.ts`, `logic/readiness.ts` (+ tests), `logic/checkAnswer.ts`
+- `i18n/` (useT, pick, ru.json, kz.json)
+- `components/scene/*` SceneRenderer — **restyle** to the design's scenes (flat, slate roads, white cars with letter, black outline; player car yellow)
+- `MiniMap`, scenario answer logic (`order` / `lane` / `stopgo`), `seedDemoProgress`
+- **`ScenarioPlayer` and all scene animations (framer-motion): correct pass, collision, paths after answer — keep the
+  behaviour 100%, change only the styling.** Reuse the same player inside lesson steps (`scenario` step and the
+  final step of each lesson) and on the Situations page. `spotViolator` uses the same scene + car tapping, and after
+  the answer animates the violator's path.
+- Before touching scenario code, run the current scenarios and note how they behave; after restyling, check that
+  every scenario still behaves the same.
+
+**Replace:** layout/header, all pages, cards, buttons, progress bars, feedback panels → rebuild from the design.
+**Delete:** old pages/components not used by the routes above, old `design/` files except `jolready-design-v3.html`.
+
+Work on a branch: `git checkout -b redesign`.
+
+---
 
 ## Folder structure
 ```
 src/
-  main.tsx
-  App.tsx                 # router + layout + language switch in header
-  pages/
-    Dashboard.tsx         # readiness %, topic bars, Review next, links, Reset progress
-    Topics.tsx            # list of 4 topics
-    Lesson.tsx            # /lesson/:topicId  → lesson text + "Start quiz"
-    Quiz.tsx              # /quiz/:topicId
-    Scenarios.tsx         # list of scenarios, real ones tagged "Almaty"
-    Scenario.tsx          # /scenario/:id → ScenarioPlayer
+  main.tsx, App.tsx            # router + AppShell
   components/
-    scene/
-      SceneRenderer.tsx   # draws roads, lanes, signs, lights, cars from JSON (SVG)
-      Car.tsx
-      Sign.tsx
-      TrafficLight.tsx
-    ScenarioPlayer.tsx    # interaction + checking + feedback flow
-    FeedbackPanel.tsx     # rule, explanation, fine, risk
-    MiniMap.tsx           # react-leaflet map with pin + OSM attribution
-    ReadinessCard.tsx
-    TopicBar.tsx
-    LanguageSwitch.tsx
-  data/
-    topics.json
-    lessons.json
-    quizzes.json
-    scenarios.json
+    layout/   AppShell, Sidebar, BottomTabs
+    ui/       Button, Card, Tag, ProgressBar, StepStatusDot, Feedback, FineBlock, Collapsible, SearchInput
+    scene/    SceneRenderer, Car, Sign, TrafficLight
+    lesson/   StepLayout (header + outline pane + stage), StepOutline,
+              steps/ TheoryStep, TrueFalseStep, SignMatchStep, McqStep, SpotViolatorStep, FineStep, ScenarioStep, FinalRoundStep
+    ref/      SignTile, RefRow, RefLinkChip
+  pages/      Home, LessonsPath, ModulePage, StepPage, LessonDone, ModuleTest, Situations, Builder,
+              RefHome, RefSigns, RefSign, RefSignal, RefRules, RefFines, RefTerms, RefDtp, RefSearch
+  data/       course.json, scenarios.json, ref/*.json
+  logic/      storage, progress (done/locked/current), readiness, checkAnswer, money, search
   i18n/
-    ru.json               # UI strings
-    kz.json
-    useT.ts               # hook: t("key"), and pick(localizedField)
-  logic/
-    checkAnswer.ts        # pure functions, unit-tested
-    readiness.ts          # pure functions, unit-tested
-    storage.ts            # localStorage read/write + reset
-  types.ts                # all shared types
+  types.ts
 ```
+`StepPage` reads the step from data and renders the matching `steps/*` component inside `StepLayout`. **One component per step type** — adding a lesson never needs code changes.
 
-## Data model (all content is data — never hard-code content in components)
-Every user-facing content string is localized: `{ "ru": "...", "kz": "..." }`.
+---
 
-```ts
-type L10n = { ru: string; kz: string };
-type TopicId = "signs" | "intersections" | "overtaking" | "pedestrians";
+## Sample data rules
+- Sample items carry `"sample": true`; rule fields are prefixed `SAMPLE` (e.g. `"SAMPLE п. 13.12"`). In dev mode show a small SAMPLE badge.
+- Sample rule numbers/fines are placeholders — never present them as verified law. Real content (Приказ МВД РК № 534, КоАП РК) replaces them later.
+- Minimum sample content: 4 modules; module 2 with lessons 2.1–2.3 (2.2 has all 8 step types exactly as in the design); 1 lesson in modules 1, 3, 4; reference: 10 signs, 3 signals, 5 rules, 8 fines, 6 terms, 2 dtp guides.
 
-type Topic = { id: TopicId; title: L10n; icon: string };
+---
 
-type Lesson = { topicId: TopicId; title: L10n; body: L10n[] /* paragraphs */; keyRules: L10n[] };
+## Real content (coming later) — the data must fit the templates
+All current content is **test data**. The real content is being written by the content team using two template files:
+- `content/TEMPLATES.md` — lessons and tasks (Теория, Выбор ответа, Верно/Неверно, Знак → значение, Найди нарушителя, Сколько штраф, Ситуация, Финальный раунд, Контрольная)
+- `content/REFERENCE_TEMPLATES.md` — reference items (Знак, Разметка, Сигнал, Правило, Штраф, Термин, Порядок действий при ДТП)
 
-type QuizQuestion = {
-  id: string; topicId: TopicId;
-  question: L10n; image?: string;
-  options: L10n[]; correctIndex: number;
-  explanation: L10n;
-  rule: string;            // ПДД article, e.g. "п. 13.11"
-  fine?: L10n;             // e.g. { ru: "5 МРП", kz: "5 АЕК" }
-  risk?: L10n;
-};
+Rules so the real content drops in later with **no code changes**:
+1. **Every field in those templates must exist in the data types** (`types.ts`, `course.json`, `ref/*.json`), with the same meaning. Read both template files before writing the types. If a template field has no place in the types, add it; don't drop it.
+2. **Test data must use the same shape** as real data will — same fields, same ids style (`2.2.5`, `sign-2.4`, `rule-58`, `fine-594-2`), RU + KZ for every text.
+3. **UI never hard-codes content.** Texts, rule numbers, fines, sign lists, lesson lists, step order — all come from data. Screens must work with any number of modules, lessons, steps, signs, fines etc. (not just the sample counts).
+4. **Template → data mapping for scenes:** the "Въезды" (Север/Юг/Запад/Восток: нет / главная / уступите / стоп / светофор) and "Машины" (A — с юга, налево; ВЫ) blocks of the templates map directly to the `Scene` type. Keep `Scene` able to express everything those blocks allow.
+5. **Add `scripts/validate-content.ts`** (`npm run validate`): checks every data file — required fields present, `ru` and `kz` present, all linked ids exist (`fineId`, `relatedRule`, `signId`, `practice`, `scenarioId`), every lesson starts with `theory`, every `mcq` has a valid `correct` index. Prints clear errors with the item id. Run it after every content import.
+6. **Import process** (later): the team sends a filled template file (e.g. `урок-2.2.md`) → Claude Code converts it to JSON in `src/data/` following these types → `npm run validate` → remove `"sample": true` from replaced items.
 
-type Scenario = {
-  id: string; topicId: TopicId;
-  title: L10n; prompt: L10n;
-  type: "order" | "lane" | "stopgo";
-  real?: { place: L10n; lat: number; lng: number };   // present = Real Almaty scenario
-  scene: Scene;
-  answer:
-    | { type: "order"; order: string[] }               // car ids in passing order
-    | { type: "lane"; laneId: string }
-    | { type: "stopgo"; action: "stop" | "go" };
-  wrongAnimation?: "collision" | "nearMiss";
-  explanation: L10n; rule: string; fine: L10n; risk: L10n;
-  sample?: boolean;                                    // true = placeholder content
-};
+---
 
-type Scene = {
-  layout: "cross" | "T" | "straight";                  // keep 3 layouts only
-  roads: { id: string; dir: "NS" | "EW"; lanes: number; main?: boolean }[];
-  signs: { kind: "mainRoad" | "giveWay" | "stop" | "noEntry"; at: "N" | "S" | "E" | "W" }[];
-  light?: { at: "N" | "S" | "E" | "W"; state: "red" | "yellow" | "green" }[];
-  cars: { id: string; from: "N" | "S" | "E" | "W"; turn: "straight" | "left" | "right";
-          lane?: number; color: string; isPlayer?: boolean; label: string }[];
-  lanes?: { id: string; label: L10n }[];               // selectable lanes for type "lane"
-  crosswalks?: { at: "N" | "S" | "E" | "W"; pedestrian?: boolean }[]; // zebra on that approach
-};
-```
-
-Scene conventions (the renderer relies on these):
-- `cross` = NS road × EW road. `T` = EW through road + a stem going S. `straight` = one road, no junction.
-- `roads[].lanes` = total lanes, both directions together (2 = one lane each way).
-- `at` on signs, lights and crosswalks = the approach from that side (applies to traffic arriving from there).
-- `cars[].lane` = lane number in the car's own direction, 1 = leftmost (next to the centre line).
-- `lanes[]` for type `lane` are listed left to right in the player's direction (`l1` = leftmost).
-- Topic, Lesson and QuizQuestion also take `sample?: boolean`.
-
-Scenes are **drawn by `SceneRenderer` from JSON** (pure SVG, viewBox `0 0 400 400`), so no designer
-SVGs are needed. Later a designer can improve visuals inside the renderer without touching data.
-
-## Scenario player behaviour
-- `order`: user taps cars one by one → numbered badges appear on tapped cars → "Check" button.
-  "Undo" removes the last tap.
-- `lane`: lanes are clickable highlighted areas → tap one → "Check".
-- `stopgo`: two big buttons, Stop / Go.
-- On **wrong**: animate cars along their paths (framer-motion) in the user's order → cars meet →
-  red flash/shake (`collision`) → show FeedbackPanel in red.
-- On **correct**: animate cars passing in the correct order → green state → FeedbackPanel in green.
-- FeedbackPanel always shows: explanation, rule article, fine, risk. Buttons: "Try again", "Next".
-- Record each attempt in storage (see below). Only the **first attempt** per session counts toward
-  readiness, so retrying doesn't inflate the score: later attempts are saved with `retry: true`.
-  A correct retry still marks the roadmap step done.
-- Real scenarios: layout is scene on the left, MiniMap on the right (stacked on mobile), with the
-  place name as a title and a "Real place · Almaty" tag.
-
-## Readiness score (logic/readiness.ts — keep pure + tested)
-- Store attempts: `{ itemId, kind: "quiz" | "scenario", topicId, correct, ts }`.
-- Per topic: use the **last 10 attempts** for that topic. Scenario attempts weigh **2**, quiz attempts **1**.
-  `topicScore = sum(weight * correct) / sum(weight)` → 0–100. No attempts → 0.
-- Overall readiness = average of the 4 topic scores (rounded).
-- Topic bar colour: ≥ 75 green, 50–74 yellow, < 50 red.
-- "Review next" = topics sorted by score ascending; show the 2 lowest with a link to lesson/scenario.
-- Write tests: empty state, all correct, mixed weights, only last 10 counted.
-
-## Storage (logic/storage.ts)
-- One key: `jolready:v1` → `{ attempts: Attempt[], lessonsRead: TopicId[], lang: "ru" | "kz" }`.
-  `Attempt.retry?: boolean` marks non-first tries. Saves without `lessonsRead` still load.
-- Wrap every read/write in try/catch; on bad data, fall back to an empty state.
-- `resetProgress()` clears attempts and lessons read but keeps the language.
-
-## Roadmap (logic/roadmap.ts — pure + tested)
-- Lesson step done = topic in `lessonsRead`. Quiz done = every question of the topic answered.
-  Scenario done = any correct attempt (retries included).
-- Current stage = first unfinished topic; current step = its first unfinished step. Nothing is locked.
-
-## i18n
-- Default language: Russian. Switch in the header, saved in storage.
-- UI strings in `src/i18n/ru.json` / `kz.json`, accessed via `t("dashboard.title")`.
-- Content strings come from data as `L10n`, accessed via `pick(field)`.
-- No string literals in components for user-facing text. A missing key should render the key
-  itself (so missing translations are visible during QA), not crash.
-- If a Kazakh string is not available yet, put the Russian text prefixed with `[KZ] ` so it is obvious.
-
-## Mini-map
-- `react-leaflet` with OSM tiles: `https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png`.
-- **Always show the attribution** "© OpenStreetMap contributors" (required by the OSM licence).
-- Import `leaflet/dist/leaflet.css`. Fix the default marker icon (Vite asset import issue).
-- Size ~300×220, zoom 17, not draggable in the demo (keep it simple).
-
-## Sample data rules (IMPORTANT)
-- There is **no real content yet**. Create sample data so every feature works:
-  4 topics, 4 lessons, 5 quiz questions per topic (20), 5 scenarios
-  (at least one of each type; 2 marked `real` with Almaty coordinates).
-- Mark every sample item with `"sample": true` and prefix rule fields with `SAMPLE` (e.g. `"SAMPLE п. 13.11"`).
-- Sample fines/rules are placeholders — **never present them as verified law**. Real content
-  will be checked by the content team against the official ПДД РК text and replace the samples.
-- In dev mode (`import.meta.env.DEV`) show a small "SAMPLE" badge on sample items.
-- Real data must be droppable into `src/data/*.json` with **no code changes**.
-
-## Design
-The approved design is `design/jolready-design-v2.html` (minimal style).
-- Every screen must match it: layout, spacing, colors, typography.
-- Design tokens are the `:root` CSS variables in that file.
-- Follow the 8 rules on its screen 9 ("Стиль"). Do NOT add shadows, gradients,
-  emoji, decorative icons, colored icon tiles or colors not in the design.
-- Home page = roadmap ("Путь"): topic stages, steps Lesson → Quiz → Scenarios,
-  states done / current / upcoming computed from saved progress. Nothing is locked.
-- Scene paths/arrows are shown only AFTER the user answers.
-
-## Coding conventions
-- TypeScript strict. Shared types only in `types.ts`.
-- Function components + hooks. No class components, no Redux — React state + context is enough
-  (a `ProgressContext` for attempts and language).
-- Keep logic (checking answers, scoring, storage) in `src/logic/` as pure functions with tests.
-- Small components; one component per file.
-- No new dependencies beyond the stack above without asking.
-- Don't over-engineer: this is a 4-day demo. Prefer simple and working over abstract and clever.
-
-## Build order (follow this; check off as done)
+## Build order (check off as done)
 **Day 1**
-- [x] Vite + React + TS + Tailwind + Router setup, layout, header with language switch
-- [x] `types.ts`, sample data files, i18n hook, storage
-- [x] SceneRenderer (cross layout first), cars, signs  *(T and straight already render too)*
-- [x] ScenarioPlayer for `order` type + checking + FeedbackPanel (no animation yet)
+- [ ] Branch `redesign`; Tailwind tokens + fonts + icons from the design
+- [ ] AppShell + Sidebar + routes (empty pages), BottomTabs on mobile
+- [ ] Read `content/TEMPLATES.md` + `content/REFERENCE_TEMPLATES.md`; types covering every template field
+- [ ] Sample `course.json` + `ref/*.json` in the template shape; `npm run validate`; `progress.ts` (done / locked / current) with tests
+- [ ] Lessons: LessonsPath, ModulePage, StepLayout + StepOutline
+- [ ] Step components: theory, truefalse, mcq, signMatch, spotViolator, fine, scenario, finalRound
+      (scenario + spotViolator reuse the existing animated ScenarioPlayer / SceneRenderer)
+- [ ] LessonDone, ModuleTest
 
 **Day 2**
-- [x] Animations (correct pass + collision)
-- [x] `lane` and `stopgo` types, T and straight layouts
-- [x] Real scenario layout + MiniMap
-- [x] Topics, Lesson and Quiz pages with explanations + fine + risk
+- [ ] Home (readiness, Continue card, module progress, quick links)
+- [ ] Reference: RefHome, signs list + sign card, rules, fines, terms, signals, dtp, search — all cross-links
+- [ ] Situations list (+ open scenario), Builder placeholder
+- [ ] Kazakh pass on all screens, mobile pass
+- [ ] Demo script end to end, `npm run build` + `npm run test` pass, no console errors. **Feature freeze.**
 
-**Day 3**
-- [x] Readiness logic + tests, Dashboard (score, bars, Review next, Reset progress)  *(Dashboard = roadmap Home)*
-- [x] Full Kazakh/Russian pass over all screens
-- [x] Mobile layout polish
+## Demo script
+1. Главная → readiness 42%, "Продолжить" → step 2.2.5.
+2. Solve "Найди нарушителя" wrong → feedback with rule + fine → Далее.
+3. 2.2.6 fine → 2.2.7 scenario → 2.2.8 final round → "Урок 2.2 пройден", readiness goes up.
+4. Module page: checklist all ✓ for 2.2, lesson 2.3 tasks locked until its theory.
+5. Справочник → sign 2.4 → its rule → its fine → "Потренироваться" opens the lesson step.
+6. Switch to ҚАЗ — everything still works.
 
-**Day 4**
-- [ ] Run the demo script end to end, fix bugs
-- [ ] `npm run build` passes, no console errors
-- [ ] Freeze features. Only fixes after this point.
-
-## Definition of done for the demo
-- The demo script above works start to finish on laptop and phone, in both languages.
-- No console errors, `npm run build` and `npm run test` pass.
-- Reset progress returns the app to the start state for a clean demo.
+## Rules for Claude Code
+- Match the design file; don't add features or styles that aren't there.
+- Show a plan before big changes; work one checklist item at a time and stop for review.
+- Keep logic in `src/logic/` as pure, tested functions. TypeScript strict.
+- No new dependencies beyond the stack without asking.
+- Tick items in "Build order" as they are finished.
