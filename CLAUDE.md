@@ -171,7 +171,7 @@ Rules so the real content drops in later with **no code changes**:
 ## Build order (check off as done)
 **Day 1**
 - [x] Branch `redesign`; Tailwind tokens + fonts + icons from the design
-- [ ] AppShell + Sidebar + routes (empty pages), BottomTabs on mobile
+- [x] AppShell + Sidebar + routes (empty pages), BottomTabs on mobile
 - [ ] Read `content/TEMPLATES.md` + `content/REFERENCE_TEMPLATES.md`; types covering every template field
 - [ ] Sample `course.json` + `ref/*.json` in the template shape; `npm run validate`; `progress.ts` (done / locked / current) with tests
 - [ ] Lessons: LessonsPath, ModulePage, StepLayout + StepOutline
