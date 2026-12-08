@@ -3,7 +3,7 @@ import type { L10n } from "../types.ts";
 import { useT } from "../i18n/useT.ts";
 import Verdict from "./ui/Verdict.tsx";
 import Facts from "./ui/Facts.tsx";
-import Button from "./ui/Button.tsx";
+import Button from "./LegacyButton.tsx";
 
 type Props = {
   correct: boolean;

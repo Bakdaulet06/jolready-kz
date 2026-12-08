@@ -1,5 +1,5 @@
 import { useT } from "../i18n/useT.ts";
-import Button from "./ui/Button.tsx";
+import Button from "./LegacyButton.tsx";
 
 /** "stopgo" scenarios: two big buttons; the choice is the answer, no separate check. */
 export default function StopGoControls({ onAnswer }: { onAnswer: (action: "stop" | "go") => void }) {

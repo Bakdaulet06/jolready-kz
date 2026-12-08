@@ -1,6 +1,6 @@
 import type { SceneLane } from "../types.ts";
 import { useT } from "../i18n/useT.ts";
-import Button from "./ui/Button.tsx";
+import Button from "./LegacyButton.tsx";
 
 type Props = {
   lanes: SceneLane[];

@@ -148,3 +148,41 @@ export function practicePath(course: Course, stepId: string): string | null {
   const ref = findStep(course, stepId);
   return ref ? stepPath(ref) : null;
 }
+
+// ---------- Screens: path, module page, step outline ----------
+
+export type LessonState = "done" | "current" | "open";
+
+/** Path / module page: a lesson is done, holds the course's current step, or is open. */
+export function lessonState(lesson: Lesson, steps: StepMap, current: StepRef | null): LessonState {
+  if (lessonDone(lesson, steps)) return "done";
+  return current?.lesson?.id === lesson.id ? "current" : "open";
+}
+
+/** Where a lesson opens: its first not-done step, or its first step when it is finished. */
+export function lessonEntryStep(lesson: Lesson, steps: StepMap): Step | undefined {
+  return lesson.steps.find((s) => !isDone(steps, s.id)) ?? lesson.steps[0];
+}
+
+/** "Продолжить" on a module page: the module's own next step, then its test; null = module finished. */
+export function moduleCurrentStep(module: Module, steps: StepMap): StepRef | null {
+  for (const lesson of module.lessons) {
+    const step = lesson.steps.find((s) => !isDone(steps, s.id));
+    if (step) return { module, lesson, step };
+  }
+  if (module.test.length && !testResult(module, steps).passed) return { module, lesson: null, step: module.test[0] };
+  return null;
+}
+
+/** Step header "Прогресс": how far into the lesson this step is (step 1 of 8 → 13 %). */
+export function stepPosition(lesson: Lesson, stepId: string): { index: number; total: number; percent: number } {
+  const index = lesson.steps.findIndex((s) => s.id === stepId);
+  const total = lesson.steps.length;
+  return { index, total, percent: total && index >= 0 ? Math.round(((index + 1) / total) * 100) : 0 };
+}
+
+/** The steps before and after this one in the lesson (for "Далее"). */
+export function neighbourSteps(lesson: Lesson, stepId: string): { prev?: Step; next?: Step } {
+  const i = lesson.steps.findIndex((s) => s.id === stepId);
+  return { prev: i > 0 ? lesson.steps[i - 1] : undefined, next: i >= 0 ? lesson.steps[i + 1] : undefined };
+}

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   currentStep, findStep, gradedUnits, lessonDone, lessonResult, lessonStepStates, moduleDone, moduleStates,
   moduleStepProgress, practicePath, stepLocked, stepPath, stepWeight, testResult, testUnlocked, type StepMap,
+  lessonEntryStep, lessonState, moduleCurrentStep, neighbourSteps, stepPosition,
 } from "./progress.ts";
 import type { Course, Lesson, Module, Step } from "../types.ts";
 
@@ -104,5 +105,33 @@ describe("course", () => {
     expect(findStep(course, "2.1.3.q2")?.step.id).toBe("2.1.3");
     expect(practicePath(course, "1.test.4")).toBe("/lessons/1/test");
     expect(practicePath(course, "9.9.9")).toBeNull();
+  });
+});
+
+describe("screen helpers", () => {
+  it("gives lesson states for the path", () => {
+    const steps = done("1.1.1");
+    const cur = currentStep(course, steps);
+    expect(lessonState(L11, steps, cur)).toBe("current");
+    expect(lessonState(L21, steps, cur)).toBe("open");
+    expect(lessonState(L11, done("1.1.1", "1.1.2", "1.1.3"), null)).toBe("done");
+  });
+
+  it("opens a lesson at its first not-done step, or its first step when finished", () => {
+    expect(lessonEntryStep(L11, done("1.1.1"))?.id).toBe("1.1.2");
+    expect(lessonEntryStep(L11, done("1.1.1", "1.1.2", "1.1.3"))?.id).toBe("1.1.1");
+  });
+
+  it("continues a module inside that module, then its test", () => {
+    expect(moduleCurrentStep(course.modules[1], {})?.step.id).toBe("2.1.1");
+    expect(moduleCurrentStep(course.modules[0], done("1.1.1", "1.1.2", "1.1.3"))?.step.id).toBe("1.test.1");
+    expect(moduleCurrentStep(course.modules[1], done("2.1.1", "2.1.2", "2.1.3"))).toBeNull();
+  });
+
+  it("gives the step position and neighbours", () => {
+    expect(stepPosition(L11, "1.1.1")).toEqual({ index: 0, total: 3, percent: 33 });
+    expect(stepPosition(L11, "1.1.3").percent).toBe(100);
+    expect(neighbourSteps(L11, "1.1.2")).toEqual({ prev: L11.steps[0], next: L11.steps[2] });
+    expect(neighbourSteps(L11, "1.1.3").next).toBeUndefined();
   });
 });
