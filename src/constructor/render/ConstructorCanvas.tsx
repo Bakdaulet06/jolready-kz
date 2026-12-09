@@ -46,6 +46,9 @@ type Props = {
   onSelectApproach?: (side: Approach) => void;
   /** When set, a «+» is drawn at the end of every approach. */
   onAdd?: (side: Approach) => void;
+  /** Drag & drop from the palette: while `dropActive`, every approach is a highlighted drop zone. */
+  dropActive?: boolean;
+  onDropData?: (side: Approach, data: DataTransfer) => void;
 };
 
 const line = (a: Vec, b: Vec) => ({ x1: a.x, y1: a.y, x2: b.x, y2: b.y });
@@ -89,6 +92,8 @@ export default function ConstructorCanvas({
   onSelectParticipant,
   onSelectApproach,
   onAdd,
+  dropActive = false,
+  onDropData,
 }: Props) {
   const { t } = useT();
   const g = geometryOf(scene);
@@ -249,7 +254,29 @@ export default function ConstructorCanvas({
             </Activatable>
           );
         })}
-      {scene.participants.length === 0 && (
+      {/* Drop zones on top of everything while dragging from the palette */}
+      {dropActive &&
+        onDropData &&
+        g.present.map((side) => (
+          <rect
+            key={`drop-${side}`}
+            {...armRect(g, side)}
+            fill={CANVAS.accentSoft}
+            fillOpacity={0.25}
+            stroke={CANVAS.accent}
+            strokeWidth={2}
+            strokeDasharray="6 4"
+            onDragOver={(e) => {
+              e.preventDefault();
+              e.dataTransfer.dropEffect = "copy";
+            }}
+            onDrop={(e) => {
+              e.preventDefault();
+              onDropData(side, e.dataTransfer);
+            }}
+          />
+        ))}
+      {scene.participants.length === 0 && !dropActive && (
         <g pointerEvents="none">
           <rect x={CX - 170} y={CY - 24} width={340} height={48} rx={8} fill={CANVAS.white} stroke={CANVAS.hintStroke} strokeWidth={1.5} />
           <text x={CX} y={CY + 5} textAnchor="middle" fontFamily={HEADLINE} fontWeight={600} fontSize={14} fill={CANVAS.ink}>

@@ -329,7 +329,7 @@ progress bar per step, the active step's explanation row highlighted. **Reuse th
 - [x] Model types + validate + presets + encode/decode (with tests)
 - [x] Solver: conflicts + graph + rules 1–6 + fixtures (tests green before any UI)
 - [x] Canvas rendering from the model (restyle existing SceneRenderer to the design)
-- [ ] Editor: palette, «+» on approaches, selection, properties panel, regulation panel, undo/redo, clear, presets
+- [x] Editor: palette, «+» on approaches, selection, properties panel, regulation panel, undo/redo, clear, presets
 - [ ] Result view: steps panel with reasons + citations (links to reference), validation/deadlock/unsupported messages
 - [ ] Player with animation; live re-solve
 - [ ] «Проверь себя» mode
