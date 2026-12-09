@@ -210,3 +210,128 @@ Rules so the real content drops in later with **no code changes**:
 - **i18n:** `t("key")` for UI strings, `pick(l10n)` for content. A missing key renders the key itself. `<html lang>` is `kk` for Kazakh.
 - **Storage:** every read and write is in try/catch; bad data falls back to an empty state.
 - **Reduced motion:** with `prefers-reduced-motion`, the scene result shows at once (no driving, flash or shake).
+
+---
+
+## Constructor (Конструктор ситуаций) — MAIN FEATURE
+
+The constructor is the app's main differentiator. Users build an intersection situation, press «Решить», and get
+the passing order with a reason + ПДД citation for every participant, plus an animated replay.
+
+**Design:** `design/jolready-design-v3.html`, routes `builder`, `builder-states`, `builder-solve`, `builder-live`,
+`builder-cases`, `builder-quiz`, `builder-share`, `builder-mobile` (tab strip at the top of each builder screen).
+The design's scripts are **mockups**: the solving logic in them is fake (hard-coded order). Use them for look and
+interaction only. The real logic is described below.
+
+### App routes
+`/builder` (edit) · `/builder/solve` (result + player) · `/builder/quiz` («Проверь себя») · `/builder?s=<encoded>` (shared scene)
+
+### Architecture — 6 independent layers (each only knows the layer below)
+```
+src/constructor/
+  model/      scene.ts (types, defaults, version), validate.ts, encode.ts (URL share), presets.ts
+  solver/     index.ts (solve), conflicts.ts (which pairs conflict), graph.ts (yield graph → steps, cycles)
+              rules/ emergency.ts · trafficLight.ts · prioritySigns.ts · equalRightHand.ts · leftTurnYield.ts · pedestrians.ts
+              rules/index.ts (ordered registry)
+  render/     ConstructorCanvas.tsx (SVG layers: roads → markings → signs → lights → paths → participants → UI)
+              registry.ts (element registry: kind → { Render, Panel, defaults, paths })
+              elements/ Car.tsx · Emergency.tsx · Pedestrian.tsx · Sign.tsx · TrafficLight.tsx · Crosswalk.tsx
+  editor/     useEditor.ts (state + history undo/redo), tools (select, add, delete), PropertiesPanel.tsx, Palette.tsx
+  player/     usePlayer.ts (timeline from solver steps: play / pause / step / replay), reuse existing framer-motion car animation
+  modes/      FreeMode.tsx · QuizMode.tsx
+  __tests__/  fixtures/*.json + solver.test.ts + one test file per rule
+```
+
+### Layer 1 — Scene model (pure data, versioned)
+```ts
+type Approach = 'N' | 'S' | 'W' | 'E';
+type Maneuver = 'straight' | 'left' | 'right' | 'uturn';
+type Control =
+  | { kind: 'none' }
+  | { kind: 'sign'; sign: 'main' | 'yield' | 'stop'; mainDirection?: Approach[] }   // plate «направление главной дороги»
+  | { kind: 'light'; state: 'red' | 'yellow' | 'green'; arrow?: 'left' | 'right' };
+type Participant =
+  | { id: string; kind: 'car'; from: Approach; lane: number; maneuver: Maneuver; isMe?: boolean; label: string }
+  | { id: string; kind: 'emergency'; from: Approach; lane: number; maneuver: Maneuver; siren: boolean; label: string }
+  | { id: string; kind: 'pedestrian'; crosswalk: Approach; direction: 'cw' | 'ccw' };
+  // later: tram, bus, scooter — add a union member + registry entry + rule, nothing else changes
+type ConstructorScene = {
+  version: 1;
+  layout: { type: 'cross' | 'T'; rotation: 0 | 90 | 180 | 270; lanes: Partial<Record<Approach, number>> };
+  approaches: Partial<Record<Approach, { control: Control; crosswalk?: boolean }>>;
+  participants: Participant[];
+};
+```
+Must stay compatible with the lessons' `Scene` (write an adapter `toLessonScene` / `fromLessonScene`) so constructor
+situations can become lesson tasks later and lesson scenarios can open in the constructor.
+
+### Layer 2 — Solver (rules engine, the core)
+```ts
+interface Rule {
+  id: string;                       // 'equal-right-hand'
+  priority: number;                 // lower = checked first
+  applies(scene, a, b): boolean;    // does this rule decide between a and b?
+  decide(scene, a, b): { yields: string /* id */; to: string; reason: L10n };
+  citation: { rule: string; refId?: string; signRefId?: string };   // 'п. __ ПДД РК' + reference links
+}
+type SolveResult =
+  | { ok: true; steps: { participants: string[]; reasons: Record<string, Reason[]> }[] }   // same step = move together
+  | { ok: false; kind: 'deadlock'; cycle: string[]; message: L10n; hint: L10n }
+  | { ok: false; kind: 'invalid'; problems: { message: L10n; highlight: string[] }[] }
+  | { ok: false; kind: 'unsupported'; message: L10n; hint: L10n };
+```
+Algorithm: find conflicting pairs (paths cross or merge) → for each pair ask rules in priority order, first rule that
+applies decides → build yield graph → topological sort into steps (non-conflicting participants share a step) →
+a cycle = deadlock. Every reason carries its rule citation.
+
+Rules (priority order):
+1. **emergency** — vehicle with siren goes first
+2. **trafficLight** — light state + additional arrow; with lights, signs are ignored
+3. **prioritySigns** — main / yield / stop, including a **bending main road** (`mainDirection`)
+4. **equalRightHand** — equal intersection: yield to the vehicle on the right
+5. **leftTurnYield** — turning left / U-turn yields to oncoming straight / right
+6. **pedestrians** — a turning vehicle yields to pedestrians on the crosswalk it turns onto
+
+**Rule texts and point numbers are placeholders until the content team verifies them against Приказ МВД РК № 534.**
+Keep every citation in one file `solver/citations.ts` so they can be fixed in one place.
+
+### Validation (before solving) — calm messages, never red errors
+- two participants on the same approach + lane
+- «Главная» on all approaches; lights on only some approaches
+- fewer than 2 vehicles
+- anything the rules don't cover → `unsupported` (never guess)
+
+### Layer 3–4 — Render + Editor
+- Element **registry**: each kind registers `Render`, `Panel` (properties built from standard fields: segmented, toggle, select), `defaults`, `paths(maneuver)`.
+- Editing: tap «+» on an approach or drag from the palette; select → properties panel; select an approach → regulation panel.
+- **Undo/Redo** via history stack; **Очистить**; presets from `presets.ts`.
+- **Live re-solve**: in result view, any change re-runs the solver; show «Порядок изменился» and highlight changed rows.
+
+### Layer 5 — Player
+Timeline from `steps`: cars in a step move together along their paths. Play / Pause / Next step / Replay,
+progress bar per step, the active step's explanation row highlighted. **Reuse the existing framer-motion car animation.**
+
+### Layer 6 — Modes
+- **Свободный**: build → solve → player.
+- **Проверь себя**: canvas locked, user taps cars in order (same-step cars may be tapped in any order among themselves),
+  «Проверить» → two-column comparison + explanation, «Ещё раз», «Показать анимацию».
+- **Share**: `encode.ts` → compact base64url of the scene in `?s=`; opening the link loads the scene. Copy button.
+
+### Presets (`presets.ts`)
+Равнозначный перекрёсток · Главная поворачивает · Поворот налево на зелёный · Спецмашина · Пешеход на переходе ·
+пр. Абая × пр. Достык (Алматы, `real: true`).
+
+### Tests (required — a rules app must be right)
+- `fixtures/*.json`: `{ name, scene, expected: string[][] /* steps */ }` — at least one per rule + combinations + deadlock + invalid.
+- Content team can add fixtures as JSON without code. `npm run test` must pass.
+
+### Build order (constructor)
+- [ ] Model types + validate + presets + encode/decode (with tests)
+- [ ] Solver: conflicts + graph + rules 1–6 + fixtures (tests green before any UI)
+- [ ] Canvas rendering from the model (restyle existing SceneRenderer to the design)
+- [ ] Editor: palette, «+» on approaches, selection, properties panel, regulation panel, undo/redo, clear, presets
+- [ ] Result view: steps panel with reasons + citations (links to reference), validation/deadlock/unsupported messages
+- [ ] Player with animation; live re-solve
+- [ ] «Проверь себя» mode
+- [ ] Share link
+- [ ] Mobile layout (tabs Добавить / Свойства / Порядок, fixed «Решить»)

@@ -6,7 +6,8 @@
   JolReady KZ — combined design reference.
   One shared sidebar + hash router. Each screen is a <template id="tpl-ROUTE"> with its
   screen script in <script type="text/plain" id="js-ROUTE">. Wiring between screens is in WIRING below.
-  Routes: home, lessons(/module|/complete|/exam), l221..l228, situations, builder,
+  Routes: home, lessons(/module|/complete|/exam), l221..l228, situations,
+          builder, builder-states, builder-solve, builder-live, builder-cases, builder-quiz, builder-share, builder-mobile,
           ref, ref-signs, ref-sign, ref-signal, ref-rules, ref-fines, ref-terms, ref-dtp, ref-search
   NOTE: rule numbers and fines in this mockup are placeholders — real values come from the content team
   (Приказ МВД РК № 534, КоАП РК). 1 МРП (2026) = 4 325 ₸.
@@ -3557,7 +3558,7 @@ function toggleEmpty() {
     <div class="flex items-center justify-between pb-2"><h3 class="font-title text-title-md text-light-on-surface">Прогресс по модулям</h3><button type="button" onclick="go('lessons')" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">Все уроки →</button></div>
     <button type="button" onclick="go('lessons')" class="w-full text-left p-3 rounded hover:bg-light-surface-container-low flex items-center gap-4"><span class="font-mono text-label-sm text-light-on-surface-variant w-16 shrink-0">Модуль 1</span><span class="font-label text-label-md text-light-on-surface flex-1">Основы, разметка и сигналы</span><span class="w-40 h-1.5 rounded-full bg-light-surface-container-low overflow-hidden"><span class="block h-full bg-success rounded-full" style="width:100%"></span></span><span class="font-mono text-label-sm text-light-on-surface tabular-nums w-10 text-right">100%</span></button><button type="button" onclick="go('lessons')" class="w-full text-left p-3 rounded hover:bg-light-surface-container-low flex items-center gap-4"><span class="font-mono text-label-sm text-light-on-surface-variant w-16 shrink-0">Модуль 2</span><span class="font-label text-label-md text-light-on-surface flex-1">Проезд перекрёстков</span><span class="w-40 h-1.5 rounded-full bg-light-surface-container-low overflow-hidden"><span class="block h-full bg-warning rounded-full" style="width:67%"></span></span><span class="font-mono text-label-sm text-light-on-surface tabular-nums w-10 text-right">67%</span></button><button type="button" onclick="go('lessons')" class="w-full text-left p-3 rounded hover:bg-light-surface-container-low flex items-center gap-4"><span class="font-mono text-label-sm text-light-on-surface-variant w-16 shrink-0">Модуль 3</span><span class="font-label text-label-md text-light-on-surface flex-1">Скорость, обгон и стоянка</span><span class="w-40 h-1.5 rounded-full bg-light-surface-container-low overflow-hidden"><span class="block h-full bg-light-on-surface rounded-full" style="width:0%"></span></span><span class="font-mono text-label-sm text-light-on-surface tabular-nums w-10 text-right">0%</span></button><button type="button" onclick="go('lessons')" class="w-full text-left p-3 rounded hover:bg-light-surface-container-low flex items-center gap-4"><span class="font-mono text-label-sm text-light-on-surface-variant w-16 shrink-0">Модуль 4</span><span class="font-label text-label-md text-light-on-surface flex-1">Сложные ситуации и ответственность</span><span class="w-40 h-1.5 rounded-full bg-light-surface-container-low overflow-hidden"><span class="block h-full bg-light-on-surface rounded-full" style="width:0%"></span></span><span class="font-mono text-label-sm text-light-on-surface tabular-nums w-10 text-right">0%</span></button>
   </section>
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-4"><button type="button" onclick="go('situations')" class="p-5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left flex flex-col gap-3"><span class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">alt_route</span></span><span class="font-title text-title-md text-light-on-surface">Ситуации</span><span class="font-body text-body-sm text-light-on-surface-variant">2 ситуации из урока 2.2 · скоро больше</span></button><button type="button" onclick="go('builder')" class="p-5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left flex flex-col gap-3"><span class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">edit_road</span></span><span class="font-title text-title-md text-light-on-surface">Конструктор</span><span class="font-body text-body-sm text-light-on-surface-variant">Соберите свою ситуацию на перекрёстке</span></button><button type="button" onclick="go('ref')" class="p-5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left flex flex-col gap-3"><span class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">menu_book</span></span><span class="font-title text-title-md text-light-on-surface">Справочник</span><span class="font-body text-body-sm text-light-on-surface-variant">Знаки, правила, штрафы КоАП РК</span></button></div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4"><button type="button" onclick="go('situations')" class="p-5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left flex flex-col gap-3"><span class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">alt_route</span></span><span class="font-title text-title-md text-light-on-surface">Ситуации</span><span class="font-body text-body-sm text-light-on-surface-variant">2 ситуации из урока 2.2 · скоро больше</span></button><button type="button" onclick="go('builder')" class="p-5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left flex flex-col gap-3"><span class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">edit_road</span></span><span class="font-title text-title-md text-light-on-surface">Конструктор</span><span class="font-body text-body-sm text-light-on-surface-variant">Соберите перекрёсток — покажем порядок проезда</span></button><button type="button" onclick="go('ref')" class="p-5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left flex flex-col gap-3"><span class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">menu_book</span></span><span class="font-title text-title-md text-light-on-surface">Справочник</span><span class="font-body text-body-sm text-light-on-surface-variant">Знаки, правила, штрафы КоАП РК</span></button></div>
 </div>
 </template>
 <script type="text/plain" id="js-home">
@@ -3577,26 +3578,1664 @@ function toggleEmpty() {
 
 </script>
 <template id="tpl-builder">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны конструктора:</span><button type="button" onclick="go('builder')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Основной</button><button type="button" onclick="go('builder-states')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Состояния</button><button type="button" onclick="go('builder-solve')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Решение</button><button type="button" onclick="go('builder-live')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Пересчёт</button><button type="button" onclick="go('builder-cases')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Особые случаи</button><button type="button" onclick="go('builder-quiz')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Проверь себя</button><button type="button" onclick="go('builder-share')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Поделиться</button><button type="button" onclick="go('builder-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><!-- Shared Left Sidebar Navigation -->
+    
 
-<div class="max-w-4xl w-full mx-auto px-8 py-8 flex flex-col gap-6">
-  <header class="flex flex-col gap-1 pb-5 border-b border-light-outline-variant">
-    <h1 class="font-headline text-headline-lg text-light-on-surface">Конструктор ситуаций</h1>
-    <p class="font-body text-body-md text-light-on-surface-variant">Соберите ситуацию — мы покажем, кто едет первым и почему</p>
-  </header>
-  <div class="p-8 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col items-start gap-3">
-    <span class="px-2.5 py-1 rounded border border-warning bg-warning-container text-on-warning-container font-label text-label-sm">Дизайн в работе</span>
-    <h2 class="font-headline text-headline-md text-light-on-surface">Экран появится после макетов конструктора</h2>
-    <ul class="font-body text-body-md text-light-on-surface-variant list-disc pl-5 flex flex-col gap-1">
-      <li>Выбор перекрёстка: крестообразный или Т-образный</li>
-      <li>До 4 машин, направление прямо / налево / направо, отметка «Это я»</li>
-      <li>Знаки и светофоры на каждом въезде</li>
-      <li>Кнопка «Решить»: порядок проезда с пунктом ПДД для каждой машины</li>
-    </ul>
-  </div>
-</div>
+    <!-- Main Constructor Workspace -->
+    <main class="flex-1 min-w-0 px-6 py-5 flex flex-col gap-4">
+
+      <!-- Compact Header -->
+      <header class="flex items-center justify-between gap-4 pb-3 border-b border-light-outline-variant">
+        <div class="flex items-baseline gap-3">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Конструктор ситуаций</h1>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Соберите перекрёсток и проверьте порядок проезда по ПДД РК</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-label-sm text-light-on-surface-variant tabular-nums" id="status-chip" data-design-text-token="label-sm">Объектов: 3</span>
+        </div>
+      </header>
+
+      <!-- 3-Zone Layout: Palette (232px) | Canvas (1fr) | Properties (300px) -->
+      <div class="flex items-start gap-4 flex-1">
+
+        <!-- ZONE 1: Left Palette (~240px) -->
+        <aside class="w-[232px] shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-3 flex flex-col gap-4" aria-label="Палитра объектов">
+
+          <!-- Перекрёсток -->
+          <section class="flex flex-col gap-2">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Перекрёсток</span>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="setIntersection(&#39;cross&#39;)" id="type-cross" class="min-w-0 flex items-center gap-1 px-2 py-2 rounded border border-warning bg-warning-container text-on-warning-container font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">add_road</span>
+                <span>Крест</span>
+              </button>
+              <div class="flex items-center gap-1 min-w-0">
+                <button type="button" onclick="setIntersection(&#39;t&#39;)" id="type-t" class="flex-1 min-w-0 flex items-center gap-1 px-1.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">call_split</span>
+                  <span>Т-обр.</span>
+                </button>
+                <button type="button" onclick="rotateT()" title="Повернуть Т-образный" aria-label="Повернуть Т-образный перекрёсток" class="p-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-light-on-surface-variant shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">rotate_right</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Участники (Repeatable Palette Item component) -->
+          <section class="flex flex-col gap-2 pt-3 border-t border-light-outline-variant">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Участники</span>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="addCar(&#39;regular&#39;)" data-component-id="palette-item" class="min-w-0 flex items-center gap-1.5 px-2 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" aria-hidden="true">directions_car</span>
+                <span>Машина</span>
+              </button>
+              <button type="button" onclick="addCar(&#39;me&#39;)" data-component-id="palette-item" class="min-w-0 flex items-center gap-1.5 px-2 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px] text-warning shrink-0" aria-hidden="true">directions_car</span>
+                <span>Машина «Я»</span>
+              </button>
+              <button type="button" onclick="addCar(&#39;emergency&#39;)" data-component-id="palette-item" class="min-w-0 flex items-center gap-1 px-1.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[15px] text-light-primary shrink-0" aria-hidden="true">local_police</span>
+                <span>Спецмашина</span>
+              </button>
+              <button type="button" onclick="selectPedestrian()" data-component-id="palette-item" class="min-w-0 flex items-center gap-1.5 px-2 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" aria-hidden="true">directions_walk</span>
+                <span>Пешеход</span>
+              </button>
+              <button type="button" disabled class="col-span-2 flex items-center justify-between px-2.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-low cursor-not-allowed font-label text-label-sm text-light-on-surface-variant">
+                <span class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tram</span>
+                  <span>Трамвай</span>
+                </span>
+                <span class="px-1.5 py-0.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant text-[10px] font-mono">скоро</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Регулирование -->
+          <section class="flex flex-col gap-2 pt-3 border-t border-light-outline-variant">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Регулирование</span>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="applyRegulation(&#39;main&#39;)" data-component-id="palette-item" class="flex items-center gap-1.5 px-2 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface text-left">
+                <span class="w-3.5 h-3.5 rotate-45 border border-light-on-surface bg-warning-container shrink-0"></span>
+                <span class="leading-tight">Главная</span>
+              </button>
+              <button type="button" onclick="applyRegulation(&#39;yield&#39;)" data-component-id="palette-item" class="flex items-center gap-1.5 px-2 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface text-left">
+                <span class="material-symbols-outlined text-[16px] text-light-primary shrink-0" aria-hidden="true">change_history</span>
+                <span class="leading-tight">Уступите</span>
+              </button>
+              <button type="button" onclick="applyRegulation(&#39;stop&#39;)" data-component-id="palette-item" class="flex items-center gap-1.5 px-2 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface text-left">
+                <span class="material-symbols-outlined text-[16px] text-light-primary shrink-0" aria-hidden="true" data-original-icon="octagon">circle</span>
+                <span class="leading-tight">Стоп 2.5</span>
+              </button>
+              <button type="button" onclick="applyRegulation(&#39;plate&#39;)" data-component-id="palette-item" class="flex items-center gap-1.5 px-2 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface text-left">
+                <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" aria-hidden="true">turn_right</span>
+                <span class="leading-tight">Табл. 7.13</span>
+              </button>
+              <button type="button" onclick="applyRegulation(&#39;traffic_light&#39;)" data-component-id="palette-item" class="flex items-center gap-1.5 px-2 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface text-left">
+                <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" aria-hidden="true">traffic</span>
+                <span class="leading-tight">Светофор</span>
+              </button>
+              <button type="button" onclick="toggleCrosswalk()" data-component-id="palette-item" class="flex items-center gap-1.5 px-2 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface text-left">
+                <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" aria-hidden="true" data-original-icon="crosswalk"> circle </span>
+                <span class="leading-tight">Переход</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Готовые примеры -->
+          <section class="flex flex-col gap-1.5 pt-3 border-t border-light-outline-variant">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Готовые примеры</span>
+            <button type="button" onclick="loadPreset(&#39;equal&#39;)" id="preset-equal" class="w-full text-left px-2.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface transition-colors duration-state-change">
+              Равнозначный перекрёсток
+            </button>
+            <button type="button" onclick="loadPreset(&#39;mainTurn&#39;)" id="preset-mainTurn" class="w-full text-left px-2.5 py-2 rounded border border-warning bg-warning-container text-on-warning-container font-label text-label-sm transition-colors duration-state-change">
+              Главная поворачивает
+            </button>
+            <button type="button" onclick="loadPreset(&#39;greenLeft&#39;)" id="preset-greenLeft" class="w-full text-left px-2.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface transition-colors duration-state-change">
+              Поворот налево на зелёный
+            </button>
+            <button type="button" onclick="loadPreset(&#39;almaty&#39;)" id="preset-almaty" class="w-full text-left px-2.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface flex items-center justify-between gap-1.5 transition-colors duration-state-change">
+              <span>пр. Абая × пр. Достык</span>
+              <span class="px-1.5 py-0.5 rounded bg-light-surface-container font-mono text-[10px] text-light-on-surface-variant shrink-0">Алматы</span>
+            </button>
+          </section>
+
+        </aside>
+
+        <!-- ZONE 2: Center Canvas -->
+        <section class="flex-1 min-w-0 flex flex-col gap-3" aria-label="Холст ситуации">
+
+          <!-- Toolbar above canvas -->
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1 min-w-0">
+              <button type="button" title="Отменить" class="px-2 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">undo</span>
+                <span>Отменить</span>
+              </button>
+              <button type="button" title="Повторить" class="px-2 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">redo</span>
+                <span>Повторить</span>
+              </button>
+              <button type="button" onclick="clearCanvas()" class="px-2 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_sweep</span>
+                <span>Очистить</span>
+              </button>
+              <button type="button" onclick="go('builder-share')" class="px-2 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span>
+                <span>Поделиться</span>
+              </button>
+            </div>
+
+            <!-- Mode Toggle -->
+            <div class="inline-flex rounded border border-light-outline-variant bg-light-surface-container-low p-0.5 shrink-0" role="group" aria-label="Режим конструктора">
+              <button type="button" class="px-3 py-1 rounded bg-warning-container border border-warning text-on-warning-container font-label text-label-sm whitespace-nowrap">Свободный</button>
+              <button type="button" onclick="go(&#39;builder-quiz&#39;)" class="px-3 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm whitespace-nowrap">Проверь себя</button>
+            </div>
+          </div>
+
+          <!-- Top-down Intersection Scene SVG -->
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-3 flex flex-col gap-3">
+            <div class="w-full rounded border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+              <svg id="scene-svg" viewBox="0 0 560 440" class="w-full h-auto block select-none" role="img" aria-label="Схема перекрёстка">
+                <!-- Background & Quarters -->
+                <rect width="560" height="440" fill="#EAE7E1"></rect>
+                <rect x="0" y="0" width="196" height="140" rx="8" fill="#F3F1ED"></rect>
+                <rect x="364" y="0" width="196" height="140" rx="8" fill="#F3F1ED"></rect>
+                <rect x="0" y="300" width="196" height="140" rx="8" fill="#F3F1ED"></rect>
+                <rect x="364" y="300" width="196" height="140" rx="8" fill="#F3F1ED"></rect>
+
+                <!-- Roads -->
+                <rect id="road-v" x="200" y="0" width="160" height="440" fill="#475569"></rect>
+                <rect id="road-h" x="0" y="144" width="560" height="152" fill="#475569"></rect>
+                <rect x="200" y="144" width="160" height="152" fill="#475569"></rect>
+
+                <!-- Clickable Entry Zones -->
+                <rect onclick="selectEntry(&#39;N&#39;)" x="200" y="0" width="160" height="130" fill="transparent" class="svg-btn"></rect>
+                <rect onclick="selectEntry(&#39;S&#39;)" x="200" y="310" width="160" height="130" fill="transparent" class="svg-btn"></rect>
+                <rect onclick="selectEntry(&#39;W&#39;)" x="0" y="144" width="185" height="152" fill="transparent" class="svg-btn"></rect>
+                <rect onclick="selectEntry(&#39;E&#39;)" x="375" y="144" width="185" height="152" fill="transparent" class="svg-btn"></rect>
+
+                <!-- Center Dashed Markings -->
+                <line x1="280" y1="0" x2="280" y2="128" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+                <line x1="280" y1="312" x2="280" y2="440" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+                <line x1="0" y1="220" x2="184" y2="220" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+                <line x1="376" y1="220" x2="560" y2="220" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+
+                <!-- Stop Lines -->
+                <line x1="204" y1="138" x2="278" y2="138" stroke="#FFFFFF" stroke-width="3"></line>
+                <line x1="282" y1="302" x2="356" y2="302" stroke="#FFFFFF" stroke-width="3"></line>
+                <line x1="194" y1="222" x2="194" y2="292" stroke="#FFFFFF" stroke-width="3"></line>
+                <line x1="366" y1="148" x2="366" y2="218" stroke="#FFFFFF" stroke-width="3"></line>
+
+                <!-- Optional Crosswalk Layer -->
+                <g id="crosswalk-layer" opacity="0.9">
+                  <g fill="#FFFFFF" opacity="0.85">
+                    <rect x="208" y="118" width="10" height="16" rx="1"></rect>
+                    <rect x="226" y="118" width="10" height="16" rx="1"></rect>
+                    <rect x="244" y="118" width="10" height="16" rx="1"></rect>
+                    <rect x="262" y="118" width="10" height="16" rx="1"></rect>
+                    <rect x="288" y="118" width="10" height="16" rx="1"></rect>
+                    <rect x="306" y="118" width="10" height="16" rx="1"></rect>
+                    <rect x="324" y="118" width="10" height="16" rx="1"></rect>
+                    <rect x="342" y="118" width="10" height="16" rx="1"></rect>
+                  </g>
+                </g>
+
+                <!-- Main Road Highlight (for Main Turn preset) -->
+                <g id="main-road-highlight">
+                  <path d="M 280 440 L 280 220 L 560 220" fill="none" stroke="#FEF3C7" stroke-width="4" stroke-dasharray="6 4" opacity="0.7"></path>
+                </g>
+
+                <!-- Entry "+" Buttons -->
+                <g onclick="addCarAt(&#39;N&#39;)" class="svg-btn" id="plus-N">
+                  <circle cx="240" cy="36" r="13" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"></circle>
+                  <path d="M235 36 H245 M240 31 V41" stroke="#1C1917" stroke-width="2" stroke-linecap="round"></path>
+                </g>
+                <g onclick="addCarAt(&#39;S&#39;)" class="svg-btn" id="plus-S">
+                  <circle cx="320" cy="404" r="13" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"></circle>
+                  <path d="M315 404 H325 M320 399 V409" stroke="#1C1917" stroke-width="2" stroke-linecap="round"></path>
+                </g>
+                <g onclick="addCarAt(&#39;W&#39;)" class="svg-btn" id="plus-W">
+                  <circle cx="44" cy="258" r="13" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"></circle>
+                  <path d="M39 258 H49 M44 253 V263" stroke="#1C1917" stroke-width="2" stroke-linecap="round"></path>
+                </g>
+                <g onclick="addCarAt(&#39;E&#39;)" class="svg-btn" id="plus-E">
+                  <circle cx="516" cy="182" r="13" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"></circle>
+                  <path d="M511 182 H521 M516 177 V187" stroke="#1C1917" stroke-width="2" stroke-linecap="round"></path>
+                </g>
+
+                <!-- Signs Layer -->
+                <g id="signs-layer">
+                  <!-- South Main Road + 7.13 -->
+                  <g transform="translate(372, 314)">
+                    <polygon points="14,0 28,14 14,28 0,14" fill="#FEF3C7" stroke="#1C1917" stroke-width="1.5"></polygon>
+                    <polygon points="14,5 23,14 14,23 5,14" fill="#B45309"></polygon>
+                    <rect x="2" y="31" width="24" height="24" rx="3" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.2"></rect>
+                    <path d="M14 51 V40 H23" fill="none" stroke="#1C1917" stroke-width="3"></path>
+                    <path d="M14 40 V35 M14 40 H6" fill="none" stroke="#1C1917" stroke-width="1.2"></path>
+                  </g>
+                  <!-- West Yield -->
+                  <g transform="translate(158, 308)">
+                    <polygon points="14,26 2,4 26,4" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.5"></polygon>
+                  </g>
+                  <!-- North Yield -->
+                  <g transform="translate(162, 108)">
+                    <polygon points="14,26 2,4 26,4" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.5"></polygon>
+                  </g>
+                </g>
+
+                <!-- Maneuver Arrows Layer (faint when unselected, clearer when selected) -->
+                <g id="arrows-layer"></g>
+
+                <!-- Cars Layer -->
+                <g id="cars-layer"></g>
+
+                <!-- Pedestrian -->
+                <g id="ped-layer" onclick="selectPedestrian()" class="svg-btn" transform="translate(332, 114)">
+                  <circle cx="10" cy="10" r="9" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.5"></circle>
+                  <circle cx="10" cy="7" r="2.2" fill="#1C1917"></circle>
+                  <path d="M7 15 L10 10 L13 15" stroke="#1C1917" stroke-width="1.5" fill="none"></path>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Primary Yellow CTA -->
+            <button type="button" onclick="go(&#39;builder-solve&#39;)" class="w-full py-3 px-4 rounded bg-warning hover:opacity-95 text-on-warning font-label text-label-lg flex items-center justify-center gap-2 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+              <span data-design-text-token="label-lg">Решить ситуацию</span>
+            </button>
+          </div>
+
+        </section>
+
+        <!-- ZONE 3: Right Properties Panel (~320px) -->
+        <aside class="w-[300px] shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-4" aria-label="Панель свойств" id="props-panel">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+            <h2 class="font-headline text-title-md text-light-on-surface" id="props-title" data-design-text-token="title-md">Свойства: Машина A</h2>
+            <span class="px-2 py-0.5 rounded bg-warning-container border border-warning font-mono text-label-sm text-on-warning-container" id="props-badge">Выбрано</span>
+          </div>
+
+          <div id="props-body" class="flex flex-col gap-4">
+            <!-- Letter segments -->
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Обозначение</span>
+              <div class="grid grid-cols-6 gap-1" id="prop-letters">
+                <button type="button" onclick="updateCarProp(&#39;letter&#39;,&#39;A&#39;)" class="py-1.5 rounded border border-warning bg-warning-container text-on-warning-container font-mono text-label-sm">A</button>
+                <button type="button" onclick="updateCarProp(&#39;letter&#39;,&#39;B&#39;)" class="py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-label-sm text-light-on-surface">B</button>
+                <button type="button" onclick="updateCarProp(&#39;letter&#39;,&#39;C&#39;)" class="py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-label-sm text-light-on-surface">C</button>
+                <button type="button" onclick="updateCarProp(&#39;letter&#39;,&#39;D&#39;)" class="py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-label-sm text-light-on-surface">D</button>
+                <button type="button" onclick="updateCarProp(&#39;letter&#39;,&#39;E&#39;)" class="py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-label-sm text-light-on-surface">E</button>
+                <button type="button" onclick="updateCarProp(&#39;letter&#39;,&#39;F&#39;)" class="py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-label-sm text-light-on-surface">F</button>
+              </div>
+            </div>
+
+            <!-- Direction segments -->
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Откуда едет</span>
+              <div class="grid grid-cols-4 gap-1" id="prop-dirs">
+                <button type="button" onclick="updateCarProp(&#39;dir&#39;,&#39;N&#39;)" class="py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">С</button>
+                <button type="button" onclick="updateCarProp(&#39;dir&#39;,&#39;S&#39;)" class="py-1.5 rounded border border-warning bg-warning-container text-on-warning-container font-label text-label-sm">Ю</button>
+                <button type="button" onclick="updateCarProp(&#39;dir&#39;,&#39;W&#39;)" class="py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">З</button>
+                <button type="button" onclick="updateCarProp(&#39;dir&#39;,&#39;E&#39;)" class="py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">В</button>
+              </div>
+            </div>
+
+            <!-- Maneuver segments -->
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Манёвр</span>
+              <div class="grid grid-cols-2 gap-1.5" id="prop-maneuvers">
+                <button type="button" onclick="updateCarProp(&#39;maneuver&#39;,&#39;straight&#39;)" class="py-2 px-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+                  <span>Прямо</span>
+                </button>
+                <button type="button" onclick="updateCarProp(&#39;maneuver&#39;,&#39;left&#39;)" class="py-2 px-2.5 rounded border border-warning bg-warning-container text-on-warning-container font-label text-label-sm flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">turn_left</span>
+                  <span>Налево</span>
+                </button>
+                <button type="button" onclick="updateCarProp(&#39;maneuver&#39;,&#39;right&#39;)" class="py-2 px-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">turn_right</span>
+                  <span>Направо</span>
+                </button>
+                <button type="button" onclick="updateCarProp(&#39;maneuver&#39;,&#39;uturn&#39;)" class="py-2 px-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">u_turn_left</span>
+                  <span>Разворот</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Checkbox: Это я -->
+            <label class="flex items-center justify-between p-2.5 rounded border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Это я (моя машина)</span>
+              <input type="checkbox" id="prop-isme" checked onchange="toggleIsMe(this.checked)" class="rounded border-light-outline text-warning focus:ring-warning">
+            </label>
+
+            <!-- Delete -->
+            <button type="button" onclick="deleteSelectedCar()" class="w-full py-2 px-3 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-sm text-light-on-surface-variant flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+              <span>Удалить участника</span>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+    </main></div>
 </template>
 <script type="text/plain" id="js-builder">
+const state = {
+      intersection: 'cross',
+      selectedId: 'A',
+      selectedType: 'car', // 'car' | 'entry' | 'ped' | null
+      cars: [
+        { id: 'A', letter: 'A', dir: 'S', maneuver: 'left', isMe: true, kind: 'me' },
+        { id: 'B', letter: 'B', dir: 'W', maneuver: 'straight', isMe: false, kind: 'regular' },
+        { id: 'C', letter: 'C', dir: 'E', maneuver: 'right', isMe: false, kind: 'regular' }
+      ],
+      crosswalk: true
+    };
 
+    const carCoords = {
+      N: { x: 222, y: 74, w: 36, h: 52, arrow: 'M240 128 V178' },
+      S: { x: 302, y: 314, w: 36, h: 52, arrow: 'M320 312 V220 H210' },
+      W: { x: 124, y: 240, w: 52, h: 36, arrow: 'M178 258 H345' },
+      E: { x: 384, y: 164, w: 52, h: 36, arrow: 'M382 182 H320 V110' }
+    };
+
+    function renderScene() {
+      const carsLayer = document.getElementById('cars-layer');
+      const arrowsLayer = document.getElementById('arrows-layer');
+      carsLayer.innerHTML = '';
+      arrowsLayer.innerHTML = '';
+
+      state.cars.forEach(c => {
+        const pos = carCoords[c.dir];
+        const isSel = state.selectedType === 'car' && state.selectedId === c.id;
+        const fill = c.isMe ? '#FEF3C7' : (c.kind === 'emergency' ? '#DBEAFE' : '#FFFFFF');
+        const stroke = isSel ? '#B45309' : '#1C1917';
+        const sw = isSel ? 3 : 1.8;
+
+        // Arrow
+        let d = pos.arrow;
+        if (c.maneuver === 'straight') {
+          if (c.dir === 'S') d = 'M320 312 V160';
+          if (c.dir === 'N') d = 'M240 128 V280';
+          if (c.dir === 'W') d = 'M178 258 H345';
+          if (c.dir === 'E') d = 'M382 182 H215';
+        } else if (c.maneuver === 'left') {
+          if (c.dir === 'S') d = 'M320 312 V200 H185';
+          if (c.dir === 'N') d = 'M240 128 V240 H375';
+          if (c.dir === 'W') d = 'M178 258 H298 V120';
+          if (c.dir === 'E') d = 'M382 182 H262 V320';
+        } else if (c.maneuver === 'right') {
+          if (c.dir === 'S') d = 'M320 312 V258 H390';
+          if (c.dir === 'N') d = 'M240 128 V182 H170';
+          if (c.dir === 'W') d = 'M178 258 H240 V330';
+          if (c.dir === 'E') d = 'M382 182 H320 V110';
+        } else {
+          if (c.dir === 'S') d = 'M320 312 V245 H240 V315';
+          if (c.dir === 'N') d = 'M240 128 V195 H320 V125';
+        }
+
+        arrowsLayer.innerHTML += `<path d="${d}" fill="none" stroke="${isSel ? '#FBBF24' : '#E2E8F0'}" stroke-width="${isSel ? 3 : 2}" stroke-dasharray="5 4" opacity="${isSel ? 0.95 : 0.4}" />`;
+
+        carsLayer.innerHTML += `
+          <g onclick="selectCar('${c.id}')" class="svg-btn">
+            <rect x="${pos.x}" y="${pos.y}" width="${pos.w}" height="${pos.h}" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />
+            <text x="${pos.x + pos.w / 2}" y="${pos.y + pos.h / 2 + 5}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#1C1917">${c.letter}</text>
+          </g>
+        `;
+      });
+
+      document.getElementById('status-chip').textContent = 'Объектов: ' + state.cars.length;
+    }
+
+    function selectCar(id) {
+      state.selectedType = 'car';
+      state.selectedId = id;
+      const c = state.cars.find(x => x.id === id);
+      if (c) {
+        document.getElementById('props-title').textContent = 'Свойства: Машина ' + c.letter;
+        document.getElementById('prop-isme').checked = c.isMe;
+      }
+      renderScene();
+    }
+
+    function selectEntry(dir) {
+      const names = { N: 'Север (сверху)', S: 'Юг (снизу)', W: 'Запад (слева)', E: 'Восток (справа)' };
+      document.getElementById('props-title').textContent = 'Въезд: ' + names[dir];
+    }
+
+    function selectPedestrian() {
+      document.getElementById('props-title').textContent = 'Свойства: Пешеход';
+    }
+
+    function updateCarProp(key, val) {
+      const c = state.cars.find(x => x.id === state.selectedId);
+      if (!c) return;
+      c[key] = val;
+      renderScene();
+    }
+
+    function toggleIsMe(checked) {
+      const c = state.cars.find(x => x.id === state.selectedId);
+      if (!c) return;
+      c.isMe = checked;
+      renderScene();
+    }
+
+    function deleteSelectedCar() {
+      state.cars = state.cars.filter(x => x.id !== state.selectedId);
+      state.selectedId = state.cars[0]?.id || null;
+      renderScene();
+    }
+
+    function addCarAt(dir) {
+      if (state.cars.some(c => c.dir === dir)) {
+        selectCar(state.cars.find(c => c.dir === dir).id);
+        return;
+      }
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+      const used = state.cars.map(c => c.letter);
+      const next = letters.find(l => !used.includes(l)) || 'F';
+      state.cars.push({ id: next, letter: next, dir, maneuver: 'straight', isMe: false, kind: 'regular' });
+      selectCar(next);
+    }
+
+    function addCar(kind) {
+      const freeDir = ['N', 'S', 'W', 'E'].find(d => !state.cars.some(c => c.dir === d));
+      if (!freeDir) return;
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+      const used = state.cars.map(c => c.letter);
+      const next = letters.find(l => !used.includes(l)) || 'F';
+      state.cars.push({ id: next, letter: next, dir: freeDir, maneuver: 'straight', isMe: kind === 'me', kind });
+      selectCar(next);
+    }
+
+    function setIntersection(t) {
+      state.intersection = t;
+      document.getElementById('road-v').setAttribute('y', t === 't' ? '144' : '0');
+      document.getElementById('road-v').setAttribute('height', t === 't' ? '296' : '440');
+    }
+
+    function rotateT() {
+      setIntersection('t');
+    }
+
+    function toggleCrosswalk() {
+      state.crosswalk = !state.crosswalk;
+      document.getElementById('crosswalk-layer').setAttribute('opacity', state.crosswalk ? '0.9' : '0');
+    }
+
+    function applyRegulation() {}
+
+    function loadPreset(name) {
+      ['equal', 'mainTurn', 'greenLeft', 'almaty'].forEach(p => {
+        const el = document.getElementById('preset-' + p);
+        el.className = p === name
+          ? 'w-full text-left px-2.5 py-2 rounded border border-warning bg-warning-container text-on-warning-container font-label text-label-sm flex items-center justify-between gap-1.5'
+          : 'w-full text-left px-2.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface flex items-center justify-between gap-1.5';
+      });
+      if (name === 'equal') {
+        state.cars = [
+          { id: 'A', letter: 'A', dir: 'S', maneuver: 'straight', isMe: true, kind: 'me' },
+          { id: 'B', letter: 'B', dir: 'E', maneuver: 'straight', isMe: false, kind: 'regular' }
+        ];
+      } else if (name === 'mainTurn') {
+        state.cars = [
+          { id: 'A', letter: 'A', dir: 'S', maneuver: 'left', isMe: true, kind: 'me' },
+          { id: 'B', letter: 'B', dir: 'W', maneuver: 'straight', isMe: false, kind: 'regular' },
+          { id: 'C', letter: 'C', dir: 'E', maneuver: 'right', isMe: false, kind: 'regular' }
+        ];
+      } else {
+        state.cars = [
+          { id: 'A', letter: 'A', dir: 'S', maneuver: 'left', isMe: true, kind: 'me' },
+          { id: 'B', letter: 'B', dir: 'N', maneuver: 'straight', isMe: false, kind: 'regular' },
+          { id: 'C', letter: 'C', dir: 'W', maneuver: 'right', isMe: false, kind: 'regular' }
+        ];
+      }
+      selectCar('A');
+    }
+
+    function clearCanvas() {
+      state.cars = [];
+      state.selectedType = null;
+      document.getElementById('props-title').textContent = 'Ничего не выбрано';
+      renderScene();
+    }
+
+    renderScene();
+</script>
+<template id="tpl-builder-solve">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны конструктора:</span><button type="button" onclick="go('builder')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Основной</button><button type="button" onclick="go('builder-states')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Состояния</button><button type="button" onclick="go('builder-solve')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Решение</button><button type="button" onclick="go('builder-live')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Пересчёт</button><button type="button" onclick="go('builder-cases')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Особые случаи</button><button type="button" onclick="go('builder-quiz')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Проверь себя</button><button type="button" onclick="go('builder-share')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Поделиться</button><button type="button" onclick="go('builder-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><!-- Shared Left Sidebar Navigation -->
+    
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 px-6 py-5 flex flex-col gap-4">
+
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-4 pb-3 border-b border-light-outline-variant">
+        <div class="flex items-baseline gap-3">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Порядок проезда</h1>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Логический разбор ситуации по правилам ПДД РК</span>
+        </div>
+        <button type="button" onclick="go(&#39;builder&#39;)" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface flex items-center gap-1.5 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+          <span data-design-text-token="label-sm">Изменить ситуацию</span>
+        </button>
+      </header>
+
+      <!-- 2-Column Solved View: Center Canvas + Player (flex-1) | Right Order Panel (360px) -->
+      <div class="flex items-start gap-5 flex-1">
+
+        <!-- Canvas + Animation Player -->
+        <section class="flex-1 min-w-0 flex flex-col gap-3" aria-label="Схема и плеер проезда">
+
+          <!-- Toolbar -->
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-warning-container border border-warning font-mono text-label-sm text-on-warning-container">Решено</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Нерегулируемый перекрёсток · Главная дорога (В–З)</span>
+            </div>
+            <div class="inline-flex rounded border border-light-outline-variant bg-light-surface-container-low p-0.5 shrink-0">
+              <button type="button" class="px-3 py-1 rounded bg-warning-container border border-warning text-on-warning-container font-label text-label-sm whitespace-nowrap">Свободный</button>
+              <button type="button" onclick="go(&#39;builder-quiz&#39;)" class="px-3 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm whitespace-nowrap">Проверь себя</button>
+            </div>
+          </div>
+
+          <!-- Intersection SVG with Queue Order Badges -->
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-3 flex flex-col gap-3">
+            <div class="w-full rounded border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+              <svg viewBox="0 0 600 420" class="w-full h-auto block select-none" role="img" aria-label="Схема перекрёстка с номерами очереди">
+                <rect width="600" height="420" fill="#EAE7E1"></rect>
+                <rect x="0" y="0" width="212" height="134" rx="8" fill="#F3F1ED"></rect>
+                <rect x="388" y="0" width="212" height="134" rx="8" fill="#F3F1ED"></rect>
+                <rect x="0" y="286" width="212" height="134" rx="8" fill="#F3F1ED"></rect>
+                <rect x="388" y="286" width="212" height="134" rx="8" fill="#F3F1ED"></rect>
+
+                <!-- Roads -->
+                <rect x="216" y="0" width="168" height="420" fill="#475569"></rect>
+                <rect x="0" y="138" width="600" height="144" fill="#475569"></rect>
+
+                <!-- Markings -->
+                <line x1="300" y1="0" x2="300" y2="122" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+                <line x1="300" y1="298" x2="300" y2="420" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+                <line x1="0" y1="210" x2="198" y2="210" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+                <line x1="402" y1="210" x2="600" y2="210" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+
+                <!-- Main Road Highlight (West-East) -->
+                <line x1="0" y1="210" x2="600" y2="210" stroke="#FEF3C7" stroke-width="3" stroke-dasharray="6 4" opacity="0.55"></line>
+
+                <!-- Signs -->
+                <!-- West Main Road 2.1 -->
+                <g transform="translate(174, 294)">
+                  <polygon points="14,0 28,14 14,28 0,14" fill="#FEF3C7" stroke="#1C1917" stroke-width="1.5"></polygon>
+                  <polygon points="14,5 23,14 14,23 5,14" fill="#B45309"></polygon>
+                </g>
+                <!-- East Main Road 2.1 -->
+                <g transform="translate(398, 98)">
+                  <polygon points="14,0 28,14 14,28 0,14" fill="#FEF3C7" stroke="#1C1917" stroke-width="1.5"></polygon>
+                  <polygon points="14,5 23,14 14,23 5,14" fill="#B45309"></polygon>
+                </g>
+                <!-- South Yield 2.4 -->
+                <g transform="translate(396, 294)">
+                  <polygon points="14,26 2,4 26,4" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.5"></polygon>
+                </g>
+
+                <!-- Trajectories -->
+                <path id="path-B" d="M 164 246 H 430" fill="none" stroke="#FBBF24" stroke-width="3" stroke-dasharray="6 4" opacity="0.95"></path>
+                <path id="path-C" d="M 436 174 H 170" fill="none" stroke="#FBBF24" stroke-width="3" stroke-dasharray="6 4" opacity="0.95"></path>
+                <path id="path-A" d="M 336 306 V 192 H 190" fill="none" stroke="#E2E8F0" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.45"></path>
+
+                <!-- Car B (West -> Straight, Queue #1) -->
+                <g id="car-B">
+                  <rect id="car-B-rect" x="110" y="228" width="54" height="36" rx="5" fill="#FFFFFF" stroke="#B45309" stroke-width="3"></rect>
+                  <text x="137" y="251" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#1C1917">B</text>
+                  <!-- Black Square Queue Badge: 1 -->
+                  <rect x="98" y="216" width="22" height="22" rx="4" fill="#1C1917"></rect>
+                  <text x="109" y="232" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13" fill="#FFFFFF">1</text>
+                </g>
+
+                <!-- Car C (East -> Straight, Queue #1) -->
+                <g id="car-C">
+                  <rect id="car-C-rect" x="436" y="156" width="54" height="36" rx="5" fill="#FFFFFF" stroke="#B45309" stroke-width="3"></rect>
+                  <text x="463" y="179" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#1C1917">C</text>
+                  <!-- Black Square Queue Badge: 1 -->
+                  <rect x="480" y="144" width="22" height="22" rx="4" fill="#1C1917"></rect>
+                  <text x="491" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13" fill="#FFFFFF">1</text>
+                </g>
+
+                <!-- Car A (South -> Left, "Я", Queue #2) -->
+                <g id="car-A">
+                  <rect id="car-A-rect" x="318" y="308" width="36" height="54" rx="5" fill="#FEF3C7" stroke="#1C1917" stroke-width="1.8"></rect>
+                  <text x="336" y="340" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#1C1917">A</text>
+                  <!-- Black Square Queue Badge: 2 -->
+                  <rect x="342" y="296" width="22" height="22" rx="4" fill="#1C1917"></rect>
+                  <text x="353" y="312" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13" fill="#FFFFFF">2</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Animation Player Controls -->
+            <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-3 flex flex-col gap-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="setStep(1)" class="px-3 py-1.5 rounded bg-warning text-on-warning font-label text-label-sm flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+                    <span>Играть</span>
+                  </button>
+                  <button type="button" class="px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-sm text-light-on-surface flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">pause</span>
+                    <span>Пауза</span>
+                  </button>
+                  <button type="button" onclick="nextStep()" class="px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-sm text-light-on-surface flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">skip_next</span>
+                    <span>Следующий шаг</span>
+                  </button>
+                  <button type="button" onclick="setStep(1)" class="px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-sm text-light-on-surface-variant flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">replay</span>
+                    <span>Заново</span>
+                  </button>
+                </div>
+                <span class="font-mono text-label-sm text-light-on-surface tabular-nums" id="step-label">Шаг 1 из 2</span>
+              </div>
+
+              <!-- Step Progress Bar -->
+              <div class="grid grid-cols-2 gap-1.5">
+                <div id="prog-1" class="h-2 rounded-full bg-warning"></div>
+                <div id="prog-2" class="h-2 rounded-full bg-light-surface-container-high"></div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Right Panel: Порядок проезда -->
+        <aside class="w-[340px] shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-4" aria-label="Порядок проезда и объяснения">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Порядок проезда</h2>
+            <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">3 участника</span>
+          </div>
+
+          <!-- Step-by-step Explanation Rows (Repeatable component) -->
+          <div class="flex flex-col gap-3">
+
+            <!-- Step 1 (Active during animation) -->
+            <div id="row-step-1" onclick="setStep(1)" data-component-id="explanation-row" class="p-3 rounded border border-warning bg-warning-container flex flex-col gap-2 cursor-pointer transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded bg-light-on-surface text-light-surface-container-lowest font-mono text-label-sm flex items-center justify-center shrink-0">1</span>
+                  <span class="font-headline text-label-lg text-on-warning-container" data-design-text-token="label-lg">Шаг 1 — B и C (одновременно)</span>
+                </div>
+              </div>
+              <p class="font-body text-body-sm text-on-warning-container" data-design-text-token="body-sm">
+                B и C движутся по главной дороге во встречных направлениях прямо и не пересекают траектории друг друга.
+              </p>
+              <div class="flex items-center gap-1.5">
+                <a href="#/ref-rules" class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-warning bg-light-surface-container-lowest font-mono text-label-sm text-on-warning-container hover:underline">
+                  <span>п. 13.9 ПДД РК</span>
+                  <span class="material-symbols-outlined text-[12px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div id="row-step-2" onclick="setStep(2)" data-component-id="explanation-row" class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-2 cursor-pointer transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded bg-light-on-surface text-light-surface-container-lowest font-mono text-label-sm flex items-center justify-center shrink-0">2</span>
+                  <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Шаг 2 — A (Моя машина)</span>
+                </div>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                A уступает B и C → перед въездом A установлен знак 2.4 «Уступите дорогу», B и C находятся на главной дороге.
+              </p>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <a href="#/ref-sign" class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-label-sm text-light-on-surface hover:underline">
+                  <span>Знак 2.4</span>
+                  <span class="material-symbols-outlined text-[12px]" aria-hidden="true">open_in_new</span>
+                </a>
+                <a href="#/ref-rules" class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-label-sm text-light-on-surface hover:underline">
+                  <span>п. 13.9 ПДД РК</span>
+                  <span class="material-symbols-outlined text-[12px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Action -->
+          <div class="pt-2 border-t border-light-outline-variant flex flex-col gap-2">
+            <button type="button" onclick="go(&#39;builder&#39;)" class="w-full py-2.5 px-4 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-md text-light-on-surface flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md">Изменить ситуацию</span>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+    </main></div>
+</template>
+<script type="text/plain" id="js-builder-solve">
+let currentStep = 1;
+    function setStep(s) {
+      currentStep = s;
+      document.getElementById('step-label').textContent = 'Шаг ' + s + ' из 2';
+      document.getElementById('prog-1').className = 'h-2 rounded-full bg-warning';
+      document.getElementById('prog-2').className = s === 2 ? 'h-2 rounded-full bg-warning' : 'h-2 rounded-full bg-light-surface-container-high';
+
+      document.getElementById('row-step-1').className = s === 1
+        ? 'p-3 rounded border border-warning bg-warning-container flex flex-col gap-2 cursor-pointer transition-colors duration-state-change'
+        : 'p-3 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-2 cursor-pointer transition-colors duration-state-change';
+      document.getElementById('row-step-2').className = s === 2
+        ? 'p-3 rounded border border-warning bg-warning-container flex flex-col gap-2 cursor-pointer transition-colors duration-state-change'
+        : 'p-3 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-2 cursor-pointer transition-colors duration-state-change';
+
+      document.getElementById('car-B-rect').setAttribute('stroke', s === 1 ? '#B45309' : '#1C1917');
+      document.getElementById('car-B-rect').setAttribute('stroke-width', s === 1 ? '3' : '1.8');
+      document.getElementById('car-C-rect').setAttribute('stroke', s === 1 ? '#B45309' : '#1C1917');
+      document.getElementById('car-C-rect').setAttribute('stroke-width', s === 1 ? '3' : '1.8');
+      document.getElementById('car-A-rect').setAttribute('stroke', s === 2 ? '#B45309' : '#1C1917');
+      document.getElementById('car-A-rect').setAttribute('stroke-width', s === 2 ? '3' : '1.8');
+
+      document.getElementById('path-B').setAttribute('opacity', s === 1 ? '0.95' : '0.3');
+      document.getElementById('path-C').setAttribute('opacity', s === 1 ? '0.95' : '0.3');
+      document.getElementById('path-A').setAttribute('stroke', s === 2 ? '#FBBF24' : '#E2E8F0');
+      document.getElementById('path-A').setAttribute('opacity', s === 2 ? '0.95' : '0.45');
+    }
+    function nextStep() {
+      setStep(currentStep === 1 ? 2 : 1);
+    }
+</script>
+<template id="tpl-builder-quiz">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны конструктора:</span><button type="button" onclick="go('builder')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Основной</button><button type="button" onclick="go('builder-states')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Состояния</button><button type="button" onclick="go('builder-solve')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Решение</button><button type="button" onclick="go('builder-live')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Пересчёт</button><button type="button" onclick="go('builder-cases')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Особые случаи</button><button type="button" onclick="go('builder-quiz')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Проверь себя</button><button type="button" onclick="go('builder-share')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Поделиться</button><button type="button" onclick="go('builder-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><!-- Shared Left Sidebar Navigation -->
+    
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 px-6 py-5 flex flex-col gap-4">
+
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-4 pb-3 border-b border-light-outline-variant">
+        <div class="flex items-baseline gap-3">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Режим «Проверь себя»</h1>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Соберите порядок проезда самостоятельно и сравните с правилами</span>
+        </div>
+        <div class="inline-flex rounded border border-light-outline-variant bg-light-surface-container-low p-0.5">
+          <button type="button" onclick="go(&#39;builder&#39;)" class="px-3 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">Свободный</button>
+          <button type="button" class="px-3 py-1 rounded bg-warning-container border border-warning text-on-warning-container font-label text-label-sm">Проверь себя</button>
+        </div>
+      </header>
+
+      <!-- 2-Column Quiz Layout -->
+      <div class="flex items-start gap-5 flex-1">
+
+        <!-- Locked Canvas -->
+        <section class="flex-1 min-w-0 flex flex-col gap-3" aria-label="Схема перекрёстка для проверки">
+
+          <!-- Prompt Banner above canvas -->
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">lock</span>
+              <span class="font-label text-label-md text-light-on-surface" id="quiz-instruction" data-design-text-token="label-md">Нажмите на машины в порядке проезда (редактирование заблокировано)</span>
+            </div>
+            <span class="px-2 py-0.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-label-sm text-light-on-surface-variant">3 участника</span>
+          </div>
+
+          <!-- Intersection SVG -->
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-3">
+            <div class="w-full rounded border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+              <svg viewBox="0 0 600 420" class="w-full h-auto block select-none" role="img" aria-label="Схема перекрёстка в режиме проверки">
+                <rect width="600" height="420" fill="#EAE7E1"></rect>
+                <rect x="0" y="0" width="212" height="134" rx="8" fill="#F3F1ED"></rect>
+                <rect x="388" y="0" width="212" height="134" rx="8" fill="#F3F1ED"></rect>
+                <rect x="0" y="286" width="212" height="134" rx="8" fill="#F3F1ED"></rect>
+                <rect x="388" y="286" width="212" height="134" rx="8" fill="#F3F1ED"></rect>
+
+                <!-- Roads -->
+                <rect x="216" y="0" width="168" height="420" fill="#475569"></rect>
+                <rect x="0" y="138" width="600" height="144" fill="#475569"></rect>
+
+                <!-- Markings -->
+                <line x1="300" y1="0" x2="300" y2="122" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+                <line x1="300" y1="298" x2="300" y2="420" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+                <line x1="0" y1="210" x2="198" y2="210" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+                <line x1="402" y1="210" x2="600" y2="210" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+
+                <!-- Signs: West & East Main Road 2.1, South Yield 2.4 -->
+                <g transform="translate(174, 294)">
+                  <polygon points="14,0 28,14 14,28 0,14" fill="#FEF3C7" stroke="#1C1917" stroke-width="1.5"></polygon>
+                  <polygon points="14,5 23,14 14,23 5,14" fill="#B45309"></polygon>
+                </g>
+                <g transform="translate(398, 98)">
+                  <polygon points="14,0 28,14 14,28 0,14" fill="#FEF3C7" stroke="#1C1917" stroke-width="1.5"></polygon>
+                  <polygon points="14,5 23,14 14,23 5,14" fill="#B45309"></polygon>
+                </g>
+                <g transform="translate(396, 294)">
+                  <polygon points="14,26 2,4 26,4" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.5"></polygon>
+                </g>
+
+                <!-- Faint Maneuver Arrows -->
+                <path d="M 164 246 H 430" fill="none" stroke="#E2E8F0" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.45"></path>
+                <path d="M 436 174 H 170" fill="none" stroke="#E2E8F0" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.45"></path>
+                <path d="M 336 306 V 192 H 190" fill="none" stroke="#E2E8F0" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.45"></path>
+
+                <!-- Clickable Cars with User Order Badges -->
+                <g onclick="pickCar(&#39;B&#39;)" class="svg-btn">
+                  <rect x="110" y="228" width="54" height="36" rx="5" fill="#FFFFFF" stroke="#1C1917" stroke-width="2"></rect>
+                  <text x="137" y="251" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#1C1917">B</text>
+                  <rect id="badge-B" x="98" y="216" width="22" height="22" rx="4" fill="#1C1917"></rect>
+                  <text id="badge-B-txt" x="109" y="232" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13" fill="#FFFFFF">1</text>
+                </g>
+
+                <g onclick="pickCar(&#39;C&#39;)" class="svg-btn">
+                  <rect x="436" y="156" width="54" height="36" rx="5" fill="#FFFFFF" stroke="#1C1917" stroke-width="2"></rect>
+                  <text x="463" y="179" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#1C1917">C</text>
+                  <rect id="badge-C" x="480" y="144" width="22" height="22" rx="4" fill="#1C1917"></rect>
+                  <text id="badge-C-txt" x="491" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13" fill="#FFFFFF">3</text>
+                </g>
+
+                <g onclick="pickCar(&#39;A&#39;)" class="svg-btn">
+                  <rect x="318" y="308" width="36" height="54" rx="5" fill="#FEF3C7" stroke="#1C1917" stroke-width="2"></rect>
+                  <text x="336" y="340" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#1C1917">A</text>
+                  <rect id="badge-A" x="342" y="296" width="22" height="22" rx="4" fill="#1C1917"></rect>
+                  <text id="badge-A-txt" x="353" y="312" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13" fill="#FFFFFF">2</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Right Panel: Quiz Picking OR Result Comparison -->
+        <aside class="w-[360px] shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-4" aria-label="Проверка ответа">
+
+          <!-- Picking State (hidden initially; shown when user clicks "Ещё раз") -->
+          <div id="quiz-picking" class="hidden flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Ваш порядок</h2>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums" id="pick-count">0 / 3</span>
+            </div>
+
+            <div id="pick-list" class="flex flex-col gap-2 min-h-[120px]">
+              <p class="font-body text-body-sm text-light-on-surface-variant">Нажмите на машины на схеме в том порядке, в котором они должны проехать перекрёсток.</p>
+            </div>
+
+            <div class="flex items-center gap-2 pt-2 border-t border-light-outline-variant">
+              <button type="button" onclick="undoPick()" class="px-3 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">undo</span>
+                <span>Отменить</span>
+              </button>
+              <button type="button" onclick="submitQuiz()" class="flex-1 py-2.5 px-4 rounded bg-warning text-on-warning font-label text-label-md flex items-center justify-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                <span>Проверить</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Result Comparison State (default visible) -->
+          <div id="quiz-result" class="flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Результат проверки</h2>
+              <span class="px-2 py-0.5 rounded bg-light-error-container text-light-on-error-container font-mono text-label-sm">1 из 2 верно</span>
+            </div>
+
+            <!-- Two-column comparison: Ваш ответ / Правильный -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="flex flex-col gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Ваш ответ</span>
+                <div class="p-2 rounded border border-success bg-success-container text-on-success-container font-mono text-label-sm flex items-center justify-between">
+                  <span>1. B</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                </div>
+                <div class="p-2 rounded border border-light-error bg-light-error-container text-light-on-error-container font-mono text-label-sm flex items-center justify-between">
+                  <span>2. A</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </div>
+                <div class="p-2 rounded border border-light-error bg-light-error-container text-light-on-error-container font-mono text-label-sm flex items-center justify-between">
+                  <span>3. C</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Правильный</span>
+                <div class="p-2 rounded border border-success bg-success-container text-on-success-container font-mono text-label-sm flex items-center justify-between">
+                  <span>1. B и C</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">done_all</span>
+                </div>
+                <div class="p-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-label-sm flex items-center justify-between">
+                  <span>2. A</span>
+                  <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">arrow_forward</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Explanation like Screen 3 -->
+            <div class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-label-md text-light-on-surface" data-design-text-token="label-md">Почему так по ПДД РК</span>
+                <a href="#/ref-rules" class="font-mono text-label-sm text-light-on-surface-variant hover:underline">п. 13.9 ↗</a>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                B и C едут по главной дороге одновременно и не мешают друг другу. Машина A перед знаком 2.4 «Уступите дорогу» выезжает последней.
+              </p>
+            </div>
+
+            <!-- Action Buttons: Ещё раз / Показать анимацию -->
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-light-outline-variant">
+              <button type="button" onclick="retryQuiz()" class="py-2.5 px-3 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface flex items-center justify-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">replay</span>
+                <span>Ещё раз</span>
+              </button>
+              <button type="button" onclick="go(&#39;builder-solve&#39;)" class="py-2.5 px-3 rounded bg-warning text-on-warning font-label text-label-sm flex items-center justify-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+                <span>Показать анимацию</span>
+              </button>
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+    </main></div>
+</template>
+<script type="text/plain" id="js-builder-quiz">
+let picks = [];
+    let isPicking = false;
+
+    function retryQuiz() {
+      isPicking = true;
+      picks = [];
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-picking').classList.remove('hidden');
+      document.getElementById('quiz-picking').classList.add('flex');
+      ['A', 'B', 'C'].forEach(c => {
+        document.getElementById('badge-' + c).setAttribute('opacity', '0');
+        document.getElementById('badge-' + c + '-txt').setAttribute('opacity', '0');
+      });
+      renderPicks();
+    }
+
+    function pickCar(car) {
+      if (!isPicking || picks.includes(car)) return;
+      picks.push(car);
+      document.getElementById('badge-' + car).setAttribute('opacity', '1');
+      document.getElementById('badge-' + car + '-txt').setAttribute('opacity', '1');
+      document.getElementById('badge-' + car + '-txt').textContent = picks.length;
+      renderPicks();
+    }
+
+    function undoPick() {
+      if (!isPicking || picks.length === 0) return;
+      const last = picks.pop();
+      document.getElementById('badge-' + last).setAttribute('opacity', '0');
+      document.getElementById('badge-' + last + '-txt').setAttribute('opacity', '0');
+      renderPicks();
+    }
+
+    function renderPicks() {
+      document.getElementById('pick-count').textContent = picks.length + ' / 3';
+      const list = document.getElementById('pick-list');
+      if (picks.length === 0) {
+        list.innerHTML = '<p class="font-body text-body-sm text-light-on-surface-variant">Нажмите на машины на схеме в том порядке, в котором они должны проехать перекрёсток.</p>';
+        return;
+      }
+      list.innerHTML = picks.map((c, idx) => `
+        <div class="p-2.5 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between font-mono text-label-sm">
+          <span>${idx + 1}. Машина ${c}</span>
+          <span class="text-light-on-surface-variant">выбрано</span>
+        </div>
+      `).join('');
+    }
+
+    function submitQuiz() {
+      isPicking = false;
+      document.getElementById('quiz-picking').classList.add('hidden');
+      document.getElementById('quiz-picking').classList.remove('flex');
+      document.getElementById('quiz-result').classList.remove('hidden');
+    }
+</script>
+<template id="tpl-builder-states">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны конструктора:</span><button type="button" onclick="go('builder')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Основной</button><button type="button" onclick="go('builder-states')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Состояния</button><button type="button" onclick="go('builder-solve')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Решение</button><button type="button" onclick="go('builder-live')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Пересчёт</button><button type="button" onclick="go('builder-cases')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Особые случаи</button><button type="button" onclick="go('builder-quiz')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Проверь себя</button><button type="button" onclick="go('builder-share')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Поделиться</button><button type="button" onclick="go('builder-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><!-- Shared Left Sidebar Navigation -->
+    
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 px-6 py-5 flex flex-col gap-4">
+
+      <!-- Header + 5 Editing States Switcher -->
+      <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div class="flex items-baseline gap-3">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Состояния редактирования</h1>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Переключайте состояния холста и панели свойств</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Состояния редактирования">
+          <button type="button" onclick="setEditState(&#39;empty&#39;)" id="es-empty" class="px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">1. Пустой</button>
+          <button type="button" onclick="setEditState(&#39;drag&#39;)" id="es-drag" class="px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">2. Перетаскивание</button>
+          <button type="button" onclick="setEditState(&#39;car&#39;)" id="es-car" class="px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">3. Машина</button>
+          <button type="button" onclick="setEditState(&#39;entry&#39;)" id="es-entry" class="px-2.5 py-1.5 rounded border border-warning bg-warning-container text-on-warning-container font-label text-label-sm">4. Въезд</button>
+          <button type="button" onclick="setEditState(&#39;mainTurn&#39;)" id="es-mainTurn" class="px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">5. Главная поворачивает</button>
+        </div>
+      </header>
+
+      <!-- 2-Zone Active Canvas + Right Properties Panel -->
+      <div class="flex items-start gap-5 flex-1">
+
+        <!-- Center Canvas -->
+        <section class="flex-1 min-w-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface" id="state-caption" data-design-text-token="label-md">Состояние 4: Выбран въезд «Юг (снизу)» — настройка регулирования</span>
+            <span class="px-2 py-0.5 rounded bg-warning-container border border-warning font-mono text-label-sm text-on-warning-container" id="state-tag">Въезд: Юг</span>
+          </div>
+
+          <div class="w-full rounded border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+            <svg viewBox="0 0 600 420" class="w-full h-auto block select-none" role="img" aria-label="Состояние холста конструктора">
+              <rect width="600" height="420" fill="#EAE7E1"></rect>
+              <rect x="0" y="0" width="212" height="134" rx="8" fill="#F3F1ED"></rect>
+              <rect x="388" y="0" width="212" height="134" rx="8" fill="#F3F1ED"></rect>
+              <rect x="0" y="286" width="212" height="134" rx="8" fill="#F3F1ED"></rect>
+              <rect x="388" y="286" width="212" height="134" rx="8" fill="#F3F1ED"></rect>
+
+              <!-- Roads -->
+              <rect x="216" y="0" width="168" height="420" fill="#475569"></rect>
+              <rect x="0" y="138" width="600" height="144" fill="#475569"></rect>
+
+              <!-- Markings -->
+              <line x1="300" y1="0" x2="300" y2="122" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+              <line x1="300" y1="298" x2="300" y2="420" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+              <line x1="0" y1="210" x2="198" y2="210" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+              <line x1="402" y1="210" x2="600" y2="210" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+
+              <!-- "+" Markers on Entries -->
+              <g>
+                <circle cx="258" cy="36" r="13" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"></circle>
+                <path d="M253 36 H263 M258 31 V41" stroke="#1C1917" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="342" cy="384" r="13" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"></circle>
+                <path d="M337 384 H347 M342 379 V389" stroke="#1C1917" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="44" cy="246" r="13" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"></circle>
+                <path d="M39 246 H49 M44 241 V251" stroke="#1C1917" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="556" cy="174" r="13" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"></circle>
+                <path d="M551 174 H561 M556 169 V179" stroke="#1C1917" stroke-width="2" stroke-linecap="round"></path>
+              </g>
+
+              <!-- STATE 1: Empty Hint -->
+              <g id="layer-empty" opacity="0">
+                <rect x="130" y="186" width="340" height="48" rx="8" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5"></rect>
+                <text x="300" y="215" text-anchor="middle" font-family="Onest, sans-serif" font-weight="600" font-size="14" fill="#1C1917">Добавьте машины, знаки или светофоры</text>
+              </g>
+
+              <!-- STATE 2: Dragging Drop Zones + Ghost Car -->
+              <g id="layer-drag" opacity="0">
+                <rect x="240" y="64" width="36" height="54" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="2" stroke-dasharray="4 3" opacity="0.85"></rect>
+                <rect x="120" y="228" width="54" height="36" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="2" stroke-dasharray="4 3" opacity="0.85"></rect>
+                <rect x="426" y="156" width="54" height="36" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="2" stroke-dasharray="4 3" opacity="0.85"></rect>
+                <!-- Ghost dragged item over South -->
+                <g transform="translate(324, 294)">
+                  <rect x="0" y="0" width="36" height="54" rx="5" fill="#FFFFFF" stroke="#B45309" stroke-width="2.5"></rect>
+                  <text x="18" y="32" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#1C1917">A</text>
+                </g>
+              </g>
+
+              <!-- STATE 3: Selected Car -->
+              <g id="layer-car" opacity="0">
+                <path d="M 342 308 V 196 H 200" fill="none" stroke="#FBBF24" stroke-width="3" stroke-dasharray="6 4"></path>
+                <rect x="324" y="308" width="36" height="54" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="3"></rect>
+                <text x="342" y="340" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#1C1917">A</text>
+              </g>
+
+              <!-- STATE 4: Selected Entry (Highlighted South Entry + Traffic Light) -->
+              <g id="layer-entry" opacity="1">
+                <rect x="216" y="286" width="168" height="134" fill="#FEF3C7" opacity="0.24" stroke="#B45309" stroke-width="2.5" stroke-dasharray="6 4"></rect>
+                <!-- Traffic light on South-East corner -->
+                <g transform="translate(394, 294)">
+                  <rect x="0" y="0" width="22" height="56" rx="4" fill="#1C1917"></rect>
+                  <circle cx="11" cy="12" r="5" fill="#44403C"></circle>
+                  <circle cx="11" cy="28" r="5" fill="#44403C"></circle>
+                  <circle cx="11" cy="44" r="5" fill="#15803D"></circle>
+                  <!-- Extra Left Arrow -->
+                  <rect x="-24" y="32" width="20" height="20" rx="4" fill="#1C1917"></rect>
+                  <path d="M-9 42 H-18 M-14 38 L-18 42 L-14 46" stroke="#15803D" stroke-width="2" fill="none"></path>
+                </g>
+                <!-- Crosswalk on South -->
+                <g fill="#FFFFFF" opacity="0.9">
+                  <rect x="224" y="288" width="12" height="16" rx="1"></rect>
+                  <rect x="246" y="288" width="12" height="16" rx="1"></rect>
+                  <rect x="268" y="288" width="12" height="16" rx="1"></rect>
+                  <rect x="312" y="288" width="12" height="16" rx="1"></rect>
+                  <rect x="334" y="288" width="12" height="16" rx="1"></rect>
+                  <rect x="356" y="288" width="12" height="16" rx="1"></rect>
+                </g>
+              </g>
+
+              <!-- STATE 5: Main Road Turns (Yellow Line Highlight + Plate 7.13) -->
+              <g id="layer-mainTurn" opacity="0">
+                <path d="M 300 420 V 210 H 600" fill="none" stroke="#FBBF24" stroke-width="6" opacity="0.75"></path>
+                <g transform="translate(394, 294)">
+                  <polygon points="14,0 28,14 14,28 0,14" fill="#FEF3C7" stroke="#1C1917" stroke-width="1.5"></polygon>
+                  <polygon points="14,5 23,14 14,23 5,14" fill="#B45309"></polygon>
+                  <rect x="2" y="31" width="24" height="24" rx="3" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.2"></rect>
+                  <path d="M14 51 V40 H23" fill="none" stroke="#1C1917" stroke-width="3"></path>
+                  <path d="M14 40 V35 M14 40 H6" fill="none" stroke="#1C1917" stroke-width="1.2"></path>
+                </g>
+                <rect x="324" y="308" width="36" height="54" rx="5" fill="#FEF3C7" stroke="#1C1917" stroke-width="2"></rect>
+                <text x="342" y="340" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#1C1917">A</text>
+                <rect x="436" y="156" width="54" height="36" rx="5" fill="#FFFFFF" stroke="#1C1917" stroke-width="2"></rect>
+                <text x="463" y="179" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#1C1917">B</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Right Properties Panel (Showing Entry Regulation Controls by default for State 4) -->
+        <aside class="w-[320px] shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-4">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+            <h2 class="font-headline text-title-md text-light-on-surface" id="panel-title" data-design-text-token="title-md">Въезд: Юг (снизу)</h2>
+            <span class="px-2 py-0.5 rounded bg-warning-container border border-warning font-mono text-label-sm text-on-warning-container" id="panel-badge">Выбран въезд</span>
+          </div>
+
+          <!-- Entry Regulation Controls -->
+          <div id="panel-entry" class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Регулирование</span>
+              <div class="grid grid-cols-3 gap-1">
+                <button type="button" class="py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">Нет</button>
+                <button type="button" class="py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">Знак</button>
+                <button type="button" class="py-1.5 rounded border border-warning bg-warning-container text-on-warning-container font-label text-label-sm">Светофор</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Сигнал светофора</span>
+              <div class="grid grid-cols-3 gap-1">
+                <button type="button" class="py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">Красный</button>
+                <button type="button" class="py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">Жёлтый</button>
+                <button type="button" class="py-1.5 rounded border border-warning bg-warning-container text-on-warning-container font-label text-label-sm">Зелёный</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Доп. стрелка</span>
+              <div class="grid grid-cols-3 gap-1">
+                <button type="button" class="py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">Нет</button>
+                <button type="button" class="py-1.5 rounded border border-warning bg-warning-container text-on-warning-container font-label text-label-sm">Налево</button>
+                <button type="button" class="py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">Направо</button>
+              </div>
+            </div>
+
+            <label class="flex items-center justify-between p-2.5 rounded border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Пешеходный переход</span>
+              <input type="checkbox" checked class="rounded border-light-outline text-warning focus:ring-warning">
+            </label>
+          </div>
+
+          <!-- Empty Hint (for states 1 & 2) -->
+          <div id="panel-empty" class="hidden flex-col gap-2 py-8 text-center">
+            <span class="material-symbols-outlined text-[28px] text-light-on-surface-variant mx-auto" aria-hidden="true">touch_app</span>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Выберите объект или въезд, чтобы изменить его</p>
+          </div>
+        </aside>
+
+      </div>
+    </main></div>
+</template>
+<script type="text/plain" id="js-builder-states">
+const captions = {
+      empty: ['Состояние 1: Пустой холст — подсказка по центру и «+» на въездах', 'Пусто'],
+      drag: ['Состояние 2: Перетаскивание — подсвечены доступные места на въездах', 'Перетаскивание'],
+      car: ['Состояние 3: Выбранная машина — жёлтая обводка и панель свойств', 'Машина A'],
+      entry: ['Состояние 4: Выбран въезд «Юг (снизу)» — настройка регулирования', 'Въезд: Юг'],
+      mainTurn: ['Состояние 5: Главная дорога поворачивает — выделена жёлтой линией и табличкой 7.13', 'Главная поворачивает']
+    };
+    function setEditState(s) {
+      ['empty', 'drag', 'car', 'entry', 'mainTurn'].forEach(k => {
+        document.getElementById('layer-' + k).setAttribute('opacity', k === s ? '1' : '0');
+        document.getElementById('es-' + k).className = k === s
+          ? 'px-2.5 py-1.5 rounded border border-warning bg-warning-container text-on-warning-container font-label text-label-sm'
+          : 'px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface';
+      });
+      document.getElementById('state-caption').textContent = captions[s][0];
+      document.getElementById('state-tag').textContent = captions[s][1];
+      if (s === 'empty' || s === 'drag') {
+        document.getElementById('panel-entry').classList.add('hidden');
+        document.getElementById('panel-empty').classList.remove('hidden');
+        document.getElementById('panel-empty').classList.add('flex');
+      } else {
+        document.getElementById('panel-entry').classList.remove('hidden');
+        document.getElementById('panel-empty').classList.add('hidden');
+        document.getElementById('panel-empty').classList.remove('flex');
+      }
+    }
+</script>
+<template id="tpl-builder-live">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны конструктора:</span><button type="button" onclick="go('builder')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Основной</button><button type="button" onclick="go('builder-states')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Состояния</button><button type="button" onclick="go('builder-solve')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Решение</button><button type="button" onclick="go('builder-live')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Пересчёт</button><button type="button" onclick="go('builder-cases')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Особые случаи</button><button type="button" onclick="go('builder-quiz')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Проверь себя</button><button type="button" onclick="go('builder-share')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Поделиться</button><button type="button" onclick="go('builder-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><!-- Shared Left Sidebar Navigation -->
+    
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 px-6 py-5 flex flex-col gap-4">
+
+      <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div class="flex items-baseline gap-3">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Живое пересчитывание</h1>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">При добавлении знака порядок проезда обновляется мгновенно</span>
+        </div>
+
+        <div class="inline-flex rounded border border-light-outline-variant bg-light-surface-container-low p-0.5">
+          <button type="button" onclick="setRecalc(false)" id="rc-before" class="px-3 py-1 rounded text-light-on-surface-variant font-label text-label-sm">До знака «Главная»</button>
+          <button type="button" onclick="setRecalc(true)" id="rc-after" class="px-3 py-1 rounded bg-warning-container border border-warning text-on-warning-container font-label text-label-sm">После добавления знака</button>
+        </div>
+      </header>
+
+      <div class="flex items-start gap-5 flex-1">
+
+        <!-- Canvas -->
+        <section class="flex-1 min-w-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Перекрёсток — добавлен знак 2.1 «Главная дорога» для машины A</span>
+            <span id="live-badge" class="px-2.5 py-0.5 rounded bg-warning-container border border-warning font-label text-label-sm text-on-warning-container flex items-center gap-1">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">autorenew</span>
+              <span>Порядок изменился</span>
+            </span>
+          </div>
+
+          <div class="w-full rounded border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+            <svg viewBox="0 0 600 400" class="w-full h-auto block select-none" role="img" aria-label="Живое пересчитывание очереди">
+              <rect width="600" height="400" fill="#EAE7E1"></rect>
+              <rect x="0" y="0" width="212" height="124" rx="8" fill="#F3F1ED"></rect>
+              <rect x="388" y="0" width="212" height="124" rx="8" fill="#F3F1ED"></rect>
+              <rect x="0" y="276" width="212" height="124" rx="8" fill="#F3F1ED"></rect>
+              <rect x="388" y="276" width="212" height="124" rx="8" fill="#F3F1ED"></rect>
+
+              <rect x="216" y="0" width="168" height="400" fill="#475569"></rect>
+              <rect x="0" y="128" width="600" height="144" fill="#475569"></rect>
+
+              <line x1="300" y1="0" x2="300" y2="112" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+              <line x1="300" y1="288" x2="300" y2="400" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+              <line x1="0" y1="200" x2="198" y2="200" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+              <line x1="402" y1="200" x2="600" y2="200" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="10 8"></line>
+
+              <!-- Added Sign 2.1 on South -->
+              <g id="added-sign" transform="translate(394, 286)">
+                <circle cx="14" cy="14" r="20" fill="#FEF3C7" stroke="#B45309" stroke-width="2" opacity="0.9"></circle>
+                <polygon points="14,0 28,14 14,28 0,14" fill="#FEF3C7" stroke="#1C1917" stroke-width="1.5"></polygon>
+                <polygon points="14,5 23,14 14,23 5,14" fill="#B45309"></polygon>
+              </g>
+
+              <!-- Car A (South -> Straight) -->
+              <g>
+                <rect x="324" y="294" width="36" height="54" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"></rect>
+                <text x="342" y="326" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#1C1917">A</text>
+                <rect x="348" y="282" width="22" height="22" rx="4" fill="#1C1917"></rect>
+                <text id="q-A" x="359" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13" fill="#FFFFFF">1</text>
+              </g>
+
+              <!-- Car B (East -> Straight) -->
+              <g>
+                <rect x="436" y="146" width="54" height="36" rx="5" fill="#FFFFFF" stroke="#1C1917" stroke-width="2"></rect>
+                <text x="463" y="169" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#1C1917">B</text>
+                <rect x="480" y="134" width="22" height="22" rx="4" fill="#1C1917"></rect>
+                <text id="q-B" x="491" y="150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13" fill="#FFFFFF">2</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Right Panel: Live Recalculated Order -->
+        <aside class="w-[340px] shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Порядок проезда</h2>
+            <span id="panel-changed-chip" class="px-2 py-0.5 rounded bg-warning-container border border-warning font-label text-label-sm text-on-warning-container">Обновлено</span>
+          </div>
+
+          <div id="recalc-rows" class="flex flex-col gap-3">
+            <!-- Row 1 (Highlighted as changed) -->
+            <div class="p-3 rounded border border-warning bg-warning-container flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-label-lg text-on-warning-container" data-design-text-token="label-lg">Шаг 1 — A (было: Шаг 2)</span>
+                <span class="font-mono text-label-sm text-on-warning-container">п. 13.9</span>
+              </div>
+              <p class="font-body text-body-sm text-on-warning-container" data-design-text-token="body-sm">
+                После установки знака 2.1 «Главная дорога» машина A получает преимущество перед B.
+              </p>
+            </div>
+
+            <!-- Row 2 (Highlighted as changed) -->
+            <div class="p-3 rounded border border-warning bg-warning-container flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-label-lg text-on-warning-container" data-design-text-token="label-lg">Шаг 2 — B (было: Шаг 1)</span>
+                <span class="font-mono text-label-sm text-on-warning-container">п. 13.9</span>
+              </div>
+              <p class="font-body text-body-sm text-on-warning-container" data-design-text-token="body-sm">
+                B находится на второстепенной дороге и уступает A.
+              </p>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </main></div>
+</template>
+<script type="text/plain" id="js-builder-live">
+function setRecalc(after) {
+      document.getElementById('rc-before').className = !after
+        ? 'px-3 py-1 rounded bg-warning-container border border-warning text-on-warning-container font-label text-label-sm'
+        : 'px-3 py-1 rounded text-light-on-surface-variant font-label text-label-sm';
+      document.getElementById('rc-after').className = after
+        ? 'px-3 py-1 rounded bg-warning-container border border-warning text-on-warning-container font-label text-label-sm'
+        : 'px-3 py-1 rounded text-light-on-surface-variant font-label text-label-sm';
+
+      document.getElementById('added-sign').setAttribute('opacity', after ? '1' : '0');
+      document.getElementById('q-A').textContent = after ? '1' : '2';
+      document.getElementById('q-B').textContent = after ? '2' : '1';
+      document.getElementById('live-badge').style.display = after ? 'flex' : 'none';
+      document.getElementById('panel-changed-chip').textContent = after ? 'Обновлено' : 'Исходный';
+    }
+</script>
+<template id="tpl-builder-cases">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны конструктора:</span><button type="button" onclick="go('builder')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Основной</button><button type="button" onclick="go('builder-states')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Состояния</button><button type="button" onclick="go('builder-solve')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Решение</button><button type="button" onclick="go('builder-live')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Пересчёт</button><button type="button" onclick="go('builder-cases')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Особые случаи</button><button type="button" onclick="go('builder-quiz')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Проверь себя</button><button type="button" onclick="go('builder-share')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Поделиться</button><button type="button" onclick="go('builder-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><!-- Shared Left Sidebar Navigation -->
+    
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 px-6 py-5 flex flex-col gap-4">
+
+      <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div class="flex items-baseline gap-3">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Особые случаи</h1>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Спокойные подсказки без красных ошибок</span>
+        </div>
+
+        <div class="inline-flex rounded border border-light-outline-variant bg-light-surface-container-low p-0.5">
+          <button type="button" onclick="setCase(&#39;deadlock&#39;)" id="ec-deadlock" class="px-3 py-1 rounded bg-warning-container border border-warning text-on-warning-container font-label text-label-sm">1. Тупик (4 машины)</button>
+          <button type="button" onclick="setCase(&#39;conflict&#39;)" id="ec-conflict" class="px-3 py-1 rounded text-light-on-surface-variant font-label text-label-sm">2. Ошибка в ситуации</button>
+          <button type="button" onclick="setCase(&#39;unsupported&#39;)" id="ec-unsupported" class="px-3 py-1 rounded text-light-on-surface-variant font-label text-label-sm">3. Не поддерживается</button>
+        </div>
+      </header>
+
+      <div class="flex items-start gap-5 flex-1">
+
+        <!-- Canvas -->
+        <section class="flex-1 min-w-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+          <div class="w-full rounded border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+            <svg viewBox="0 0 600 400" class="w-full h-auto block select-none" role="img" aria-label="Схема особого случая">
+              <rect width="600" height="400" fill="#EAE7E1"></rect>
+              <rect x="0" y="0" width="212" height="124" rx="8" fill="#F3F1ED"></rect>
+              <rect x="388" y="0" width="212" height="124" rx="8" fill="#F3F1ED"></rect>
+              <rect x="0" y="276" width="212" height="124" rx="8" fill="#F3F1ED"></rect>
+              <rect x="388" y="276" width="212" height="124" rx="8" fill="#F3F1ED"></rect>
+
+              <rect x="216" y="0" width="168" height="400" fill="#475569"></rect>
+              <rect x="0" y="128" width="600" height="144" fill="#475569"></rect>
+
+              <!-- Case 1: Deadlock 4 cars + Circle Diagram -->
+              <g id="svg-deadlock" opacity="1">
+                <!-- Center mutual-yield circle -->
+                <circle cx="300" cy="200" r="34" fill="none" stroke="#FEF3C7" stroke-width="3" stroke-dasharray="6 4"></circle>
+                <polygon points="334,195 340,205 328,205" fill="#FEF3C7"></polygon>
+                <rect x="242" y="58" width="36" height="52" rx="5" fill="#FFFFFF" stroke="#1C1917" stroke-width="2"></rect>
+                <text x="260" y="89" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#1C1917">A</text>
+                <rect x="322" y="290" width="36" height="52" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="2"></rect>
+                <text x="340" y="321" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#1C1917">C</text>
+                <rect x="130" y="218" width="52" height="36" rx="5" fill="#FFFFFF" stroke="#1C1917" stroke-width="2"></rect>
+                <text x="156" y="241" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#1C1917">D</text>
+                <rect x="418" y="146" width="52" height="36" rx="5" fill="#FFFFFF" stroke="#1C1917" stroke-width="2"></rect>
+                <text x="444" y="169" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#1C1917">B</text>
+              </g>
+
+              <!-- Case 2: Conflict (Main Road Sign on ALL entries highlighted calmly) -->
+              <g id="svg-conflict" opacity="0">
+                <g transform="translate(394, 286)">
+                  <circle cx="14" cy="14" r="20" fill="#FEF3C7" stroke="#B45309" stroke-width="2"></circle>
+                  <polygon points="14,0 28,14 14,28 0,14" fill="#FEF3C7" stroke="#1C1917" stroke-width="1.5"></polygon>
+                </g>
+                <g transform="translate(178, 86)">
+                  <circle cx="14" cy="14" r="20" fill="#FEF3C7" stroke="#B45309" stroke-width="2"></circle>
+                  <polygon points="14,0 28,14 14,28 0,14" fill="#FEF3C7" stroke="#1C1917" stroke-width="1.5"></polygon>
+                </g>
+                <g transform="translate(178, 286)">
+                  <circle cx="14" cy="14" r="20" fill="#FEF3C7" stroke="#B45309" stroke-width="2"></circle>
+                  <polygon points="14,0 28,14 14,28 0,14" fill="#FEF3C7" stroke="#1C1917" stroke-width="1.5"></polygon>
+                </g>
+                <g transform="translate(394, 86)">
+                  <circle cx="14" cy="14" r="20" fill="#FEF3C7" stroke="#B45309" stroke-width="2"></circle>
+                  <polygon points="14,0 28,14 14,28 0,14" fill="#FEF3C7" stroke="#1C1917" stroke-width="1.5"></polygon>
+                </g>
+              </g>
+
+              <!-- Case 3: Unsupported -->
+              <g id="svg-unsupported" opacity="0">
+                <rect x="170" y="176" width="260" height="48" rx="8" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5"></rect>
+                <text x="300" y="205" text-anchor="middle" font-family="Onest, sans-serif" font-weight="600" font-size="13" fill="#57534E">Сцена содержит неподдерживаемую комбинацию</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Right Calm Message Card -->
+        <aside class="w-[340px] shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-4">
+          <div class="rounded border border-warning bg-warning-container p-4 flex flex-col gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px] text-on-warning-container" id="msg-icon" aria-hidden="true">sync_problem</span>
+              <h2 class="font-headline text-title-md text-on-warning-container" id="msg-title" data-design-text-token="title-md">Тупик: помеха справа у всех</h2>
+            </div>
+            <p class="font-body text-body-md text-on-warning-container" id="msg-body" data-design-text-token="body-md">
+              Каждому мешает машина справа. По правилам водители договариваются между собой (обычно первый уступает тот, кто подаст сигнал рукой или фарами).
+            </p>
+          </div>
+
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-3.5 flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Что можно сделать</span>
+            <p class="font-body text-body-sm text-light-on-surface" id="msg-hint" data-design-text-token="body-sm">
+              Уберите одну машину или добавьте знак «Главная дорога» на один из въездов.
+            </p>
+          </div>
+
+          <button type="button" onclick="go(&#39;builder&#39;)" class="w-full py-2.5 px-4 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-md text-light-on-surface flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+            <span>Изменить ситуацию</span>
+          </button>
+        </aside>
+
+      </div>
+    </main></div>
+</template>
+<script type="text/plain" id="js-builder-cases">
+const cases = {
+      deadlock: ['sync_problem', 'Тупик: помеха справа у всех', 'Каждому мешает машина справа. По правилам водители договариваются между собой.', 'Уберите одну машину или добавьте знак «Главная дорога» на один из въездов.'],
+      conflict: ['info', 'Знак «Главная» на всех въездах', 'Невозможно определить приоритет: на всех четырёх въездах установлен знак «Главная дорога» 2.1.', 'Замените знак на двух противоположных въездах на «Уступите дорогу» 2.4.'],
+      unsupported: ['build_circle', 'Эту ситуацию пока не можем решить', 'Одновременный разъезд 5 и более участников со спецсигналами и пешеходами пока в разработке.', 'Оставьте до 4 машин на перекрёстке или уберите дополнительные стрелки.']
+    };
+    function setCase(c) {
+      ['deadlock', 'conflict', 'unsupported'].forEach(k => {
+        document.getElementById('svg-' + k).setAttribute('opacity', k === c ? '1' : '0');
+        document.getElementById('ec-' + k).className = k === c
+          ? 'px-3 py-1 rounded bg-warning-container border border-warning text-on-warning-container font-label text-label-sm'
+          : 'px-3 py-1 rounded text-light-on-surface-variant font-label text-label-sm';
+      });
+      document.getElementById('msg-icon').textContent = cases[c][0];
+      document.getElementById('msg-title').textContent = cases[c][1];
+      document.getElementById('msg-body').textContent = cases[c][2];
+      document.getElementById('msg-hint').textContent = cases[c][3];
+    }
+</script>
+<template id="tpl-builder-share">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны конструктора:</span><button type="button" onclick="go('builder')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Основной</button><button type="button" onclick="go('builder-states')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Состояния</button><button type="button" onclick="go('builder-solve')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Решение</button><button type="button" onclick="go('builder-live')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Пересчёт</button><button type="button" onclick="go('builder-cases')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Особые случаи</button><button type="button" onclick="go('builder-quiz')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Проверь себя</button><button type="button" onclick="go('builder-share')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Поделиться</button><button type="button" onclick="go('builder-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><div class="flex-1 min-h-[760px] flex items-center justify-center p-6 bg-light-surface-container-low"><!-- Centered Share Modal Dialog (Overlay) -->
+  <div class="w-full max-w-md rounded border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-5" role="dialog" aria-labelledby="share-title">
+
+    <div class="flex items-start justify-between gap-3 pb-3 border-b border-light-outline-variant">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded bg-warning-container border border-warning text-on-warning-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+        </div>
+        <div class="flex flex-col">
+          <h1 id="share-title" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Поделиться ситуацией</h1>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Главная поворачивает · 3 участника</span>
+        </div>
+      </div>
+      <button type="button" onclick="go(&#39;builder&#39;)" aria-label="Закрыть окно" class="p-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for="share-url" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Ссылка на ситуацию</label>
+      <div class="flex items-center gap-2">
+        <input id="share-url" type="text" readonly value="https://jolready.kz/c/main-turn-3a9f" class="flex-1 min-w-0 px-3 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-body-sm text-light-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-warning">
+        <button type="button" onclick="copyLink()" id="copy-btn" class="px-4 py-2.5 rounded bg-warning text-on-warning font-label text-label-md flex items-center gap-1.5 shrink-0">
+          <span class="material-symbols-outlined text-[18px]" id="copy-icon" aria-hidden="true">content_copy</span>
+          <span id="copy-txt">Скопировать</span>
+        </button>
+      </div>
+      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+        Откройте ссылку на любом устройстве — ситуация загрузится
+      </p>
+    </div>
+
+    <!-- Copied confirmation state -->
+    <div id="copied-banner" class="rounded border border-success bg-success-container px-3.5 py-2.5 flex items-center gap-2 text-on-success-container">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+      <span class="font-label text-label-md" data-design-text-token="label-md">Ссылка скопирована</span>
+    </div>
+
+  </div></div></div>
+</template>
+<script type="text/plain" id="js-builder-share">
+function copyLink() {
+      const btn = document.getElementById('copy-btn');
+      const txt = document.getElementById('copy-txt');
+      const icon = document.getElementById('copy-icon');
+      txt.textContent = 'Скопировано';
+      icon.textContent = 'check';
+      btn.className = 'px-4 py-2.5 rounded bg-success text-on-success font-label text-label-md flex items-center gap-1.5 shrink-0';
+    }
+</script>
+<template id="tpl-builder-mobile">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны конструктора:</span><button type="button" onclick="go('builder')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Основной</button><button type="button" onclick="go('builder-states')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Состояния</button><button type="button" onclick="go('builder-solve')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Решение</button><button type="button" onclick="go('builder-live')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Пересчёт</button><button type="button" onclick="go('builder-cases')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Особые случаи</button><button type="button" onclick="go('builder-quiz')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Проверь себя</button><button type="button" onclick="go('builder-share')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Поделиться</button><button type="button" onclick="go('builder-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Мобильный</button></div><div class="flex-1 min-h-[760px] flex items-center justify-center p-6 bg-light-surface-container-low"><div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col justify-between bg-light-surface-container-lowest" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Compact Mobile Header -->
+    <header class="px-4 py-3 border-b border-light-outline-variant flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <button type="button" aria-label="Меню" class="p-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+        </button>
+        <h1 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Конструктор</h1>
+      </div>
+      <div class="flex items-center gap-1">
+        <button type="button" aria-label="Отменить" class="p-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">undo</span>
+        </button>
+        <button type="button" aria-label="Поделиться" class="p-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Full-Width Top Intersection Canvas -->
+    <main class="flex-1 flex flex-col gap-3 p-4">
+      <div class="w-full rounded border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+        <svg viewBox="0 0 358 260" class="w-full h-auto block select-none" role="img" aria-label="Мобильный холст перекрёстка">
+          <rect width="358" height="260" fill="#EAE7E1"></rect>
+          <rect x="124" y="0" width="110" height="260" fill="#475569"></rect>
+          <rect x="0" y="78" width="358" height="104" fill="#475569"></rect>
+          <line x1="179" y1="0" x2="179" y2="70" stroke="#F8FAFC" stroke-width="1.5" stroke-dasharray="6 5"></line>
+          <line x1="179" y1="190" x2="179" y2="260" stroke="#F8FAFC" stroke-width="1.5" stroke-dasharray="6 5"></line>
+          <line x1="0" y1="130" x2="116" y2="130" stroke="#F8FAFC" stroke-width="1.5" stroke-dasharray="6 5"></line>
+          <line x1="242" y1="130" x2="358" y2="130" stroke="#F8FAFC" stroke-width="1.5" stroke-dasharray="6 5"></line>
+
+          <!-- Selected Car A -->
+          <path d="M 206 186 V 116 H 100" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="5 3"></path>
+          <rect x="190" y="186" width="32" height="44" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"></rect>
+          <text x="206" y="213" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13" fill="#1C1917">A</text>
+
+          <!-- Car B -->
+          <rect x="58" y="142" width="44" height="30" rx="4" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.8"></rect>
+          <text x="80" y="162" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13" fill="#1C1917">B</text>
+        </svg>
+      </div>
+
+      <!-- Bottom Tab Bar: Добавить / Свойства / Порядок -->
+      <div class="grid grid-cols-3 gap-1 rounded border border-light-outline-variant bg-light-surface-container-low p-1" role="tablist">
+        <button type="button" onclick="setMobTab(&#39;add&#39;)" id="mt-add" class="py-1.5 rounded text-light-on-surface-variant font-label text-label-sm">Добавить</button>
+        <button type="button" onclick="setMobTab(&#39;props&#39;)" id="mt-props" class="py-1.5 rounded bg-warning-container border border-warning text-on-warning-container font-label text-label-sm">Свойства</button>
+        <button type="button" onclick="setMobTab(&#39;order&#39;)" id="mt-order" class="py-1.5 rounded text-light-on-surface-variant font-label text-label-sm">Порядок</button>
+      </div>
+
+      <!-- Tab 1: Add (Palette) -->
+      <div id="mp-add" class="hidden grid-cols-2 gap-2">
+        <button type="button" class="p-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">directions_car</span>
+          <span>Машина</span>
+        </button>
+        <button type="button" class="p-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] text-warning" aria-hidden="true">directions_car</span>
+          <span>Машина «Я»</span>
+        </button>
+        <button type="button" class="p-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">traffic</span>
+          <span>Светофор</span>
+        </button>
+        <button type="button" class="p-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">change_history</span>
+          <span>Знак</span>
+        </button>
+      </div>
+
+      <!-- Tab 2: Selected Car Properties (Default visible) -->
+      <div id="mp-props" class="flex flex-col gap-3 rounded border border-light-outline-variant bg-light-surface-container-lowest p-3">
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Машина A</span>
+          <span class="px-2 py-0.5 rounded bg-warning-container border border-warning font-mono text-label-sm text-on-warning-container">Выбрано</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1">
+          <button type="button" class="py-1.5 rounded border border-light-outline-variant font-label text-label-sm">Прямо</button>
+          <button type="button" class="py-1.5 rounded border border-warning bg-warning-container text-on-warning-container font-label text-label-sm">Налево</button>
+          <button type="button" class="py-1.5 rounded border border-light-outline-variant font-label text-label-sm">Направо</button>
+          <button type="button" class="py-1.5 rounded border border-light-outline-variant font-label text-label-sm">Разв.</button>
+        </div>
+        <label class="flex items-center justify-between p-2 rounded border border-light-outline-variant bg-light-surface-container-low">
+          <span class="font-label text-label-sm text-light-on-surface">Это я (моя машина)</span>
+          <input type="checkbox" checked class="rounded border-light-outline text-warning focus:ring-warning">
+        </label>
+      </div>
+
+      <!-- Tab 3: Order + Player -->
+      <div id="mp-order" class="hidden flex-col gap-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest p-3">
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-label-lg text-light-on-surface">Шаг 1 — B · Шаг 2 — A</span>
+          <span class="font-mono text-label-sm text-light-on-surface-variant">п. 13.11</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" class="flex-1 py-2 rounded bg-warning text-on-warning font-label text-label-sm flex items-center justify-center gap-1">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+            <span>Играть</span>
+          </button>
+          <button type="button" class="px-3 py-2 rounded border border-light-outline-variant font-label text-label-sm">След. шаг</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Fixed Bottom Primary CTA -->
+    <footer class="p-4 border-t border-light-outline-variant bg-light-surface-container-lowest">
+      <button type="button" onclick="setMobTab(&#39;order&#39;)" class="w-full py-3 px-4 rounded bg-warning text-on-warning font-label text-label-lg flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+        <span>Решить</span>
+      </button>
+    </footer>
+
+  </div></div></div>
+</template>
+<script type="text/plain" id="js-builder-mobile">
+function setMobTab(t) {
+      ['add', 'props', 'order'].forEach(k => {
+        document.getElementById('mt-' + k).className = k === t
+          ? 'py-1.5 rounded bg-warning-container border border-warning text-on-warning-container font-label text-label-sm'
+          : 'py-1.5 rounded text-light-on-surface-variant font-label text-label-sm';
+        const p = document.getElementById('mp-' + k);
+        if (k === t) {
+          p.classList.remove('hidden');
+          p.classList.add(k === 'add' ? 'grid' : 'flex');
+        } else {
+          p.classList.add('hidden');
+          p.classList.remove('grid', 'flex');
+        }
+      });
+    }
 </script>
 
 <script>
@@ -3894,6 +5533,7 @@ const WIRING = {
 
 function section(route) {
   if (route.startsWith('ref')) return 'ref';
+  if (route.startsWith('builder')) return 'builder';
   if (route.startsWith('lessons') || /^l22\d$/.test(route)) return 'lessons';
   return route;
 }

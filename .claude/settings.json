@@ -4,7 +4,24 @@
       "PowerShell($p = Start-Process -FilePath \"npx.cmd\" -ArgumentList \"vite\",\"--port\",\"5179\",\"--strictPort\" -PassThru -WindowStyle Hidden; Start-Sleep -Seconds 4; try { \\(Invoke-WebRequest -UseBasicParsing http://localhost:5179/scenarios\\).StatusCode; \\(Invoke-WebRequest -UseBasicParsing http://localhost:5179/src/data/scenarios.json\\).StatusCode } finally { Stop-Process -Id $p.Id -Force; Get-CimInstance Win32_Process -Filter \"CommandLine like '%vite%--port 5179%'\" | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue } }; npm audit --omit=dev)",
       "PowerShell(git rm -q --cached .claude/settings.json)",
       "PowerShell(git commit -q --amend --no-edit)",
-      "PowerShell($edge = @\\(\"C:\\\\Program Files \\(x86\\)\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\",\"C:\\\\Program Files\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\",\"C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\"\\) | Where-Object { Test-Path $_ } | Select-Object -First 1; $edge)"
+      "PowerShell($edge = @\\(\"C:\\\\Program Files \\(x86\\)\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\",\"C:\\\\Program Files\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\",\"C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\"\\) | Where-Object { Test-Path $_ } | Select-Object -First 1; $edge)",
+      "Bash(npm run *)",
+      "Bash(grep -v \"^$\")",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(grep -v \"^\\\\s*//\")",
+      "Bash(node \"C:/Users/User/AppData/Local/Temp/claude/s/342434235255/scratchpad/gen-course.mjs\" src/data/course.json)",
+      "Bash(git rm *)",
+      "Bash(npx vitest *)",
+      "PowerShell($edge = \"C:\\\\Program Files \\(x86\\)\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\"; $sp = \"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\s\\\\342434235255\\\\scratchpad\"; Start-Process -FilePath $edge -ArgumentList \"--headless=new\",\"--disable-gpu\",\"--no-first-run\",\"--user-data-dir=$sp\\\\edge-path2\",\"--window-size=1400,1000\",\"--virtual-time-budget=4000\",\"--screenshot=$sp\\\\i4-path2.png\",\"http://localhost:5179/lessons?demo=1\" -Wait; Start-Process -FilePath $edge -ArgumentList \"--headless=new\",\"--disable-gpu\",\"--no-first-run\",\"--user-data-dir=$sp\\\\edge-kz\",\"--window-size=500,1400\",\"--virtual-time-budget=4000\",\"--screenshot=$sp\\\\i4-phone-step.png\",\"http://localhost:5179/lessons/2/2.2/2.2.5?demo=1\" -Wait; \"ok\")",
+      "Bash(wc -l src/components/ScenarioPlayer.tsx src/components/*.tsx src/components/scene/*.tsx src/components/scene/motion.ts)",
+      "Bash(cd \"c:/Users/User/OneDrive/Desktop/projects/jolready-kz/src/components\" && cat FeedbackPanel.tsx LaneControls.tsx OrderControls.tsx StopGoControls.tsx SampleBadge.tsx MiniMap.tsx scene/Sign.tsx scene/TrafficLight.tsx ui/Facts.tsx ui/Verdict.tsx; grep -n \"@theme\\\\|--color\\\\|rounded-box\\\\|\\\\.label\\\\|\\\\.h1\\\\|\\\\.h2\" ../index.css | head -30)",
+      "Read(//c/Users/User/OneDrive/Desktop/projects/**)",
+      "PowerShell($sp = \"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\s\\\\342434235255\\\\scratchpad\"; git worktree add \"$sp\\\\master-wt\" master 2>&1 | Select-Object -Last 1; cmd /c mklink /J \"$sp\\\\master-wt\\\\node_modules\" \"$PWD\\\\node_modules\" | Out-Null; Test-Path \"$sp\\\\master-wt\\\\node_modules\\\\vite\")",
+      "Bash(python -)",
+      "PowerShell($sp = \"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\s\\\\342434235255\\\\scratchpad\"; $p = Start-Process -FilePath \"npx.cmd\" -ArgumentList \"vite\",\"--port\",\"5179\",\"--strictPort\" -PassThru -WindowStyle Hidden; Start-Sleep -Seconds 5; node \"$sp\\\\cdp-scenarios.mjs\" \"$sp\\\\runs-after.json\" \"$sp\\\\after\" \"1400,1000\")",
+      "PowerShell(git worktree prune)",
+      "PowerShell(Get-ChildItem .git\\\\worktrees\\\\master-wt -Force | Select-Object Name, Attributes; try { Remove-Item -Recurse -Force .git\\\\worktrees\\\\master-wt -ErrorAction Stop; \"removed\" } catch { $_.Exception.Message })"
     ]
   }
 }
