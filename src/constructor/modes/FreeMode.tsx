@@ -1,4 +1,4 @@
-// «Свободный» mode (design tpl-builder): palette | toolbar + canvas | properties.
+// «Свободный» mode (design tpl-builder): palette | toolbar + canvas | properties. Below lg: MobileFreeMode (tabs).
 // «Решить ситуацию» opens /builder/solve; the mode switch opens «Проверь себя»; «Поделиться» opens the link dialog.
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -10,7 +10,9 @@ import PropertiesPanel from "../editor/PropertiesPanel.tsx";
 import { saveSessionScene, useEditor } from "../editor/useEditor.ts";
 import { DRAG_MIME, decodeTool, toolAction, type Tool } from "../editor/tools.ts";
 import ModeToggle from "./ModeToggle.tsx";
+import MobileFreeMode from "./MobileFreeMode.tsx";
 import ShareDialog from "./ShareDialog.tsx";
+import { DESKTOP_QUERY, useMediaQuery } from "./useMediaQuery.ts";
 
 const TOOL = "px-2 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-light-surface-container-lowest";
 
@@ -21,6 +23,17 @@ export default function FreeMode() {
   const [sharing, setSharing] = useState(false);
   const [dragging, setDragging] = useState<Tool | null>(null);
   const { scene, selection } = state;
+  const desktop = useMediaQuery(DESKTOP_QUERY);
+  const share = sharing && <ShareDialog scene={scene} onClose={() => setSharing(false)} />;
+
+  if (!desktop) {
+    return (
+      <>
+        <MobileFreeMode state={state} dispatch={dispatch} onShare={() => setSharing(true)} />
+        {share}
+      </>
+    );
+  }
 
   return (
     <main className="flex-1 min-w-0 px-4 md:px-6 py-5 flex flex-col gap-4">
@@ -94,7 +107,7 @@ export default function FreeMode() {
         <PropertiesPanel scene={scene} selection={selection} dispatch={dispatch} />
       </div>
 
-      {sharing && <ShareDialog scene={scene} onClose={() => setSharing(false)} />}
+      {share}
     </main>
   );
 }

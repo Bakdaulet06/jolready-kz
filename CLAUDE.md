@@ -334,4 +334,4 @@ progress bar per step, the active step's explanation row highlighted. **Reuse th
 - [x] Player with animation; live re-solve
 - [x] «Проверь себя» mode
 - [x] Share link
-- [ ] Mobile layout (tabs Добавить / Свойства / Порядок, fixed «Решить»)
+- [x] Mobile layout (tabs Добавить / Свойства / Порядок, fixed «Решить»)
