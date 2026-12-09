@@ -1,5 +1,5 @@
 // «Свободный» mode (design tpl-builder): palette | toolbar + canvas | properties.
-// «Решить ситуацию» opens /builder/solve. «Поделиться» and the mode switch arrive with their own build-order items.
+// «Решить ситуацию» opens /builder/solve; the mode switch opens «Проверь себя». «Поделиться» arrives with its own item.
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import Icon from "../../components/ui/Icon.tsx";
@@ -9,6 +9,7 @@ import Palette from "../editor/Palette.tsx";
 import PropertiesPanel from "../editor/PropertiesPanel.tsx";
 import { saveSessionScene, useEditor } from "../editor/useEditor.ts";
 import { DRAG_MIME, decodeTool, toolAction, type Tool } from "../editor/tools.ts";
+import ModeToggle from "./ModeToggle.tsx";
 
 const TOOL = "px-2 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-light-surface-container-lowest";
 
@@ -36,19 +37,22 @@ export default function FreeMode() {
         <Palette scene={scene} selection={selection} dispatch={dispatch} onDragTool={setDragging} />
 
         <section className="flex-1 min-w-0 w-full flex flex-col gap-3" aria-label={t("builder.canvas.label")}>
-          <div className="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 flex flex-wrap items-center gap-1">
-            <button type="button" className={`${TOOL} text-light-on-surface`} disabled={state.past.length === 0} onClick={() => dispatch({ type: "undo" })}>
-              <Icon name="undo" size={16} />
-              <span>{t("builder.toolbar.undo")}</span>
-            </button>
-            <button type="button" className={`${TOOL} text-light-on-surface`} disabled={state.future.length === 0} onClick={() => dispatch({ type: "redo" })}>
-              <Icon name="redo" size={16} />
-              <span>{t("builder.toolbar.redo")}</span>
-            </button>
-            <button type="button" className={`${TOOL} text-light-on-surface-variant`} onClick={() => dispatch({ type: "clear" })}>
-              <Icon name="delete_sweep" size={16} />
-              <span>{t("builder.toolbar.clear")}</span>
-            </button>
+          <div className="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1 min-w-0">
+              <button type="button" className={`${TOOL} text-light-on-surface`} disabled={state.past.length === 0} onClick={() => dispatch({ type: "undo" })}>
+                <Icon name="undo" size={16} />
+                <span>{t("builder.toolbar.undo")}</span>
+              </button>
+              <button type="button" className={`${TOOL} text-light-on-surface`} disabled={state.future.length === 0} onClick={() => dispatch({ type: "redo" })}>
+                <Icon name="redo" size={16} />
+                <span>{t("builder.toolbar.redo")}</span>
+              </button>
+              <button type="button" className={`${TOOL} text-light-on-surface-variant`} onClick={() => dispatch({ type: "clear" })}>
+                <Icon name="delete_sweep" size={16} />
+                <span>{t("builder.toolbar.clear")}</span>
+              </button>
+            </div>
+            <ModeToggle current="free" />
           </div>
 
           <div className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-3 flex flex-col gap-3">

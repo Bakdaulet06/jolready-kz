@@ -22,9 +22,10 @@ export type Player = {
   goTo(step: number): void;
 };
 
-export function usePlayer(tl: Timeline | null): Player {
+/** `autoplay`: the first timeline starts playing at once (e.g. «Показать анимацию» from the quiz). */
+export function usePlayer(tl: Timeline | null, { autoplay = false } = {}): Player {
   const reduce = !!useReducedMotion();
-  const [state, setState] = useState<State>(INITIAL);
+  const [state, setState] = useState<State>(() => (autoplay && tl ? { t: 0, active: 0, run: { from: 0, to: tl.end } } : INITIAL));
   // A new timeline (the scene changed) starts over from the first step.
   const [current, setCurrent] = useState(tl);
   if (current !== tl) {

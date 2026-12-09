@@ -4,7 +4,7 @@
 // the solver at once, «Порядок изменился» shows and the rows that moved are marked «было: Шаг N».
 // The scene is the editor's (session), or comes from ?s= / ?preset=.
 import { useMemo, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import Icon from "../../components/ui/Icon.tsx";
 import { useT } from "../../i18n/useT.ts";
 import PropertiesPanel from "../editor/PropertiesPanel.tsx";
@@ -15,6 +15,7 @@ import { buildTimeline, posesAt } from "../player/timeline.ts";
 import { usePlayer } from "../player/usePlayer.ts";
 import ConstructorCanvas from "../render/ConstructorCanvas.tsx";
 import MessagePanel from "../result/MessagePanel.tsx";
+import ModeToggle from "./ModeToggle.tsx";
 import OrderPanel from "../result/OrderPanel.tsx";
 import { badgesOf, highlightOf, junctionSummary, orderChanges, participantCount, resultRows, type OrderChanges } from "../result/rows.ts";
 import { solve, type SolveResult } from "../solver/index.ts";
@@ -29,7 +30,10 @@ export default function SolveMode() {
   const result = useMemo(() => solve(scene), [scene]);
   const rows = useMemo(() => resultRows(scene, result), [scene, result]);
   const timeline = useMemo(() => (result.ok ? buildTimeline(scene, result.steps.map((s) => s.participants)) : null), [scene, result]);
-  const player = usePlayer(timeline);
+  // «Показать анимацию» from the quiz opens this view already playing.
+  const location = useLocation();
+  const autoplay = (location.state as { autoplay?: boolean } | null)?.autoplay === true;
+  const player = usePlayer(timeline, { autoplay });
 
   // What the last edit changed in the order (render-time update when the scene changes).
   const [last, setLast] = useState<{ scene: ConstructorScene; result: SolveResult; changes: OrderChanges }>({ scene, result, changes: {} });
@@ -75,17 +79,19 @@ export default function SolveMode() {
               )}
               <span className="font-body text-body-sm text-light-on-surface-variant">{summaryText}</span>
             </div>
-            {changed ? (
-              <span className="px-2.5 py-0.5 rounded bg-warning-container border border-warning font-label text-label-sm text-on-warning-container flex items-center gap-1" aria-live="polite">
-                <Icon name="autorenew" size={14} />
-                <span>{t("builder.solve.changed")}</span>
-              </span>
-            ) : (
-              <span className="font-body text-body-sm text-light-on-surface-variant">{t("builder.solve.editHint")}</span>
-            )}
+            <ModeToggle current="free" />
           </div>
 
           <div className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-3 flex flex-col gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2" aria-live="polite">
+              <span className="font-body text-body-sm text-light-on-surface-variant">{t("builder.solve.editHint")}</span>
+              {changed && (
+                <span className="px-2.5 py-0.5 rounded bg-warning-container border border-warning font-label text-label-sm text-on-warning-container flex items-center gap-1">
+                  <Icon name="autorenew" size={14} />
+                  <span>{t("builder.solve.changed")}</span>
+                </span>
+              )}
+            </div>
             <div className="w-full rounded border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
               <ConstructorCanvas
                 scene={scene}
