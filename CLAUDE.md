@@ -333,5 +333,5 @@ progress bar per step, the active step's explanation row highlighted. **Reuse th
 - [x] Result view: steps panel with reasons + citations (links to reference), validation/deadlock/unsupported messages
 - [x] Player with animation; live re-solve
 - [x] «Проверь себя» mode
-- [ ] Share link
+- [x] Share link
 - [ ] Mobile layout (tabs Добавить / Свойства / Порядок, fixed «Решить»)

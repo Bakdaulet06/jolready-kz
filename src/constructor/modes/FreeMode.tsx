@@ -1,7 +1,7 @@
 // «Свободный» mode (design tpl-builder): palette | toolbar + canvas | properties.
-// «Решить ситуацию» opens /builder/solve; the mode switch opens «Проверь себя». «Поделиться» arrives with its own item.
+// «Решить ситуацию» opens /builder/solve; the mode switch opens «Проверь себя»; «Поделиться» opens the link dialog.
 import { useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Icon from "../../components/ui/Icon.tsx";
 import { useT } from "../../i18n/useT.ts";
 import ConstructorCanvas from "../render/ConstructorCanvas.tsx";
@@ -10,14 +10,15 @@ import PropertiesPanel from "../editor/PropertiesPanel.tsx";
 import { saveSessionScene, useEditor } from "../editor/useEditor.ts";
 import { DRAG_MIME, decodeTool, toolAction, type Tool } from "../editor/tools.ts";
 import ModeToggle from "./ModeToggle.tsx";
+import ShareDialog from "./ShareDialog.tsx";
 
 const TOOL = "px-2 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-light-surface-container-lowest";
 
 export default function FreeMode() {
   const { t } = useT();
-  const [params] = useSearchParams();
   const navigate = useNavigate();
-  const [state, dispatch] = useEditor(params);
+  const [state, dispatch] = useEditor();
+  const [sharing, setSharing] = useState(false);
   const [dragging, setDragging] = useState<Tool | null>(null);
   const { scene, selection } = state;
 
@@ -50,6 +51,10 @@ export default function FreeMode() {
               <button type="button" className={`${TOOL} text-light-on-surface-variant`} onClick={() => dispatch({ type: "clear" })}>
                 <Icon name="delete_sweep" size={16} />
                 <span>{t("builder.toolbar.clear")}</span>
+              </button>
+              <button type="button" className={`${TOOL} text-light-on-surface-variant`} onClick={() => setSharing(true)}>
+                <Icon name="share" size={16} />
+                <span>{t("builder.share.button")}</span>
               </button>
             </div>
             <ModeToggle current="free" />
@@ -88,6 +93,8 @@ export default function FreeMode() {
 
         <PropertiesPanel scene={scene} selection={selection} dispatch={dispatch} />
       </div>
+
+      {sharing && <ShareDialog scene={scene} onClose={() => setSharing(false)} />}
     </main>
   );
 }

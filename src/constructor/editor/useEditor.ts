@@ -1,6 +1,7 @@
 // React wrapper around the pure editor reducer: initial scene, session persistence, keyboard shortcuts.
 import { useEffect, useReducer } from "react";
-import { decodeScene, encodeScene } from "../model/encode.ts";
+import { useLocation, useSearchParams } from "react-router-dom";
+import { decodeScene, encodeScene, SHARE_PARAM } from "../model/encode.ts";
 import { presetById, PRESETS } from "../model/presets.ts";
 import type { ConstructorScene } from "../model/scene.ts";
 import { editorReducer, initEditor, type EditorAction, type EditorState } from "./editorState.ts";
@@ -27,7 +28,7 @@ export function saveSessionScene(scene: ConstructorScene) {
 
 /** Which scene the editor opens with: a shared link, then ?preset=, then the last scene of this session, then the default preset. */
 export function initialScene(params: URLSearchParams): ConstructorScene {
-  const shared = params.get("s");
+  const shared = params.get(SHARE_PARAM);
   const fromLink = shared ? decodeScene(shared) : null;
   if (fromLink) return fromLink;
   const preset = presetById(params.get("preset") ?? "");
@@ -38,10 +39,22 @@ export function initialScene(params: URLSearchParams): ConstructorScene {
 const isTyping = (el: EventTarget | null) =>
   el instanceof HTMLElement && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable);
 
-export function useEditor(params: URLSearchParams): [EditorState, (a: EditorAction) => void] {
+export function useEditor(): [EditorState, (a: EditorAction) => void] {
+  const [params, setParams] = useSearchParams();
+  const locationState: unknown = useLocation().state;
   const [state, dispatch] = useReducer(editorReducer, params, (p) => initEditor(initialScene(p)));
 
   useEffect(() => saveSessionScene(state.scene), [state.scene]);
+
+  // A shared link / preset is read once; then it leaves the address bar, so a reload keeps the user's edits
+  // (the scene lives in the session from here on).
+  useEffect(() => {
+    if (!params.has(SHARE_PARAM) && !params.has("preset")) return;
+    const rest = new URLSearchParams(params);
+    rest.delete(SHARE_PARAM);
+    rest.delete("preset");
+    setParams(rest, { replace: true, state: locationState });
+  }, [params, setParams, locationState]);
 
   // Ctrl/⌘+Z undo · Ctrl/⌘+Shift+Z or Ctrl+Y redo · Delete removes the selected participant · Esc deselects.
   const selected = state.selection?.kind === "participant" ? state.selection.id : null;

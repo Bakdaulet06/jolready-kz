@@ -2,7 +2,7 @@
 // special-cased by the solver. Their expected orders are also solver fixtures.
 import type { L10n, RealPlace } from "../../types.ts";
 import { scenarioById } from "../../data/index.ts";
-import { SCENE_VERSION, type ConstructorScene } from "./scene.ts";
+import { SCENE_VERSION, canonical, type ConstructorScene } from "./scene.ts";
 
 export type Preset = { id: string; title: L10n; scene: ConstructorScene; real?: RealPlace };
 
@@ -114,3 +114,19 @@ export const PRESETS: Preset[] = [
 ];
 
 export const presetById = (id: string) => PRESETS.find((p) => p.id === id);
+
+/** JSON with object keys sorted, so key order (e.g. of a decoded scene) doesn't matter. */
+const stable = (v: unknown): string =>
+  Array.isArray(v)
+    ? `[${v.map(stable).join(",")}]`
+    : v && typeof v === "object"
+      ? `{${Object.keys(v)
+          .sort()
+          .map((k) => `${JSON.stringify(k)}:${stable((v as Record<string, unknown>)[k])}`)
+          .join(",")}}`
+      : JSON.stringify(v);
+
+export const sameScene = (a: ConstructorScene, b: ConstructorScene) => stable(canonical(a)) === stable(canonical(b));
+
+/** The preset this scene is exactly (defaults aside), if any — to name it in the palette and the share dialog. */
+export const matchPreset = (scene: ConstructorScene): Preset | undefined => PRESETS.find((p) => sameScene(p.scene, scene));

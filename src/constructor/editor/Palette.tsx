@@ -4,8 +4,8 @@
 import type { DragEvent, ReactNode } from "react";
 import Icon from "../../components/ui/Icon.tsx";
 import { useT } from "../../i18n/useT.ts";
-import { PRESETS, type Preset } from "../model/presets.ts";
-import { canonical, type ConstructorScene } from "../model/scene.ts";
+import { matchPreset, PRESETS, type Preset } from "../model/presets.ts";
+import type { ConstructorScene } from "../model/scene.ts";
 import type { CanvasSelection } from "../render/ConstructorCanvas.tsx";
 import type { EditorAction } from "./editorState.ts";
 import { DRAG_MIME, encodeTool, regulationAction, targetSide, type RegulationTool, type Tool } from "./tools.ts";
@@ -22,12 +22,10 @@ type Props = {
   onDragTool: (tool: Tool | null) => void;
 };
 
-const sameScene = (a: ConstructorScene, b: ConstructorScene) => JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
-
 export default function Palette({ scene, selection, dispatch, onDragTool }: Props) {
   const { t, pick } = useT();
   const target = targetSide(scene, selection);
-  const activePreset = PRESETS.find((p) => sameScene(p.scene, scene))?.id;
+  const activePreset = matchPreset(scene)?.id;
 
   const drag = (tool: Tool) => ({
     draggable: true,

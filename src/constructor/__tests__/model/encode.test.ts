@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { decodeScene, encodeScene } from "../../model/encode.ts";
-import { PRESETS } from "../../model/presets.ts";
+import { decodeScene, encodeScene, SHARE_PARAM, shareUrl } from "../../model/encode.ts";
+import { matchPreset, PRESETS, presetById } from "../../model/presets.ts";
 import { canonical } from "../../model/scene.ts";
 import { amb, car, light, main, mk, ped } from "../helpers.ts";
 
@@ -57,3 +57,26 @@ function btoaUrl(text: string) {
   for (const b of new TextEncoder().encode(text)) bin += String.fromCharCode(b);
   return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
+
+describe("shareUrl", () => {
+  it("opens the editor with the scene in ?s=, and the link decodes back to the scene", () => {
+    for (const p of PRESETS) {
+      const url = new URL(shareUrl(p.scene, "https://example.test/"));
+      expect(url.pathname).toBe("/builder");
+      expect(decodeScene(url.searchParams.get(SHARE_PARAM)!)).toEqual(canonical(p.scene));
+    }
+  });
+
+  it("keeps the app's base path, with or without a trailing slash", () => {
+    const scene = presetById("equal")!.scene;
+    expect(shareUrl(scene, "https://example.test/app/")).toMatch(/^https:\/\/example\.test\/app\/builder\?s=/);
+    expect(shareUrl(scene, "https://example.test/app")).toMatch(/^https:\/\/example\.test\/app\/builder\?s=/);
+  });
+});
+
+describe("matchPreset", () => {
+  it("finds each preset, also after a share round trip, and nothing for an edited scene", () => {
+    for (const p of PRESETS) expect(matchPreset(decodeScene(encodeScene(p.scene))!)?.id).toBe(p.id);
+    expect(matchPreset(mk([car("A", "S"), car("Z", "N")]))).toBeUndefined();
+  });
+});

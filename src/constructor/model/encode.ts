@@ -105,6 +105,18 @@ export function decodeScene(encoded: string): ConstructorScene | null {
   }
 }
 
+/** Query parameter that carries a shared scene. */
+export const SHARE_PARAM = "s";
+
+/**
+ * The link that opens `scene` in the editor. `appBase` is where the app lives, e.g. "https://host/" or
+ * "https://host/sub/" (origin + Vite's BASE_URL); a missing trailing slash is added.
+ */
+export function shareUrl(scene: ConstructorScene, appBase: string): string {
+  const base = appBase.endsWith("/") ? appBase : `${appBase}/`;
+  return `${base}builder?${SHARE_PARAM}=${encodeScene(scene)}`;
+}
+
 const split = (s: string) => (s === "" ? [] : s.split(","));
 
 function parseControl(code: string): Control {

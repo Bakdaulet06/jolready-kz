@@ -4,7 +4,7 @@
 // the solver at once, «Порядок изменился» shows and the rows that moved are marked «было: Шаг N».
 // The scene is the editor's (session), or comes from ?s= / ?preset=.
 import { useMemo, useState } from "react";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import Icon from "../../components/ui/Icon.tsx";
 import { useT } from "../../i18n/useT.ts";
 import PropertiesPanel from "../editor/PropertiesPanel.tsx";
@@ -17,14 +17,14 @@ import ConstructorCanvas from "../render/ConstructorCanvas.tsx";
 import MessagePanel from "../result/MessagePanel.tsx";
 import ModeToggle from "./ModeToggle.tsx";
 import OrderPanel from "../result/OrderPanel.tsx";
-import { badgesOf, highlightOf, junctionSummary, orderChanges, participantCount, resultRows, type OrderChanges } from "../result/rows.ts";
+import { badgesOf, highlightOf, orderChanges, participantCount, resultRows, type OrderChanges } from "../result/rows.ts";
+import { useJunctionText } from "../result/useJunctionText.ts";
 import { solve, type SolveResult } from "../solver/index.ts";
 
 export default function SolveMode() {
   const { t } = useT();
   const navigate = useNavigate();
-  const [params] = useSearchParams();
-  const [state, dispatch] = useEditor(params);
+  const [state, dispatch] = useEditor();
   const { scene, selection } = state;
 
   const result = useMemo(() => solve(scene), [scene]);
@@ -42,13 +42,7 @@ export default function SolveMode() {
 
   // Opening the editor keeps the scene: useEditor stores it in the session on every change.
   const edit = () => navigate("/builder");
-  const summary = junctionSummary(scene);
-  const summaryText =
-    summary.kind === "lights"
-      ? t("builder.solve.lights")
-      : summary.kind === "main"
-        ? `${t("builder.solve.unregulated")} · ${t("builder.solve.mainRoad", { sides: summary.main.map((s) => t(`builder.sideShort.${s}`)).join("–") })}`
-        : t("builder.solve.equal");
+  const summaryText = useJunctionText(scene);
 
   const activeRow = rows[player.active];
   const showPoses = timeline && (player.playing || player.t > 0);
