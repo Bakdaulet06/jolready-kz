@@ -7,6 +7,8 @@
   One shared sidebar + hash router. Each screen is a <template id="tpl-ROUTE"> with its
   screen script in <script type="text/plain" id="js-ROUTE">. Wiring between screens is in WIRING below.
   Routes: home, lessons(/module|/complete|/exam), l221..l228, situations,
+          almaty, almaty-map, almaty-place, almaty-trainer, almaty-situation, almaty-result, almaty-summary,
+          almaty-scooters, almaty-scooters-task, almaty-assess, almaty-beforeafter, almaty-survey, almaty-mobile,
           builder, builder-states, builder-solve, builder-live, builder-cases, builder-quiz, builder-share, builder-mobile,
           ref, ref-signs, ref-sign, ref-signal, ref-rules, ref-fines, ref-terms, ref-dtp, ref-search
   NOTE: rule numbers and fines in this mockup are placeholders — real values come from the content team
@@ -178,7 +180,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="w-8 h-8 rounded bg-light-on-surface text-light-surface-container-lowest flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">traffic</span></span>
         <span class="font-headline text-title-md text-light-on-surface">JolReady KZ</span>
       </button>
-      <nav aria-label="Основное меню" class="flex flex-col gap-1"><button type="button" data-nav="home" onclick="go('home')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded border border-transparent font-label text-label-md transition-colors duration-state-change"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span>Главная</span></button><button type="button" data-nav="lessons" onclick="go('lessons')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded border border-transparent font-label text-label-md transition-colors duration-state-change"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span><span>Уроки</span></button><button type="button" data-nav="situations" onclick="go('situations')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded border border-transparent font-label text-label-md transition-colors duration-state-change"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">alt_route</span><span>Ситуации</span></button><button type="button" data-nav="builder" onclick="go('builder')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded border border-transparent font-label text-label-md transition-colors duration-state-change"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_road</span><span>Конструктор</span></button><button type="button" data-nav="ref" onclick="go('ref')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded border border-transparent font-label text-label-md transition-colors duration-state-change"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span><span>Справочник</span></button></nav>
+      <nav aria-label="Основное меню" class="flex flex-col gap-1"><button type="button" data-nav="home" onclick="go('home')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded border border-transparent font-label text-label-md transition-colors duration-state-change"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span>Главная</span></button><button type="button" data-nav="lessons" onclick="go('lessons')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded border border-transparent font-label text-label-md transition-colors duration-state-change"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span><span>Уроки</span></button><button type="button" data-nav="situations" onclick="go('situations')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded border border-transparent font-label text-label-md transition-colors duration-state-change"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">alt_route</span><span>Ситуации</span></button><button type="button" data-nav="builder" onclick="go('builder')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded border border-transparent font-label text-label-md transition-colors duration-state-change"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_road</span><span>Конструктор</span></button><button type="button" data-nav="almaty" onclick="go('almaty')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded border border-transparent font-label text-label-md transition-colors duration-state-change"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_city</span><span>Алматы</span></button><button type="button" data-nav="ref" onclick="go('ref')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded border border-transparent font-label text-label-md transition-colors duration-state-change"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span><span>Справочник</span></button></nav>
     </div>
     <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-3 px-2">
       <div class="flex items-center gap-2 font-label text-label-sm" role="group" aria-label="Язык интерфейса">
@@ -3558,7 +3560,7 @@ function toggleEmpty() {
     <div class="flex items-center justify-between pb-2"><h3 class="font-title text-title-md text-light-on-surface">Прогресс по модулям</h3><button type="button" onclick="go('lessons')" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">Все уроки →</button></div>
     <button type="button" onclick="go('lessons')" class="w-full text-left p-3 rounded hover:bg-light-surface-container-low flex items-center gap-4"><span class="font-mono text-label-sm text-light-on-surface-variant w-16 shrink-0">Модуль 1</span><span class="font-label text-label-md text-light-on-surface flex-1">Основы, разметка и сигналы</span><span class="w-40 h-1.5 rounded-full bg-light-surface-container-low overflow-hidden"><span class="block h-full bg-success rounded-full" style="width:100%"></span></span><span class="font-mono text-label-sm text-light-on-surface tabular-nums w-10 text-right">100%</span></button><button type="button" onclick="go('lessons')" class="w-full text-left p-3 rounded hover:bg-light-surface-container-low flex items-center gap-4"><span class="font-mono text-label-sm text-light-on-surface-variant w-16 shrink-0">Модуль 2</span><span class="font-label text-label-md text-light-on-surface flex-1">Проезд перекрёстков</span><span class="w-40 h-1.5 rounded-full bg-light-surface-container-low overflow-hidden"><span class="block h-full bg-warning rounded-full" style="width:67%"></span></span><span class="font-mono text-label-sm text-light-on-surface tabular-nums w-10 text-right">67%</span></button><button type="button" onclick="go('lessons')" class="w-full text-left p-3 rounded hover:bg-light-surface-container-low flex items-center gap-4"><span class="font-mono text-label-sm text-light-on-surface-variant w-16 shrink-0">Модуль 3</span><span class="font-label text-label-md text-light-on-surface flex-1">Скорость, обгон и стоянка</span><span class="w-40 h-1.5 rounded-full bg-light-surface-container-low overflow-hidden"><span class="block h-full bg-light-on-surface rounded-full" style="width:0%"></span></span><span class="font-mono text-label-sm text-light-on-surface tabular-nums w-10 text-right">0%</span></button><button type="button" onclick="go('lessons')" class="w-full text-left p-3 rounded hover:bg-light-surface-container-low flex items-center gap-4"><span class="font-mono text-label-sm text-light-on-surface-variant w-16 shrink-0">Модуль 4</span><span class="font-label text-label-md text-light-on-surface flex-1">Сложные ситуации и ответственность</span><span class="w-40 h-1.5 rounded-full bg-light-surface-container-low overflow-hidden"><span class="block h-full bg-light-on-surface rounded-full" style="width:0%"></span></span><span class="font-mono text-label-sm text-light-on-surface tabular-nums w-10 text-right">0%</span></button>
   </section>
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-4"><button type="button" onclick="go('situations')" class="p-5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left flex flex-col gap-3"><span class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">alt_route</span></span><span class="font-title text-title-md text-light-on-surface">Ситуации</span><span class="font-body text-body-sm text-light-on-surface-variant">2 ситуации из урока 2.2 · скоро больше</span></button><button type="button" onclick="go('builder')" class="p-5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left flex flex-col gap-3"><span class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">edit_road</span></span><span class="font-title text-title-md text-light-on-surface">Конструктор</span><span class="font-body text-body-sm text-light-on-surface-variant">Соберите перекрёсток — покажем порядок проезда</span></button><button type="button" onclick="go('ref')" class="p-5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left flex flex-col gap-3"><span class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">menu_book</span></span><span class="font-title text-title-md text-light-on-surface">Справочник</span><span class="font-body text-body-sm text-light-on-surface-variant">Знаки, правила, штрафы КоАП РК</span></button></div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"><button type="button" onclick="go('situations')" class="p-5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left flex flex-col gap-3"><span class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">alt_route</span></span><span class="font-title text-title-md text-light-on-surface">Ситуации</span><span class="font-body text-body-sm text-light-on-surface-variant">2 ситуации из урока 2.2 · скоро больше</span></button><button type="button" onclick="go('builder')" class="p-5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left flex flex-col gap-3"><span class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">edit_road</span></span><span class="font-title text-title-md text-light-on-surface">Конструктор</span><span class="font-body text-body-sm text-light-on-surface-variant">Соберите перекрёсток — покажем порядок проезда</span></button><button type="button" onclick="go('almaty')" class="p-5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left flex flex-col gap-3"><span class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">location_city</span></span><span class="font-title text-title-md text-light-on-surface">Алматы</span><span class="font-body text-body-sm text-light-on-surface-variant">Опасные места и тренажёр решений</span></button><button type="button" onclick="go('ref')" class="p-5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left flex flex-col gap-3"><span class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">menu_book</span></span><span class="font-title text-title-md text-light-on-surface">Справочник</span><span class="font-body text-body-sm text-light-on-surface-variant">Знаки, правила, штрафы КоАП РК</span></button></div>
 </div>
 </template>
 <script type="text/plain" id="js-home">
@@ -5237,6 +5239,1583 @@ function setMobTab(t) {
       });
     }
 </script>
+<template id="tpl-almaty">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны «Алматы»:</span><button type="button" onclick="go('almaty')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Главная раздела</button><button type="button" onclick="go('almaty-map')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Карта</button><button type="button" onclick="go('almaty-place')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Место</button><button type="button" onclick="go('almaty-trainer')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Тренажёр</button><button type="button" onclick="go('almaty-situation')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Ситуация</button><button type="button" onclick="go('almaty-result')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Результат</button><button type="button" onclick="go('almaty-summary')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Итог</button><button type="button" onclick="go('almaty-scooters')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Самокаты</button><button type="button" onclick="go('almaty-scooters-task')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Где ехать?</button><button type="button" onclick="go('almaty-assess')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Оценка</button><button type="button" onclick="go('almaty-beforeafter')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">До / после</button><button type="button" onclick="go('almaty-survey')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Опрос</button><button type="button" onclick="go('almaty-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><!-- Shared Left Sidebar Navigation -->
+    
+
+    <!-- Main Almaty Home -->
+    <main class="flex-1 min-w-0 max-w-5xl mx-auto px-8 py-7 flex flex-col gap-5">
+
+      <!-- Header -->
+      <header class="flex flex-col gap-1 pb-4 border-b border-light-outline-variant">
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Безопасность на дорогах Алматы</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Опасные перекрёстки города, быстрые решения за 7 секунд и новые правила 2026 года
+        </p>
+      </header>
+
+      <!-- Baseline Test Banner -->
+      <section class="rounded border border-warning bg-warning-container p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[22px] text-on-warning-container" aria-hidden="true">quiz</span>
+          <span class="font-label text-label-lg text-on-warning-container" data-design-text-token="label-lg">Начните с базового теста, чтобы увидеть свой прогресс</span>
+        </div>
+        <button type="button" onclick="go(&#39;almaty-assess&#39;)" class="px-4 py-2 rounded bg-warning text-on-warning font-label text-label-sm shrink-0">
+          Пройти базовый тест
+        </button>
+      </section>
+
+      <!-- 3 Stat Cards with Source & Date -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-4" aria-label="Статистика ДТП Алматы">
+        <div data-component-id="stat-card" class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col justify-between gap-2">
+          <span class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">5 682</span>
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">ДТП в Алматы за 2026 год</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">Источник: департамент полиции Алматы (ответ на запрос BES.media), 2026</span>
+        </div>
+
+        <div data-component-id="stat-card" class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col justify-between gap-2">
+          <span class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">49</span>
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">погибших на дорогах города</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">Источник: департамент полиции Алматы (ответ на запрос BES.media), 2026</span>
+        </div>
+
+        <div data-component-id="stat-card" class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col justify-between gap-2">
+          <span class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">½</span>
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">почти половина ДТП — из-за неправильных манёвров</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">Источник: департамент полиции Алматы (ответ на запрос BES.media), 2026</span>
+        </div>
+      </section>
+
+      <!-- 4 Big Entry Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-label="Подразделы">
+        <button type="button" onclick="go(&#39;almaty-map&#39;)" class="p-5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-warning-container hover:border-warning text-left flex items-center justify-between gap-4 transition-colors duration-state-change">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded bg-light-surface-container-low flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px] text-light-on-surface" aria-hidden="true">map</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Карта опасных мест</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Где в городе чаще всего аварии</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <button type="button" onclick="go(&#39;almaty-trainer&#39;)" class="p-5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-warning-container hover:border-warning text-left flex items-center justify-between gap-4 transition-colors duration-state-change">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded bg-warning-container border border-warning flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px] text-on-warning-container" aria-hidden="true">timer</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Тренажёр решений</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">7 секунд на решение</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <button type="button" onclick="go(&#39;almaty-scooters&#39;)" class="p-5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-warning-container hover:border-warning text-left flex items-center justify-between gap-4 transition-colors duration-state-change">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded bg-light-surface-container-low flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px] text-light-on-surface" aria-hidden="true">electric_scooter</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Самокаты 2026</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Новые правила с 25 августа</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <button type="button" onclick="go(&#39;almaty-assess&#39;)" class="p-5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-warning-container hover:border-warning text-left flex items-center justify-between gap-4 transition-colors duration-state-change">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded bg-light-surface-container-low flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px] text-light-on-surface" aria-hidden="true">trending_up</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Проверь свой прогресс</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Тест до и после обучения</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">arrow_forward</span>
+        </button>
+      </section>
+
+      <!-- Weak Areas -->
+      <section class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3" aria-label="Ваши слабые места">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Ваши слабые места</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Источник: департамент полиции Алматы, 2026 · Личная статистика</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-3">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-light-on-surface">Неправильные манёвры</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">40% верно</span>
+            </div>
+            <button type="button" onclick="go(&#39;almaty-situation&#39;)" class="px-3 py-1.5 rounded bg-warning-container border border-warning font-label text-label-sm text-on-warning-container">Тренировать</button>
+          </div>
+
+          <div class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-3">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-light-on-surface">Самокаты 2026</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">45% верно</span>
+            </div>
+            <button type="button" onclick="go(&#39;almaty-scooters-task&#39;)" class="px-3 py-1.5 rounded bg-warning-container border border-warning font-label text-label-sm text-on-warning-container">Тренировать</button>
+          </div>
+
+          <div class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-3">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-light-on-surface">Полоса BRT</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">50% верно</span>
+            </div>
+            <button type="button" onclick="go(&#39;almaty-situation&#39;)" class="px-3 py-1.5 rounded bg-warning-container border border-warning font-label text-label-sm text-on-warning-container">Тренировать</button>
+          </div>
+        </div>
+      </section>
+
+    </main></div>
+</template>
+<script type="text/plain" id="js-almaty">
+
+</script>
+<template id="tpl-almaty-map">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны «Алматы»:</span><button type="button" onclick="go('almaty')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Главная раздела</button><button type="button" onclick="go('almaty-map')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Карта</button><button type="button" onclick="go('almaty-place')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Место</button><button type="button" onclick="go('almaty-trainer')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Тренажёр</button><button type="button" onclick="go('almaty-situation')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Ситуация</button><button type="button" onclick="go('almaty-result')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Результат</button><button type="button" onclick="go('almaty-summary')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Итог</button><button type="button" onclick="go('almaty-scooters')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Самокаты</button><button type="button" onclick="go('almaty-scooters-task')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Где ехать?</button><button type="button" onclick="go('almaty-assess')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Оценка</button><button type="button" onclick="go('almaty-beforeafter')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">До / после</button><button type="button" onclick="go('almaty-survey')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Опрос</button><button type="button" onclick="go('almaty-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><!-- Shared Left Sidebar Navigation -->
+    
+
+    <!-- Main Hotspots Map Workspace -->
+    <main class="flex-1 min-w-0 px-6 py-5 flex flex-col gap-4">
+
+      <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div class="flex items-baseline gap-3">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Карта опасных мест Алматы</h1>
+          <span class="font-body text-body-sm text-light-on-surface-variant">ДЕМО-данные по перекрёсткам — заменить опубликованными данными полиции</span>
+        </div>
+
+        <!-- Cause Filter -->
+        <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Фильтр по причине">
+          <button type="button" class="px-2.5 py-1 rounded bg-warning-container border border-warning text-on-warning-container font-label text-label-sm">Все</button>
+          <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">Манёвры</button>
+          <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">Встречная</button>
+          <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">Пешеходы</button>
+          <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">Самокаты</button>
+        </div>
+      </header>
+
+      <!-- 2-Column Map + Ranked List -->
+      <div class="flex items-start gap-5 flex-1">
+
+        <!-- Left: Large Map of Almaty -->
+        <section class="flex-1 min-w-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-3 flex flex-col gap-2">
+          <div class="w-full rounded border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+            <svg viewBox="0 0 640 460" class="w-full h-auto block select-none" role="img" aria-label="Карта опасных мест Алматы">
+              <rect width="640" height="460" fill="#EAE7E1"></rect>
+              <!-- Streets Grid (Almaty) -->
+              <line x1="0" y1="88" x2="640" y2="88" stroke="#94A3B8" stroke-width="5"></line>
+              <text x="16" y="78" font-family="Noto Sans, sans-serif" font-size="11" font-weight="600" fill="#475569">пр. Райымбека</text>
+
+              <line x1="0" y1="168" x2="640" y2="168" stroke="#64748B" stroke-width="6"></line>
+              <text x="16" y="158" font-family="Noto Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1917">ул. Толе би</text>
+
+              <line x1="0" y1="258" x2="640" y2="258" stroke="#475569" stroke-width="7"></line>
+              <text x="16" y="246" font-family="Noto Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1917">пр. Абая</text>
+
+              <line x1="0" y1="364" x2="640" y2="352" stroke="#475569" stroke-width="7"></line>
+              <text x="16" y="348" font-family="Noto Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1917">пр. Аль-Фараби</text>
+
+              <line x1="170" y1="0" x2="170" y2="460" stroke="#94A3B8" stroke-width="4"></line>
+              <text x="178" y="24" font-family="Noto Sans, sans-serif" font-size="11" fill="#475569">ул. Розыбакиева</text>
+
+              <line x1="340" y1="0" x2="340" y2="460" stroke="#64748B" stroke-width="5"></line>
+              <text x="348" y="24" font-family="Noto Sans, sans-serif" font-size="11" font-weight="600" fill="#1C1917">пр. Сейфуллина</text>
+
+              <line x1="510" y1="0" x2="510" y2="460" stroke="#64748B" stroke-width="6"></line>
+              <text x="518" y="24" font-family="Noto Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1917">пр. Достык</text>
+
+              <!-- Hotspot Markers (3 sizes by accident count) -->
+              <!-- Large: Tole Bi x Seifullina -->
+              <g onclick="go(&#39;almaty-place&#39;)" class="svg-btn">
+                <circle cx="340" cy="168" r="22" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"></circle>
+                <circle cx="340" cy="168" r="14" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"></circle>
+                <text x="340" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" fill="#FFFFFF">64</text>
+              </g>
+              <!-- Large: Abay x Seifullina -->
+              <g onclick="go(&#39;almaty-place&#39;)" class="svg-btn">
+                <circle cx="340" cy="258" r="20" fill="#FEF3C7" stroke="#B45309" stroke-width="2"></circle>
+                <circle cx="340" cy="258" r="13" fill="#B45309" stroke="#FFFFFF" stroke-width="2"></circle>
+                <text x="340" y="262" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" fill="#FFFFFF">52</text>
+              </g>
+              <!-- Medium: Raimbek x Rozybakiev -->
+              <g onclick="go(&#39;almaty-place&#39;)" class="svg-btn">
+                <circle cx="170" cy="88" r="11" fill="#B45309" stroke="#FFFFFF" stroke-width="2"></circle>
+                <text x="170" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="10" fill="#FFFFFF">38</text>
+              </g>
+              <!-- Medium: Al-Farabi x Dostyk -->
+              <g onclick="go(&#39;almaty-place&#39;)" class="svg-btn">
+                <circle cx="510" cy="355" r="11" fill="#B45309" stroke="#FFFFFF" stroke-width="2"></circle>
+                <text x="510" y="359" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="10" fill="#FFFFFF">31</text>
+              </g>
+              <!-- Small: Abay x Dostyk -->
+              <g onclick="go(&#39;almaty-place&#39;)" class="svg-btn">
+                <circle cx="510" cy="258" r="9" fill="#57534E" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <text x="510" y="262" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="9" fill="#FFFFFF">19</text>
+              </g>
+            </svg>
+          </div>
+          <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant px-1">
+            <span>© OpenStreetMap contributors</span>
+            <span>Нажмите на метку, чтобы открыть карточку места</span>
+          </div>
+        </section>
+
+        <!-- Right: Ranked List of Hotspots -->
+        <aside class="w-[340px] shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-2.5">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Опасные участки</h2>
+            <div class="inline-flex rounded border border-light-outline-variant bg-light-surface-container-low p-0.5">
+              <button type="button" class="px-2 py-0.5 rounded bg-warning-container border border-warning text-on-warning-container font-label text-label-sm">ДТП</button>
+              <button type="button" class="px-2 py-0.5 rounded text-light-on-surface-variant font-label text-label-sm">Погибшие</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <button type="button" onclick="go(&#39;almaty-place&#39;)" class="p-3 rounded border border-warning bg-warning-container text-left flex flex-col gap-1">
+              <span class="font-headline text-label-lg text-on-warning-container">1. ул. Толе би × Сейфуллина</span>
+              <span class="font-mono text-label-sm text-on-warning-container tabular-nums">64 ДТП · 4 погибших · 71 пострад.</span>
+            </button>
+
+            <button type="button" onclick="go(&#39;almaty-place&#39;)" class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-left flex flex-col gap-1">
+              <span class="font-headline text-label-lg text-light-on-surface">2. пр. Абая × Сейфуллина</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">52 ДТП · 2 погибших · 58 пострад.</span>
+            </button>
+
+            <button type="button" onclick="go(&#39;almaty-place&#39;)" class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-left flex flex-col gap-1">
+              <span class="font-headline text-label-lg text-light-on-surface">3. пр. Райымбека × Розыбакиева</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">38 ДТП · 3 погибших · 44 пострад.</span>
+            </button>
+
+            <button type="button" onclick="go(&#39;almaty-place&#39;)" class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-left flex flex-col gap-1">
+              <span class="font-headline text-label-lg text-light-on-surface">4. пр. Аль-Фараби × Достык</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">31 ДТП · 2 погибших · 35 пострад.</span>
+            </button>
+          </div>
+
+          <span class="font-body text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">ДЕМО-данные по перекрёсткам — заменить опубликованными данными полиции</span>
+        </aside>
+
+      </div>
+    </main></div>
+</template>
+<script type="text/plain" id="js-almaty-map">
+
+</script>
+<template id="tpl-almaty-place">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны «Алматы»:</span><button type="button" onclick="go('almaty')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Главная раздела</button><button type="button" onclick="go('almaty-map')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Карта</button><button type="button" onclick="go('almaty-place')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Место</button><button type="button" onclick="go('almaty-trainer')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Тренажёр</button><button type="button" onclick="go('almaty-situation')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Ситуация</button><button type="button" onclick="go('almaty-result')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Результат</button><button type="button" onclick="go('almaty-summary')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Итог</button><button type="button" onclick="go('almaty-scooters')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Самокаты</button><button type="button" onclick="go('almaty-scooters-task')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Где ехать?</button><button type="button" onclick="go('almaty-assess')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Оценка</button><button type="button" onclick="go('almaty-beforeafter')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">До / после</button><button type="button" onclick="go('almaty-survey')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Опрос</button><button type="button" onclick="go('almaty-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><!-- Shared Left Sidebar Navigation -->
+    
+
+    <!-- Main Place Detail Workspace -->
+    <main class="flex-1 min-w-0 max-w-5xl mx-auto px-8 py-6 flex flex-col gap-5">
+
+      <!-- Contextual Back Header -->
+      <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="go(&#39;almaty-map&#39;)" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface flex items-center gap-1">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>Карта</span>
+          </button>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">ул. Толе би × пр. Сейфуллина</h1>
+        </div>
+        <span class="px-2.5 py-1 rounded bg-warning-container border border-warning font-mono text-label-sm text-on-warning-container">Алмалинский район</span>
+      </header>
+
+      <div class="grid grid-cols-12 gap-5 items-start">
+
+        <!-- Left (7 cols): Stats + Main Causes + Typical Situation -->
+        <div class="col-span-12 lg:col-span-7 flex flex-col gap-4">
+
+          <!-- 3 Place Numbers + Source -->
+          <section class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+            <div class="grid grid-cols-3 gap-3">
+              <div class="p-3 rounded bg-light-surface-container-low flex flex-col">
+                <span class="font-mono text-headline-md text-light-on-surface tabular-nums">64</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">ДТП за 2026</span>
+              </div>
+              <div class="p-3 rounded bg-light-surface-container-low flex flex-col">
+                <span class="font-mono text-headline-md text-light-on-surface tabular-nums">4</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">погибших</span>
+              </div>
+              <div class="p-3 rounded bg-light-surface-container-low flex flex-col">
+                <span class="font-mono text-headline-md text-light-on-surface tabular-nums">71</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">пострадавших</span>
+              </div>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-variant">ДЕМО-данные по перекрёсткам — заменить опубликованными данными полиции</span>
+          </section>
+
+          <!-- Main Causes with Share Bars -->
+          <section class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Главные причины</h2>
+
+            <div class="flex flex-col gap-2.5">
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-label text-label-sm">
+                  <span>Левый поворот без пропуска встречных</span>
+                  <span class="font-mono tabular-nums">52%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-warning" style="width: 52%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-label text-label-sm">
+                  <span>Проезд на жёлтый / поздний сигнал</span>
+                  <span class="font-mono tabular-nums">31%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-warning" style="width: 31%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-label text-label-sm">
+                  <span>Наезд на самокатчиков и пешеходов</span>
+                  <span class="font-mono tabular-nums">17%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-warning" style="width: 17%;"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Typical Dangerous Situation + Mini Diagram -->
+          <section class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Типичная опасная ситуация здесь</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Водитель поворачивает налево с ул. Толе би на пр. Сейфуллина, не замечая встречный автомобиль в крайней правой полосе за остановившимся рядом.
+            </p>
+            <div class="w-full rounded border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+              <svg viewBox="0 0 460 170" class="w-full h-auto block select-none" role="img" aria-label="Схема типичного риска на ул. Толе би">
+                <rect width="460" height="170" fill="#EAE7E1"></rect>
+                <rect x="170" y="0" width="120" height="170" fill="#475569"></rect>
+                <rect x="0" y="35" width="460" height="100" fill="#475569"></rect>
+                <rect x="120" y="96" width="44" height="24" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="2"></rect>
+                <path d="M 168 108 H 230 V 20" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="5 4"></path>
+                <rect x="296" y="48" width="44" height="24" rx="4" fill="#FFFFFF" stroke="#1C1917" stroke-width="2"></rect>
+                <path d="M 292 60 H 190" fill="none" stroke="#B91C1C" stroke-width="2.5" stroke-dasharray="5 4"></path>
+              </svg>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Right (5 cols): Mini Map + Train This Zone CTA -->
+        <aside class="col-span-12 lg:col-span-5 flex flex-col gap-4">
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Расположение на карте</span>
+            <div class="w-full rounded border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+              <svg viewBox="0 0 320 200" class="w-full h-auto block select-none" role="img" aria-label="Мини-карта участка ул. Толе би">
+                <rect width="320" height="200" fill="#EAE7E1"></rect>
+                <line x1="0" y1="100" x2="320" y2="100" stroke="#64748B" stroke-width="8"></line>
+                <line x1="160" y1="0" x2="160" y2="200" stroke="#64748B" stroke-width="8"></line>
+                <circle cx="160" cy="100" r="22" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"></circle>
+                <circle cx="160" cy="100" r="10" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"></circle>
+              </svg>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-variant">© OpenStreetMap contributors</span>
+          </div>
+
+          <div class="rounded border border-warning bg-warning-container p-4 flex flex-col gap-3">
+            <span class="font-headline text-title-md text-on-warning-container" data-design-text-token="title-md">4 ситуации для этой зоны</span>
+            <p class="font-body text-body-sm text-on-warning-container" data-design-text-token="body-sm">
+              Потренируйте левые повороты, проезд перекрёстка с трамвайными путями и пропуск пешеходов на ул. Толе би.
+            </p>
+            <button type="button" onclick="go(&#39;almaty-situation&#39;)" class="w-full py-3 px-4 rounded bg-warning text-on-warning font-label text-label-md flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span>Тренировать эту зону</span>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+    </main></div>
+</template>
+<script type="text/plain" id="js-almaty-place">
+
+</script>
+<template id="tpl-almaty-trainer">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны «Алматы»:</span><button type="button" onclick="go('almaty')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Главная раздела</button><button type="button" onclick="go('almaty-map')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Карта</button><button type="button" onclick="go('almaty-place')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Место</button><button type="button" onclick="go('almaty-trainer')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Тренажёр</button><button type="button" onclick="go('almaty-situation')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Ситуация</button><button type="button" onclick="go('almaty-result')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Результат</button><button type="button" onclick="go('almaty-summary')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Итог</button><button type="button" onclick="go('almaty-scooters')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Самокаты</button><button type="button" onclick="go('almaty-scooters-task')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Где ехать?</button><button type="button" onclick="go('almaty-assess')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Оценка</button><button type="button" onclick="go('almaty-beforeafter')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">До / после</button><button type="button" onclick="go('almaty-survey')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Опрос</button><button type="button" onclick="go('almaty-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><!-- Shared Left Sidebar Navigation -->
+    
+
+    <!-- Main Trainer Start Workspace -->
+    <main class="flex-1 min-w-0 max-w-4xl mx-auto px-8 py-7 flex flex-col gap-6">
+
+      <header class="flex flex-col gap-1 pb-4 border-b border-light-outline-variant">
+        <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Алматы · Тренажёр решений</span>
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Настройка тренировки</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Выберите набор ситуаций и режим таймера для быстрых решений</p>
+      </header>
+
+      <!-- Set Selection -->
+      <section class="flex flex-col gap-3">
+        <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Набор ситуаций</span>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <button type="button" onclick="pickSet(this)" class="p-4 rounded border border-warning bg-warning-container text-left flex flex-col gap-1">
+            <span class="font-headline text-title-md text-on-warning-container">Все ситуации</span>
+            <span class="font-body text-body-sm text-on-warning-container">20 сценариев Алматы</span>
+          </button>
+          <button type="button" onclick="pickSet(this)" class="p-4 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left flex flex-col gap-1">
+            <span class="font-headline text-title-md text-light-on-surface">Моя зона: ул. Толе би</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Выбрано на карте</span>
+          </button>
+          <button type="button" onclick="pickSet(this)" class="p-4 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left flex flex-col gap-1">
+            <span class="font-headline text-title-md text-light-on-surface">Слабые места</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Где было больше ошибок</span>
+          </button>
+        </div>
+
+        <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider pt-2">По категориям</span>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+          <button type="button" class="p-3 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left font-label text-label-sm text-light-on-surface">Неправильные манёвры</button>
+          <button type="button" class="p-3 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left font-label text-label-sm text-light-on-surface">BRT и односторонние</button>
+          <button type="button" class="p-3 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left font-label text-label-sm text-light-on-surface">Самокаты 2026</button>
+          <button type="button" class="p-3 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left font-label text-label-sm text-light-on-surface">Перекрёстки</button>
+        </div>
+      </section>
+
+      <!-- Count & Timer Toggle -->
+      <section class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Количество ситуаций</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" class="py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-label-md text-light-on-surface">5 ситуаций</button>
+            <button type="button" class="py-2 rounded border border-warning bg-warning-container text-on-warning-container font-mono text-label-md">10 ситуаций</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Режим таймера</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" class="py-2 rounded border border-warning bg-warning-container text-on-warning-container font-label text-label-md">С таймером (7 с)</button>
+            <button type="button" class="py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface">Без таймера</button>
+          </div>
+        </div>
+      </section>
+
+      <button type="button" onclick="go(&#39;almaty-situation&#39;)" class="w-full py-3.5 px-5 rounded bg-warning hover:opacity-95 text-on-warning font-label text-label-lg flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+        <span>Начать тренировку</span>
+      </button>
+
+    </main></div>
+</template>
+<script type="text/plain" id="js-almaty-trainer">
+function pickSet(btn) {
+      btn.parentElement.querySelectorAll('button').forEach(b => {
+        b.className = 'p-4 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-left flex flex-col gap-1';
+      });
+      btn.className = 'p-4 rounded border border-warning bg-warning-container text-left flex flex-col gap-1';
+    }
+</script>
+<template id="tpl-almaty-situation">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны «Алматы»:</span><button type="button" onclick="go('almaty')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Главная раздела</button><button type="button" onclick="go('almaty-map')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Карта</button><button type="button" onclick="go('almaty-place')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Место</button><button type="button" onclick="go('almaty-trainer')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Тренажёр</button><button type="button" onclick="go('almaty-situation')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Ситуация</button><button type="button" onclick="go('almaty-result')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Результат</button><button type="button" onclick="go('almaty-summary')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Итог</button><button type="button" onclick="go('almaty-scooters')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Самокаты</button><button type="button" onclick="go('almaty-scooters-task')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Где ехать?</button><button type="button" onclick="go('almaty-assess')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Оценка</button><button type="button" onclick="go('almaty-beforeafter')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">До / после</button><button type="button" onclick="go('almaty-survey')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Опрос</button><button type="button" onclick="go('almaty-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><!-- Shared Left Sidebar Navigation with new "Алматы" item -->
+    
+
+    <!-- Main Focused Trainer Workspace -->
+    <main class="flex-1 min-w-0 max-w-5xl mx-auto px-8 py-6 flex flex-col gap-4">
+
+      <!-- Top Bar: Progress, Category, Almaty Location + Timer State Preview -->
+      <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded bg-warning-container border border-warning font-mono text-label-sm text-on-warning-container tabular-nums" data-design-text-token="label-sm">Ситуация 3 из 10</span>
+          <span class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">BRT и односторонние улицы</span>
+          <span class="flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">location_on</span>
+            <span>пр. Абая × ул. Сейфуллина</span>
+          </span>
+        </div>
+
+        <!-- Quick State Switcher (for inspecting Normal / Last 3s / Timeout) -->
+        <div class="inline-flex rounded border border-light-outline-variant bg-light-surface-container-low p-0.5" role="group" aria-label="Состояние таймера">
+          <button type="button" onclick="setTimerState(&#39;normal&#39;)" id="st-normal" class="px-2.5 py-1 rounded bg-warning-container border border-warning text-on-warning-container font-mono text-label-sm">5,4 с</button>
+          <button type="button" onclick="setTimerState(&#39;urgent&#39;)" id="st-urgent" class="px-2.5 py-1 rounded text-light-on-surface-variant font-mono text-label-sm">2,0 с</button>
+          <button type="button" onclick="setTimerState(&#39;timeout&#39;)" id="st-timeout" class="px-2.5 py-1 rounded text-light-on-surface-variant font-mono text-label-sm">Время вышло</button>
+        </div>
+      </header>
+
+      <!-- Prominent Countdown Timer Bar -->
+      <section class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-3 flex flex-col gap-2" aria-label="Таймер решения">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-light-on-surface flex items-center gap-1.5" id="timer-label" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[18px] text-warning" id="timer-icon" aria-hidden="true">timer</span>
+            <span id="timer-text">Осталось 5,4 сек — примите решение</span>
+          </span>
+          <span class="font-mono text-title-md text-light-on-surface tabular-nums" id="timer-value" data-design-text-token="title-md">05.4 с</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-light-surface-container-high overflow-hidden">
+          <div id="timer-bar" class="h-full rounded-full bg-warning transition-all duration-state-change" style="width: 68%;"></div>
+        </div>
+      </section>
+
+      <!-- Center Top-Down Almaty Road Scene (BRT + Yellow Car "Я" + Turning Bus/Car) -->
+      <section class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h1 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Вы — жёлтая машина. Что сделаете?</h1>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Полоса BRT справа, автобус догоняет сзади</span>
+        </div>
+
+        <div class="w-full rounded border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+          <svg viewBox="0 0 760 320" class="w-full h-auto block select-none" role="img" aria-label="Сцена перекрёстка проспект Абая и улица Сейфуллина с полосой BRT">
+            <!-- Ground -->
+            <rect width="760" height="320" fill="#EAE7E1"></rect>
+            <rect x="0" y="0" width="290" height="72" rx="6" fill="#F3F1ED"></rect>
+            <rect x="470" y="0" width="290" height="72" rx="6" fill="#F3F1ED"></rect>
+            <rect x="0" y="248" width="290" height="72" rx="6" fill="#F3F1ED"></rect>
+            <rect x="470" y="248" width="290" height="72" rx="6" fill="#F3F1ED"></rect>
+
+            <!-- Cross Street (Seifullina) -->
+            <rect x="296" y="0" width="168" height="320" fill="#475569"></rect>
+            <!-- Main Avenue (Abay Ave) -->
+            <rect x="0" y="76" width="760" height="168" fill="#475569"></rect>
+
+            <!-- Dedicated BRT Bus Lane (bottom lane going East) -->
+            <rect x="0" y="204" width="296" height="40" fill="#334155"></rect>
+            <rect x="464" y="204" width="296" height="40" fill="#334155"></rect>
+            <line x1="0" y1="204" x2="296" y2="204" stroke="#FBBF24" stroke-width="2.5"></line>
+            <line x1="464" y1="204" x2="760" y2="204" stroke="#FBBF24" stroke-width="2.5"></line>
+            <text x="190" y="229" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13" fill="#FBBF24">A · BRT</text>
+            <text x="560" y="229" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13" fill="#FBBF24">A · BRT</text>
+
+            <!-- Center Road Markings -->
+            <line x1="0" y1="140" x2="288" y2="140" stroke="#FFFFFF" stroke-width="2.5"></line>
+            <line x1="472" y1="140" x2="760" y2="140" stroke="#FFFFFF" stroke-width="2.5"></line>
+            <line x1="0" y1="172" x2="288" y2="172" stroke="#F8FAFC" stroke-width="1.5" stroke-dasharray="10 8"></line>
+            <line x1="472" y1="172" x2="760" y2="172" stroke="#F8FAFC" stroke-width="1.5" stroke-dasharray="10 8"></line>
+
+            <!-- Traffic Light Green -->
+            <g transform="translate(274, 250)">
+              <rect x="0" y="0" width="16" height="40" rx="4" fill="#1C1917"></rect>
+              <circle cx="8" cy="9" r="4" fill="#44403C"></circle>
+              <circle cx="8" cy="20" r="4" fill="#44403C"></circle>
+              <circle cx="8" cy="31" r="4" fill="#15803D"></circle>
+            </g>
+
+            <!-- Bus on BRT Lane -->
+            <g transform="translate(18, 210)">
+              <rect x="0" y="0" width="84" height="28" rx="4" fill="#CCFBF1" stroke="#006A61" stroke-width="2"></rect>
+              <text x="42" y="18" text-anchor="middle" font-family="Onest, sans-serif" font-weight="700" font-size="11" fill="#134E4A">АВТОБУС</text>
+              <path d="M 90 14 H 140" stroke="#5EEAD4" stroke-width="2.5" stroke-dasharray="5 4"></path>
+            </g>
+
+            <!-- Yellow Car "Я" wanting to turn right across BRT -->
+            <g transform="translate(216, 174)">
+              <rect x="0" y="0" width="52" height="26" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"></rect>
+              <text x="26" y="17" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13" fill="#78350F">Я</text>
+              <!-- Proposed right turn trajectory across BRT -->
+              <path d="M 56 13 H 116 V 76" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="6 4"></path>
+            </g>
+
+            <!-- Pedestrian on Crosswalk -->
+            <g transform="translate(310, 260)">
+              <circle cx="10" cy="10" r="9" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.5"></circle>
+              <circle cx="10" cy="7" r="2.2" fill="#1C1917"></circle>
+              <path d="M7 15 L10 10 L13 15" stroke="#1C1917" stroke-width="1.5" fill="none"></path>
+            </g>
+
+            <!-- Location tag on scene -->
+            <rect x="14" y="14" width="196" height="26" rx="4" fill="#FFFFFF" stroke="#E7E5E4"></rect>
+            <text x="24" y="31" font-family="Onest, sans-serif" font-weight="600" font-size="11" fill="#1C1917">пр. Абая × ул. Сейфуллина</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 4 Large Action Buttons -->
+      <section aria-label="Варианты действий" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <button type="button" onclick="go(&#39;almaty-result&#39;)" data-component-id="action-btn" class="p-4 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-warning-container hover:border-warning text-left flex items-center gap-3 transition-colors duration-state-change">
+          <div class="w-10 h-10 rounded bg-light-surface-container-low flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface" aria-hidden="true">pan_tool</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Тормозить</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Сбросить скорость</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="go(&#39;almaty-result&#39;)" data-component-id="action-btn" class="p-4 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-warning-container hover:border-warning text-left flex items-center gap-3 transition-colors duration-state-change">
+          <div class="w-10 h-10 rounded bg-light-surface-container-low flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface" aria-hidden="true">front_hand</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Уступить</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Пропустить автобус</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="go(&#39;almaty-result&#39;)" data-component-id="action-btn" class="p-4 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-warning-container hover:border-warning text-left flex items-center gap-3 transition-colors duration-state-change">
+          <div class="w-10 h-10 rounded bg-light-surface-container-low flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface" aria-hidden="true">swap_horiz</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Перестроиться</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Занять полосу BRT</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="go(&#39;almaty-result&#39;)" data-component-id="action-btn" class="p-4 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-warning-container hover:border-warning text-left flex items-center gap-3 transition-colors duration-state-change">
+          <div class="w-10 h-10 rounded bg-light-surface-container-low flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface" aria-hidden="true">arrow_forward</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Продолжить</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Повернуть сразу</span>
+          </div>
+        </button>
+      </section>
+
+    </main></div>
+</template>
+<script type="text/plain" id="js-almaty-situation">
+function setTimerState(mode) {
+      ['normal', 'urgent', 'timeout'].forEach(m => {
+        const b = document.getElementById('st-' + m);
+        b.className = m === mode
+          ? 'px-2.5 py-1 rounded bg-warning-container border border-warning text-on-warning-container font-mono text-label-sm'
+          : 'px-2.5 py-1 rounded text-light-on-surface-variant font-mono text-label-sm';
+      });
+      const bar = document.getElementById('timer-bar');
+      const val = document.getElementById('timer-value');
+      const txt = document.getElementById('timer-text');
+      const icon = document.getElementById('timer-icon');
+      if (mode === 'normal') {
+        bar.style.width = '68%';
+        bar.className = 'h-full rounded-full bg-warning transition-all duration-state-change';
+        val.textContent = '05.4 с';
+        txt.textContent = 'Осталось 5,4 сек — примите решение';
+        icon.className = 'material-symbols-outlined text-[18px] text-warning';
+      } else if (mode === 'urgent') {
+        bar.style.width = '25%';
+        bar.className = 'h-full rounded-full bg-light-error transition-all duration-state-change';
+        val.textContent = '02.0 с';
+        txt.textContent = 'Последние секунды! Выберите действие';
+        icon.className = 'material-symbols-outlined text-[18px] text-light-error';
+      } else {
+        bar.style.width = '0%';
+        bar.className = 'h-full rounded-full bg-light-error transition-all duration-state-change';
+        val.textContent = '00.0 с';
+        txt.textContent = 'Время вышло — посмотрите разбор ситуации';
+        icon.className = 'material-symbols-outlined text-[18px] text-light-error';
+      }
+    }
+</script>
+<template id="tpl-almaty-result">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны «Алматы»:</span><button type="button" onclick="go('almaty')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Главная раздела</button><button type="button" onclick="go('almaty-map')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Карта</button><button type="button" onclick="go('almaty-place')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Место</button><button type="button" onclick="go('almaty-trainer')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Тренажёр</button><button type="button" onclick="go('almaty-situation')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Ситуация</button><button type="button" onclick="go('almaty-result')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Результат</button><button type="button" onclick="go('almaty-summary')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Итог</button><button type="button" onclick="go('almaty-scooters')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Самокаты</button><button type="button" onclick="go('almaty-scooters-task')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Где ехать?</button><button type="button" onclick="go('almaty-assess')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Оценка</button><button type="button" onclick="go('almaty-beforeafter')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">До / после</button><button type="button" onclick="go('almaty-survey')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Опрос</button><button type="button" onclick="go('almaty-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><!-- Shared Left Sidebar Navigation -->
+    
+
+    <!-- Main Result Workspace -->
+    <main class="flex-1 min-w-0 max-w-5xl mx-auto px-8 py-6 flex flex-col gap-5">
+
+      <!-- Result Banner: Верно / Неверно / Время вышло + Reaction Time -->
+      <header id="res-banner" class="rounded border border-success bg-success-container p-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div id="res-icon-box" class="w-11 h-11 rounded bg-success text-on-success flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" id="res-icon" aria-hidden="true">check_circle</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-2.5">
+              <h1 id="res-title" class="font-headline text-headline-md text-on-success-container" data-design-text-token="headline-md">Верно</h1>
+              <span id="res-time" class="px-2 py-0.5 rounded bg-light-surface-container-lowest border border-success font-mono text-label-sm text-on-success-container tabular-nums">Реакция: 2,4 сек</span>
+            </div>
+            <p id="res-sub" class="font-body text-body-md text-on-success-container" data-design-text-token="body-md">Вы уступили автобусу на полосе BRT и безопасно завершили поворот направо.</p>
+          </div>
+        </div>
+
+        <!-- State Preview Toggle -->
+        <div class="inline-flex rounded border border-light-outline-variant bg-light-surface-container-lowest p-0.5">
+          <button type="button" onclick="setResState(&#39;ok&#39;)" id="rbtn-ok" class="px-2.5 py-1 rounded bg-success-container text-on-success-container font-label text-label-sm">Верно</button>
+          <button type="button" onclick="setResState(&#39;err&#39;)" id="rbtn-err" class="px-2.5 py-1 rounded text-light-on-surface-variant font-label text-label-sm">Неверно</button>
+          <button type="button" onclick="setResState(&#39;time&#39;)" id="rbtn-time" class="px-2.5 py-1 rounded text-light-on-surface-variant font-label text-label-sm">Время вышло</button>
+        </div>
+      </header>
+
+      <!-- 2-Column Breakdown: Scene Animation on Left | 4 Info Blocks on Right -->
+      <div class="grid grid-cols-12 gap-5 items-start">
+
+        <!-- Left (6 cols): Scene Outcome Diagram -->
+        <section class="col-span-12 lg:col-span-6 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Разбор манёвра на схеме</h2>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">пр. Абая × Сейфуллина</span>
+          </div>
+
+          <div class="w-full rounded border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+            <svg viewBox="0 0 480 280" class="w-full h-auto block select-none" role="img" aria-label="Схема правильного и ошибочного действия">
+              <rect width="480" height="280" fill="#EAE7E1"></rect>
+              <rect x="190" y="0" width="120" height="280" fill="#475569"></rect>
+              <rect x="0" y="64" width="480" height="152" fill="#475569"></rect>
+
+              <!-- BRT Lane -->
+              <rect x="0" y="176" width="190" height="40" fill="#334155"></rect>
+              <rect x="310" y="176" width="170" height="40" fill="#334155"></rect>
+              <line x1="0" y1="176" x2="190" y2="176" stroke="#FBBF24" stroke-width="2"></line>
+              <line x1="310" y1="176" x2="480" y2="176" stroke="#FBBF24" stroke-width="2"></line>
+
+              <!-- Bus moving straight -->
+              <g transform="translate(88, 182)">
+                <rect x="0" y="0" width="72" height="26" rx="4" fill="#CCFBF1" stroke="#006A61" stroke-width="2"></rect>
+                <text x="36" y="17" text-anchor="middle" font-family="Onest, sans-serif" font-weight="700" font-size="10" fill="#134E4A">BRT</text>
+                <path d="M 76 13 H 158" stroke="#15803D" stroke-width="3" stroke-dasharray="5 4"></path>
+              </g>
+
+              <!-- Yellow Car waiting before turning -->
+              <g transform="translate(122, 138)">
+                <rect x="0" y="0" width="46" height="24" rx="4" fill="#FEF3C7" stroke="#15803D" stroke-width="2.5"></rect>
+                <text x="23" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12" fill="#78350F">Я</text>
+                <!-- Safe turn after bus -->
+                <path d="M 50 12 H 92 V 74" fill="none" stroke="#15803D" stroke-width="2.5" stroke-dasharray="5 4"></path>
+              </g>
+
+              <!-- Legend -->
+              <rect x="12" y="12" width="196" height="42" rx="4" fill="#FFFFFF" stroke="#E7E5E4"></rect>
+              <line x1="22" y1="26" x2="42" y2="26" stroke="#15803D" stroke-width="3"></line>
+              <text x="48" y="30" font-family="Noto Sans, sans-serif" font-size="10" fill="#1C1917">Безопасный пропуск BRT</text>
+              <text x="22" y="45" font-family="Noto Sans, sans-serif" font-size="10" fill="#57534E">Поворот после проезда автобуса</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Right (6 cols): 4 Structured Info Blocks -->
+        <section class="col-span-12 lg:col-span-6 flex flex-col gap-3">
+          <!-- 1. Правильное действие и почему -->
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-3.5 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Правильное действие и почему</span>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Уступить автобусу, движущемуся по выделенной полосе BRT, и только затем повернуть направо.
+            </p>
+          </div>
+
+          <!-- 2 & 3. Правило ПДД + Штраф -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-3.5 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Правило ПДД</span>
+              <a href="#/ref-rules" class="inline-flex items-center gap-1 font-mono text-label-md text-light-on-surface hover:underline">
+                <span>п. 18.2 ПДД РК</span>
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+              </a>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Приоритет маршрутного ТС</span>
+            </div>
+
+            <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-3.5 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Штраф КоАП РК</span>
+              <span class="font-mono text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">10 МРП · 43 250 ₸</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">ст. 596 ч. 1 КоАП РК</span>
+            </div>
+          </div>
+
+          <!-- 4. Чем обычно заканчивается -->
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-3.5 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Чем обычно заканчивается</span>
+            <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
+              Боковым столкновением с автобусом при правом повороте: водитель смотрит только вперёд и не замечает автобус в правом зеркале на полосе BRT.
+            </p>
+            <span class="font-body text-body-sm text-light-on-surface-variant pt-1">Данные: ваши ответы в JolReady KZ</span>
+          </div>
+
+          <!-- Next / Finish Actions -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" onclick="go(&#39;almaty-summary&#39;)" class="sm:col-span-1 py-3 px-3 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-md text-light-on-surface flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+              <span data-design-text-token="label-md">К итогу</span>
+            </button>
+            <button type="button" onclick="go(&#39;almaty-situation&#39;)" class="sm:col-span-2 py-3 px-4 rounded bg-warning hover:opacity-95 text-on-warning font-label text-label-lg flex items-center justify-center gap-2 transition-opacity duration-state-change">
+              <span data-design-text-token="label-lg">Дальше (Ситуация 4 из 10)</span>
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main></div>
+</template>
+<script type="text/plain" id="js-almaty-result">
+function setResState(s) {
+      const banner = document.getElementById('res-banner');
+      const box = document.getElementById('res-icon-box');
+      const icon = document.getElementById('res-icon');
+      const title = document.getElementById('res-title');
+      const time = document.getElementById('res-time');
+      const sub = document.getElementById('res-sub');
+
+      if (s === 'ok') {
+        banner.className = 'rounded border border-success bg-success-container p-4 flex flex-wrap items-center justify-between gap-4';
+        box.className = 'w-11 h-11 rounded bg-success text-on-success flex items-center justify-center shrink-0';
+        icon.textContent = 'check_circle';
+        title.className = 'font-headline text-headline-md text-on-success-container';
+        title.textContent = 'Верно';
+        time.className = 'px-2 py-0.5 rounded bg-light-surface-container-lowest border border-success font-mono text-label-sm text-on-success-container tabular-nums';
+        time.textContent = 'Реакция: 2,4 сек';
+        sub.className = 'font-body text-body-md text-on-success-container';
+        sub.textContent = 'Вы уступили автобусу на полосе BRT и безопасно завершили поворот направо.';
+      } else if (s === 'err') {
+        banner.className = 'rounded border border-light-error bg-light-error-container p-4 flex flex-wrap items-center justify-between gap-4';
+        box.className = 'w-11 h-11 rounded bg-light-error text-light-on-error flex items-center justify-center shrink-0';
+        icon.textContent = 'cancel';
+        title.className = 'font-headline text-headline-md text-light-on-error-container';
+        title.textContent = 'Неверно';
+        time.className = 'px-2 py-0.5 rounded bg-light-surface-container-lowest border border-light-error font-mono text-label-sm text-light-on-error-container tabular-nums';
+        time.textContent = 'Реакция: 3,1 сек';
+        sub.className = 'font-body text-body-md text-light-on-error-container';
+        sub.textContent = 'Поворот перед автобусом на полосе BRT создаёт аварийную ситуацию.';
+      } else {
+        banner.className = 'rounded border border-warning bg-warning-container p-4 flex flex-wrap items-center justify-between gap-4';
+        box.className = 'w-11 h-11 rounded bg-warning text-on-warning flex items-center justify-center shrink-0';
+        icon.textContent = 'timer_off';
+        title.className = 'font-headline text-headline-md text-on-warning-container';
+        title.textContent = 'Время вышло';
+        time.className = 'px-2 py-0.5 rounded bg-light-surface-container-lowest border border-warning font-mono text-label-sm text-on-warning-container tabular-nums';
+        time.textContent = '7,0 сек';
+        sub.className = 'font-body text-body-md text-on-warning-container';
+        sub.textContent = 'Решение не принято вовремя. В реальном потоке на пр. Абая это приводит к задержке или столкновению.';
+      }
+    }
+</script>
+<template id="tpl-almaty-summary">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны «Алматы»:</span><button type="button" onclick="go('almaty')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Главная раздела</button><button type="button" onclick="go('almaty-map')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Карта</button><button type="button" onclick="go('almaty-place')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Место</button><button type="button" onclick="go('almaty-trainer')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Тренажёр</button><button type="button" onclick="go('almaty-situation')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Ситуация</button><button type="button" onclick="go('almaty-result')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Результат</button><button type="button" onclick="go('almaty-summary')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Итог</button><button type="button" onclick="go('almaty-scooters')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Самокаты</button><button type="button" onclick="go('almaty-scooters-task')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Где ехать?</button><button type="button" onclick="go('almaty-assess')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Оценка</button><button type="button" onclick="go('almaty-beforeafter')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">До / после</button><button type="button" onclick="go('almaty-survey')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Опрос</button><button type="button" onclick="go('almaty-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><!-- Shared Left Sidebar Navigation -->
+    
+
+    <!-- Main Training Summary Workspace -->
+    <main class="flex-1 min-w-0 max-w-4xl mx-auto px-8 py-7 flex flex-col gap-5">
+
+      <!-- Top Summary -->
+      <header class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Итог тренировки</span>
+          <h1 class="font-headline text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">7 из 10 верно</h1>
+        </div>
+        <div class="px-4 py-3 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Среднее время реакции</span>
+          <span class="font-mono text-headline-md text-light-on-surface tabular-nums">2,8 сек</span>
+        </div>
+      </header>
+
+      <!-- Category Bars -->
+      <section class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3">
+        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Результат по категориям</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between font-label text-label-sm">
+              <span>Неправильные манёвры</span>
+              <span class="font-mono tabular-nums">67%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+              <div class="h-full rounded-full bg-warning" style="width: 67%;"></div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between font-label text-label-sm">
+              <span>BRT и односторонние улицы</span>
+              <span class="font-mono tabular-nums">100%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+              <div class="h-full rounded-full bg-warning" style="width: 100%;"></div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between font-label text-label-sm">
+              <span>Самокаты 2026</span>
+              <span class="font-mono tabular-nums">50%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+              <div class="h-full rounded-full bg-warning" style="width: 50%;"></div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between font-label text-label-sm">
+              <span>Перекрёстки Алматы</span>
+              <span class="font-mono tabular-nums">75%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+              <div class="h-full rounded-full bg-warning" style="width: 75%;"></div>
+            </div>
+          </div>
+        </div>
+        <span class="font-body text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">Данные: ваши ответы в JolReady KZ</span>
+      </section>
+
+      <!-- Errors List -->
+      <section class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Ошибки в тренировке (3)</h2>
+          <button type="button" onclick="go(&#39;almaty-situation&#39;)" class="px-3.5 py-1.5 rounded bg-warning-container border border-warning font-label text-label-sm text-on-warning-container">Повторить ошибки</button>
+        </div>
+        <div class="flex flex-col gap-2">
+          <div class="p-3 rounded border border-light-error bg-light-error-container text-light-on-error-container flex items-center justify-between gap-3">
+            <span class="font-label text-label-md">Ситуация 2 · ул. Толе би — левый поворот перед встречным</span>
+            <span class="font-mono text-label-sm">п. 13.5 ПДД РК</span>
+          </div>
+          <div class="p-3 rounded border border-light-error bg-light-error-container text-light-on-error-container flex items-center justify-between gap-3">
+            <span class="font-label text-label-md">Ситуация 6 · Самокат пересекает «зебру» не спешившись</span>
+            <span class="font-mono text-label-sm">Закон 2026</span>
+          </div>
+          <div class="p-3 rounded border border-light-error bg-light-error-container text-light-on-error-container flex items-center justify-between gap-3">
+            <span class="font-label text-label-md">Ситуация 9 · Поворот машины через велополосу</span>
+            <span class="font-mono text-label-sm">п. 8.4 ПДД РК</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="go(&#39;almaty&#39;)" class="px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-md text-light-on-surface">
+          На главную раздела
+        </button>
+        <button type="button" onclick="go(&#39;almaty-trainer&#39;)" class="px-5 py-2.5 rounded bg-warning text-on-warning font-label text-label-md flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">replay</span>
+          <span>Ещё тренировка</span>
+        </button>
+      </div>
+
+    </main></div>
+</template>
+<script type="text/plain" id="js-almaty-summary">
+
+</script>
+<template id="tpl-almaty-scooters">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны «Алматы»:</span><button type="button" onclick="go('almaty')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Главная раздела</button><button type="button" onclick="go('almaty-map')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Карта</button><button type="button" onclick="go('almaty-place')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Место</button><button type="button" onclick="go('almaty-trainer')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Тренажёр</button><button type="button" onclick="go('almaty-situation')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Ситуация</button><button type="button" onclick="go('almaty-result')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Результат</button><button type="button" onclick="go('almaty-summary')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Итог</button><button type="button" onclick="go('almaty-scooters')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Самокаты</button><button type="button" onclick="go('almaty-scooters-task')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Где ехать?</button><button type="button" onclick="go('almaty-assess')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Оценка</button><button type="button" onclick="go('almaty-beforeafter')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">До / после</button><button type="button" onclick="go('almaty-survey')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Опрос</button><button type="button" onclick="go('almaty-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><!-- Shared Left Sidebar Navigation -->
+    
+
+    <!-- Main Scooters 2026 Overview -->
+    <main class="flex-1 min-w-0 max-w-4xl mx-auto px-8 py-7 flex flex-col gap-5">
+
+      <header class="flex flex-col gap-1 pb-4 border-b border-light-outline-variant">
+        <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Алматы · Новые правила 2026</span>
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Самокаты: новые правила с 25 августа 2026</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Ключевые требования ПДД РК и скоростные зоны для электросамокатов в Алматы</p>
+      </header>
+
+      <!-- 4 Rule Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-label="Правила для самокатов 2026">
+        <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded bg-light-error-container text-light-on-error-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">block</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Тротуары — нельзя</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">По тротуарам и пешеходным дорожкам движение на электросамокатах запрещено.</p>
+            </div>
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">Источник: правила МВД РК с 25.08.2026; акимат Алматы — скорость прокатных самокатов</span>
+        </div>
+
+        <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded bg-warning-container border border-warning text-on-warning-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">pedal_bike</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Велодорожка или правый край</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Ехать по велодорожке / велополосе, а если их нет — по правому краю проезжей части.</p>
+            </div>
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">Источник: правила МВД РК с 25.08.2026; акимат Алматы — скорость прокатных самокатов</span>
+        </div>
+
+        <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded bg-light-surface-container-low text-light-on-surface flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">badge</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">На дороге — права и шлем</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">При выезде на проезжую часть обязательны водительское удостоверение и застёгнутый шлем.</p>
+            </div>
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">Источник: правила МВД РК с 25.08.2026; акимат Алматы — скорость прокатных самокатов</span>
+        </div>
+
+        <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded bg-light-surface-container-low text-light-on-surface flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">speed</span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Лимиты скорости прокатных самокатов</h2>
+              <div class="flex flex-wrap gap-1.5 font-mono text-label-sm">
+                <span class="px-2 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant">15 км/ч велодорожка</span>
+                <span class="px-2 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant">10 км/ч дорога</span>
+                <span class="px-2 py-0.5 rounded bg-warning-container border border-warning text-on-warning-container">6 км/ч школы и больницы</span>
+              </div>
+            </div>
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">Источник: правила МВД РК с 25.08.2026; акимат Алматы — скорость прокатных самокатов</span>
+        </div>
+      </section>
+
+      <button type="button" onclick="go(&#39;almaty-scooters-task&#39;)" class="w-full py-3.5 px-5 rounded bg-warning hover:opacity-95 text-on-warning font-label text-label-lg flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+        <span>Начать тренировку по самокатам</span>
+      </button>
+
+    </main></div>
+</template>
+<script type="text/plain" id="js-almaty-scooters">
+
+</script>
+<template id="tpl-almaty-scooters-task">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны «Алматы»:</span><button type="button" onclick="go('almaty')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Главная раздела</button><button type="button" onclick="go('almaty-map')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Карта</button><button type="button" onclick="go('almaty-place')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Место</button><button type="button" onclick="go('almaty-trainer')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Тренажёр</button><button type="button" onclick="go('almaty-situation')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Ситуация</button><button type="button" onclick="go('almaty-result')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Результат</button><button type="button" onclick="go('almaty-summary')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Итог</button><button type="button" onclick="go('almaty-scooters')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Самокаты</button><button type="button" onclick="go('almaty-scooters-task')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Где ехать?</button><button type="button" onclick="go('almaty-assess')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Оценка</button><button type="button" onclick="go('almaty-beforeafter')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">До / после</button><button type="button" onclick="go('almaty-survey')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Опрос</button><button type="button" onclick="go('almaty-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><!-- Shared Left Sidebar Navigation -->
+    
+
+    <!-- Main Scooters Interactive Zone Task -->
+    <main class="flex-1 min-w-0 max-w-5xl mx-auto px-8 py-7 flex flex-col gap-5">
+
+      <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Самокаты 2026 · Задание 1 из 5</span>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Где самокату можно ехать?</h1>
+        </div>
+        <span class="px-2.5 py-1 rounded bg-warning-container border border-warning font-label text-label-sm text-on-warning-container">Нажмите на нужные зоны</span>
+      </header>
+
+      <!-- Street Cross-Section / Top-Down Zones -->
+      <section class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-4">
+        <div class="w-full rounded border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+          <svg viewBox="0 0 760 280" class="w-full h-auto block select-none" role="img" aria-label="Схема улицы: тротуар, велодорожка, велополоса, проезжая часть">
+            <!-- Zone 1: Тротуар (Red - Not Allowed) -->
+            <g onclick="toggleZone(&#39;sidewalk&#39;)" class="svg-btn">
+              <rect id="z-sidewalk" x="0" y="0" width="760" height="64" fill="#FFDAD6" stroke="#BA1A1A" stroke-width="2"></rect>
+              <text x="24" y="37" font-family="Onest, sans-serif" font-weight="700" font-size="14" fill="#93000A">1. Тротуар (пешеходная зона) — ЗАПРЕЩЕНО</text>
+            </g>
+
+            <!-- Zone 2: Велодорожка (Green - Allowed) -->
+            <g onclick="toggleZone(&#39;bikepath&#39;)" class="svg-btn">
+              <rect id="z-bikepath" x="0" y="64" width="760" height="58" fill="#DCFCE7" stroke="#15803D" stroke-width="2"></rect>
+              <text x="24" y="98" font-family="Onest, sans-serif" font-weight="700" font-size="14" fill="#14532D">2. Велодорожка (отделена от авто) — МОЖНО (до 15 км/ч)</text>
+              <!-- Scooter icon -->
+              <rect x="640" y="79" width="44" height="24" rx="4" fill="#FEF3C7" stroke="#15803D" stroke-width="2"></rect>
+              <text x="662" y="95" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" fill="#14532D">SAM</text>
+            </g>
+
+            <!-- Zone 3: Велополоса (Green - Allowed) -->
+            <g onclick="toggleZone(&#39;bikelane&#39;)" class="svg-btn">
+              <rect id="z-bikelane" x="0" y="122" width="760" height="54" fill="#DCFCE7" stroke="#15803D" stroke-width="2"></rect>
+              <text x="24" y="154" font-family="Onest, sans-serif" font-weight="700" font-size="14" fill="#14532D">3. Велополоса у края дороги — МОЖНО</text>
+            </g>
+
+            <!-- Zone 4: Проезжая часть (Conditional) -->
+            <g onclick="toggleZone(&#39;road&#39;)" class="svg-btn">
+              <rect id="z-road" x="0" y="176" width="760" height="104" fill="#475569" stroke="#1C1917" stroke-width="2"></rect>
+              <line x1="0" y1="228" x2="760" y2="228" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="12 8"></line>
+              <text x="24" y="206" font-family="Onest, sans-serif" font-weight="700" font-size="14" fill="#FFFFFF">4. Проезжая часть — только по правому краю, если нет велодорожки (с правами и шлемом)</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Explanation Result Box -->
+        <div class="rounded border border-success bg-success-container p-4 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-title-md text-on-success-container" data-design-text-token="title-md">Верно: велодорожка и велополоса</span>
+            <span class="font-mono text-label-sm text-on-success-container">Правила 2026</span>
+          </div>
+          <p class="font-body text-body-md text-on-success-container" data-design-text-token="body-md">
+            Если на улице есть велодорожка или велополоса, самокат обязан ехать по ней. На тротуар выезжать нельзя.
+          </p>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" onclick="go(&#39;almaty-situation&#39;)" class="px-5 py-2.5 rounded bg-warning text-on-warning font-label text-label-md flex items-center gap-1.5">
+            <span>К ситуациям с самокатом</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </section>
+
+    </main></div>
+</template>
+<script type="text/plain" id="js-almaty-scooters-task">
+function toggleZone(z) {
+      const el = document.getElementById('z-' + z);
+      if (el) el.setAttribute('opacity', el.getAttribute('opacity') === '0.75' ? '1' : '0.75');
+    }
+</script>
+<template id="tpl-almaty-assess">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны «Алматы»:</span><button type="button" onclick="go('almaty')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Главная раздела</button><button type="button" onclick="go('almaty-map')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Карта</button><button type="button" onclick="go('almaty-place')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Место</button><button type="button" onclick="go('almaty-trainer')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Тренажёр</button><button type="button" onclick="go('almaty-situation')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Ситуация</button><button type="button" onclick="go('almaty-result')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Результат</button><button type="button" onclick="go('almaty-summary')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Итог</button><button type="button" onclick="go('almaty-scooters')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Самокаты</button><button type="button" onclick="go('almaty-scooters-task')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Где ехать?</button><button type="button" onclick="go('almaty-assess')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Оценка</button><button type="button" onclick="go('almaty-beforeafter')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">До / после</button><button type="button" onclick="go('almaty-survey')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Опрос</button><button type="button" onclick="go('almaty-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><!-- Shared Left Sidebar Navigation -->
+    
+
+    <!-- Main Assessment Start Workspace -->
+    <main class="flex-1 min-w-0 max-w-4xl mx-auto px-8 py-8 flex flex-col gap-6">
+
+      <header class="flex flex-col gap-1.5 pb-4 border-b border-light-outline-variant">
+        <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Алматы · Оценка прогресса</span>
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Тест «До и после обучения»</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Пройдите базовый тест, потом обучение, потом итоговый тест — и увидите свой прогресс
+        </p>
+      </header>
+
+      <!-- 3-Step Scale -->
+      <section aria-label="Этапы оценки" class="grid grid-cols-3 gap-3">
+        <div class="p-4 rounded border border-warning bg-warning-container flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-label-sm text-on-warning-container">Шаг 1</span>
+            <span class="px-2 py-0.5 rounded bg-warning text-on-warning font-label text-label-sm">Текущий</span>
+          </div>
+          <span class="font-headline text-title-md text-on-warning-container" data-design-text-token="title-md">Базовый тест</span>
+          <span class="font-body text-body-sm text-on-warning-container" data-design-text-token="body-sm">10 ситуаций · с таймером</span>
+        </div>
+
+        <div class="p-4 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Шаг 2</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Далее</span>
+          </div>
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Обучение</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Тренажёр + разбор ошибок</span>
+        </div>
+
+        <div class="p-4 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Шаг 3</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Финал</span>
+          </div>
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Итоговый тест</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Сравнение «До / После»</span>
+        </div>
+      </section>
+
+      <!-- 3 Short Questions Before First Test -->
+      <section class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-5" aria-label="Короткая анкета">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Перед первым тестом — 3 коротких вопроса</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Для точной статистики по городу</span>
+        </div>
+
+        <!-- Question 1: Стаж вождения -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">1. Стаж вождения</span>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="pickOpt(&#39;exp&#39;,0)" id="exp-0" class="py-2.5 px-3 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Нет стажа</button>
+            <button type="button" onclick="pickOpt(&#39;exp&#39;,1)" id="exp-1" class="py-2.5 px-3 rounded border border-warning bg-warning-container text-on-warning-container font-label text-label-sm">До 2 лет</button>
+            <button type="button" onclick="pickOpt(&#39;exp&#39;,2)" id="exp-2" class="py-2.5 px-3 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Больше 2 лет</button>
+          </div>
+        </div>
+
+        <!-- Question 2: Возраст -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">2. Возрастная группа</span>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" onclick="pickOpt(&#39;age&#39;,0)" id="age-0" class="py-2.5 px-3 rounded border border-warning bg-warning-container text-on-warning-container font-mono text-label-sm">18–24</button>
+            <button type="button" onclick="pickOpt(&#39;age&#39;,1)" id="age-1" class="py-2.5 px-3 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-mono text-label-sm text-light-on-surface">25–34</button>
+            <button type="button" onclick="pickOpt(&#39;age&#39;,2)" id="age-2" class="py-2.5 px-3 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-mono text-label-sm text-light-on-surface">35–49</button>
+            <button type="button" onclick="pickOpt(&#39;age&#39;,3)" id="age-3" class="py-2.5 px-3 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-mono text-label-sm text-light-on-surface">50+</button>
+          </div>
+        </div>
+
+        <!-- Question 3: Чем пользуется -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">3. Чем пользуетесь в городе чаще всего</span>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="pickOpt(&#39;mode&#39;,0)" id="mode-0" class="py-2.5 px-3 rounded border border-warning bg-warning-container text-on-warning-container font-label text-label-sm flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions_car</span>
+              <span>Машина</span>
+            </button>
+            <button type="button" onclick="pickOpt(&#39;mode&#39;,1)" id="mode-1" class="py-2.5 px-3 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">electric_scooter</span>
+              <span>Самокат</span>
+            </button>
+            <button type="button" onclick="pickOpt(&#39;mode&#39;,2)" id="mode-2" class="py-2.5 px-3 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions_walk</span>
+              <span>Пешком</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Primary Start CTA -->
+      <div class="flex flex-col gap-2">
+        <button type="button" onclick="go(&#39;almaty-situation&#39;)" class="w-full py-3.5 px-5 rounded bg-warning hover:opacity-95 text-on-warning font-label text-label-lg flex items-center justify-center gap-2 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+          <span data-design-text-token="label-lg">Начать базовый тест (10 ситуаций, таймер обязателен)</span>
+        </button>
+        <span class="font-body text-body-sm text-light-on-surface-variant text-center">Данные: ваши ответы в JolReady KZ</span>
+      </div>
+
+    </main></div>
+</template>
+<script type="text/plain" id="js-almaty-assess">
+function pickOpt(group, idx) {
+      const counts = { exp: 3, age: 4, mode: 3 };
+      for (let i = 0; i < counts[group]; i++) {
+        const el = document.getElementById(group + '-' + i);
+        el.className = i === idx
+          ? el.className.replace('border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-light-on-surface', 'border-warning bg-warning-container text-on-warning-container')
+          : el.className.replace('border-warning bg-warning-container text-on-warning-container', 'border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-light-on-surface');
+      }
+    }
+</script>
+<template id="tpl-almaty-beforeafter">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны «Алматы»:</span><button type="button" onclick="go('almaty')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Главная раздела</button><button type="button" onclick="go('almaty-map')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Карта</button><button type="button" onclick="go('almaty-place')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Место</button><button type="button" onclick="go('almaty-trainer')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Тренажёр</button><button type="button" onclick="go('almaty-situation')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Ситуация</button><button type="button" onclick="go('almaty-result')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Результат</button><button type="button" onclick="go('almaty-summary')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Итог</button><button type="button" onclick="go('almaty-scooters')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Самокаты</button><button type="button" onclick="go('almaty-scooters-task')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Где ехать?</button><button type="button" onclick="go('almaty-assess')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Оценка</button><button type="button" onclick="go('almaty-beforeafter')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">До / после</button><button type="button" onclick="go('almaty-survey')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Опрос</button><button type="button" onclick="go('almaty-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><!-- Shared Left Sidebar Navigation -->
+    
+
+    <!-- Main Before / After Workspace -->
+    <main class="flex-1 min-w-0 max-w-5xl mx-auto px-8 py-7 flex flex-col gap-5">
+
+      <!-- Header -->
+      <header class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-light-outline-variant">
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Алматы · Итоговое сравнение</span>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Ваш прогресс «До / После»</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+            <span>Экспорт CSV</span>
+          </button>
+          <button type="button" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm text-light-on-surface flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">data_object</span>
+            <span>Экспорт JSON</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Top Hero Metrics: Accuracy Before -> After + Reaction Time Before -> After -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Точность решений в ситуациях</span>
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-headline-md text-light-on-surface-variant tabular-nums">До: 50%</span>
+            <span class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">arrow_forward</span>
+            <span class="font-mono text-mono-lg text-light-on-surface tabular-nums">После: 80%</span>
+            <span class="px-2.5 py-0.5 rounded bg-warning-container border border-warning font-mono text-label-md text-on-warning-container tabular-nums">+30%</span>
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Данные: ваши ответы в JolReady KZ</span>
+        </div>
+
+        <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Среднее время реакции</span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="font-mono text-title-lg text-light-on-surface-variant tabular-nums whitespace-nowrap">До: 4,8 с</span>
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">arrow_forward</span>
+            <span class="font-mono text-headline-lg text-light-on-surface tabular-nums whitespace-nowrap">После: 2,6 с</span>
+            <span class="px-2.5 py-0.5 rounded bg-warning-container border border-warning font-mono text-label-md text-on-warning-container tabular-nums whitespace-nowrap">−2,2 с</span>
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Данные: ваши ответы в JolReady KZ</span>
+        </div>
+      </section>
+
+      <!-- Category Paired Bars (До / После) -->
+      <section class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Прогресс по категориям</h2>
+          <div class="flex items-center gap-4 font-label text-label-sm">
+            <span class="flex items-center gap-1.5 text-light-on-surface-variant">
+              <span class="w-3 h-2 rounded-sm bg-light-surface-container-highest inline-block"></span>
+              <span>До обучения</span>
+            </span>
+            <span class="flex items-center gap-1.5 text-light-on-surface">
+              <span class="w-3 h-2 rounded-sm bg-warning inline-block"></span>
+              <span>После обучения</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Cat 1 -->
+          <div data-component-id="before-after-bars" class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Неправильные манёвры</span>
+              <span class="font-mono text-label-sm text-light-on-surface tabular-nums">40% → 85%</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                <div class="h-full rounded-full bg-light-surface-container-highest" style="width: 40%;"></div>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                <div class="h-full rounded-full bg-warning" style="width: 85%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cat 2 -->
+          <div data-component-id="before-after-bars" class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">BRT и односторонние улицы</span>
+              <span class="font-mono text-label-sm text-light-on-surface tabular-nums">50% → 80%</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                <div class="h-full rounded-full bg-light-surface-container-highest" style="width: 50%;"></div>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                <div class="h-full rounded-full bg-warning" style="width: 80%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cat 3 -->
+          <div data-component-id="before-after-bars" class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Самокаты 2026</span>
+              <span class="font-mono text-label-sm text-light-on-surface tabular-nums">45% → 75%</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                <div class="h-full rounded-full bg-light-surface-container-highest" style="width: 45%;"></div>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                <div class="h-full rounded-full bg-warning" style="width: 75%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cat 4 -->
+          <div data-component-id="before-after-bars" class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Перекрёстки Алматы</span>
+              <span class="font-mono text-label-sm text-light-on-surface tabular-nums">65% → 85%</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                <div class="h-full rounded-full bg-light-surface-container-highest" style="width: 65%;"></div>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                <div class="h-full rounded-full bg-warning" style="width: 85%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <span class="font-body text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant" data-design-text-token="body-sm">
+          Данные: ваши ответы в JolReady KZ</span>
+      </section>
+
+      <!-- Bottom Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="go(&#39;almaty-situation&#39;)" class="px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-md text-light-on-surface flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">replay</span>
+          <span>Ещё тренировка</span>
+        </button>
+        <button type="button" onclick="go(&#39;almaty-survey&#39;)" class="px-5 py-2.5 rounded bg-warning hover:opacity-95 text-on-warning font-label text-label-md flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
+          <span>Пройти опрос удобства (Экран 12)</span>
+        </button>
+      </div>
+
+    </main></div>
+</template>
+<script type="text/plain" id="js-almaty-beforeafter">
+
+</script>
+<template id="tpl-almaty-survey">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны «Алматы»:</span><button type="button" onclick="go('almaty')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Главная раздела</button><button type="button" onclick="go('almaty-map')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Карта</button><button type="button" onclick="go('almaty-place')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Место</button><button type="button" onclick="go('almaty-trainer')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Тренажёр</button><button type="button" onclick="go('almaty-situation')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Ситуация</button><button type="button" onclick="go('almaty-result')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Результат</button><button type="button" onclick="go('almaty-summary')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Итог</button><button type="button" onclick="go('almaty-scooters')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Самокаты</button><button type="button" onclick="go('almaty-scooters-task')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Где ехать?</button><button type="button" onclick="go('almaty-assess')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Оценка</button><button type="button" onclick="go('almaty-beforeafter')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">До / после</button><button type="button" onclick="go('almaty-survey')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Опрос</button><button type="button" onclick="go('almaty-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Мобильный</button></div><!-- Shared Left Sidebar Navigation -->
+    
+
+    <!-- Main Survey Workspace -->
+    <main class="flex-1 min-w-0 max-w-4xl mx-auto px-8 py-7 flex flex-col gap-5">
+
+      <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">После итогового теста</span>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Оценка удобства (SUS, 10 вопросов)</h1>
+        </div>
+        <span class="font-body text-body-sm text-light-on-surface-variant">1 — Совсем не согласен · 5 — Полностью согласен</span>
+      </header>
+
+      <!-- Survey Form -->
+      <section id="survey-form" class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3">
+        <div id="questions-list" class="flex flex-col gap-2.5"></div>
+
+        <div class="flex flex-col gap-1.5 pt-2 border-t border-light-outline-variant">
+          <label for="survey-comment" class="font-label text-label-sm text-light-on-surface-variant">Ваш комментарий (необязательно)</label>
+          <textarea id="survey-comment" rows="2" placeholder="Что было удобно или что стоит улучшить?" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-warning focus:ring-warning"></textarea>
+        </div>
+
+        <button type="button" onclick="submitSurvey()" class="w-full py-3 px-4 rounded bg-warning text-on-warning font-label text-label-md flex items-center justify-center gap-2">
+          <span>Отправить ответы</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+        </button>
+      </section>
+
+      <!-- Thank You Screen (shown after submit) -->
+      <section id="survey-thanks" class="hidden rounded border border-warning bg-warning-container p-6 flex-col items-center text-center gap-3">
+        <span class="material-symbols-outlined text-[36px] text-on-warning-container" aria-hidden="true">verified</span>
+        <h2 class="font-headline text-headline-md text-on-warning-container">Спасибо!</h2>
+        <p class="font-body text-body-md text-on-warning-container">Итоговый балл удобства: <strong class="font-mono">84 / 100</strong></p>
+        <button type="button" onclick="go(&#39;almaty&#39;)" class="px-5 py-2.5 rounded bg-warning text-on-warning font-label text-label-md">На главную раздела</button>
+      </section>
+
+    </main></div>
+</template>
+<script type="text/plain" id="js-almaty-survey">
+const items = [
+      '1. Я бы хотел(а) пользоваться этим тренажёром регулярно.',
+      '2. Интерфейс показался мне простым и понятным.',
+      '3. Было легко принимать решения за 7 секунд.',
+      '4. Схемы перекрёстков Алматы хорошо читаются.',
+      '5. Разбор ошибок и ссылки на ПДД помогли разобраться.',
+      '6. Карта опасных мест полезна для поездок по городу.',
+      '7. Раздел про самокаты 2026 объясняет правила понятно.',
+      '8. Кнопки и тексты удобно нажимать и читать.',
+      '9. Я чувствую себя увереннее в дорожных ситуациях.',
+      '10. Для старта не потребовалось долго разбираться.'
+    ];
+    const list = document.getElementById('questions-list');
+    list.innerHTML = items.map((q, qi) => `
+      <div class="flex flex-wrap items-center justify-between gap-2 py-1.5 border-b border-light-outline-variant last:border-b-0">
+        <span class="font-body text-body-sm text-light-on-surface">${q}</span>
+        <div class="flex items-center gap-1">
+          ${[1, 2, 3, 4, 5].map(n => `
+            <button type="button" onclick="pickScore(this)" class="w-8 h-8 rounded border ${n === 4 ? 'border-warning bg-warning-container text-on-warning-container' : 'border-light-outline-variant bg-light-surface-container-low text-light-on-surface'} font-mono text-label-sm">${n}</button>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    function pickScore(btn) {
+      btn.parentElement.querySelectorAll('button').forEach(b => {
+        b.className = 'w-8 h-8 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-label-sm';
+      });
+      btn.className = 'w-8 h-8 rounded border border-warning bg-warning-container text-on-warning-container font-mono text-label-sm';
+    }
+
+    function submitSurvey() {
+      document.getElementById('survey-form').classList.add('hidden');
+      document.getElementById('survey-thanks').classList.remove('hidden');
+      document.getElementById('survey-thanks').classList.add('flex');
+    }
+</script>
+<template id="tpl-almaty-mobile">
+<div class="flex-1 min-w-0 flex flex-col"><div class="px-6 pt-3 flex flex-wrap items-center gap-1"><span class="font-mono text-label-sm text-light-on-surface-variant mr-2">Экраны «Алматы»:</span><button type="button" onclick="go('almaty')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Главная раздела</button><button type="button" onclick="go('almaty-map')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Карта</button><button type="button" onclick="go('almaty-place')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Место</button><button type="button" onclick="go('almaty-trainer')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Тренажёр</button><button type="button" onclick="go('almaty-situation')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Ситуация</button><button type="button" onclick="go('almaty-result')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Результат</button><button type="button" onclick="go('almaty-summary')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Итог</button><button type="button" onclick="go('almaty-scooters')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Самокаты</button><button type="button" onclick="go('almaty-scooters-task')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Где ехать?</button><button type="button" onclick="go('almaty-assess')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Оценка</button><button type="button" onclick="go('almaty-beforeafter')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">До / после</button><button type="button" onclick="go('almaty-survey')" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Опрос</button><button type="button" onclick="go('almaty-mobile')" class="px-2.5 py-1 rounded font-label text-label-sm bg-warning-container border border-warning text-on-warning-container">Мобильный</button></div><div class="flex-1 min-h-[760px] flex items-center justify-center p-6 bg-light-surface-container-low"><div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col bg-light-surface-container-lowest" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Mobile Header + Screen Switcher -->
+    <header class="px-4 py-3 border-b border-light-outline-variant flex flex-col gap-2">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">location_city</span>
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Алматы · Мобильный</span>
+        </div>
+        <span class="font-mono text-label-sm text-light-on-surface-variant">3 / 10</span>
+      </div>
+
+      <div class="grid grid-cols-4 gap-1 rounded border border-light-outline-variant bg-light-surface-container-low p-0.5">
+        <button type="button" onclick="setView(&#39;timer&#39;)" id="mv-timer" class="py-1 rounded bg-warning-container border border-warning text-on-warning-container font-label text-label-sm">Таймер</button>
+        <button type="button" onclick="setView(&#39;result&#39;)" id="mv-result" class="py-1 rounded text-light-on-surface-variant font-label text-label-sm">Итог</button>
+        <button type="button" onclick="setView(&#39;map&#39;)" id="mv-map" class="py-1 rounded text-light-on-surface-variant font-label text-label-sm">Карта</button>
+        <button type="button" onclick="setView(&#39;ba&#39;)" id="mv-ba" class="py-1 rounded text-light-on-surface-variant font-label text-label-sm">До/После</button>
+      </div>
+    </header>
+
+    <!-- View 1: Screen 5 Mobile (Timer + Scene on top + 2x2 Action Buttons on bottom) -->
+    <main id="panel-timer" class="flex-1 p-4 flex flex-col justify-between gap-3">
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between font-mono text-label-sm">
+          <span>пр. Абая × Сейфуллина</span>
+          <span class="text-warning">05.4 с</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-light-surface-container-high overflow-hidden">
+          <div class="h-full rounded-full bg-warning" style="width: 68%;"></div>
+        </div>
+      </div>
+
+      <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-2">
+        <svg viewBox="0 0 340 220" class="w-full h-auto block select-none" role="img" aria-label="Мобильная сцена ситуации">
+          <rect width="340" height="220" fill="#EAE7E1"></rect>
+          <rect x="120" y="0" width="100" height="220" fill="#475569"></rect>
+          <rect x="0" y="54" width="340" height="112" fill="#475569"></rect>
+          <rect x="0" y="134" width="120" height="32" fill="#334155"></rect>
+          <rect x="220" y="134" width="120" height="32" fill="#334155"></rect>
+          <rect x="18" y="139" width="54" height="22" rx="3" fill="#CCFBF1" stroke="#006A61" stroke-width="1.5"></rect>
+          <text x="45" y="154" text-anchor="middle" font-family="Onest, sans-serif" font-weight="700" font-size="9" fill="#134E4A">BRT</text>
+          <rect x="78" y="102" width="42" height="22" rx="3" fill="#FEF3C7" stroke="#B45309" stroke-width="2"></rect>
+          <text x="99" y="117" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" fill="#78350F">Я</text>
+        </svg>
+      </div>
+
+      <p class="font-headline text-title-md text-light-on-surface text-center">Вы — жёлтая машина. Что сделаете?</p>
+
+      <!-- 2x2 Action Buttons -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="setView(&#39;result&#39;)" class="p-3.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pan_tool</span>
+          <span>Тормозить</span>
+        </button>
+        <button type="button" onclick="setView(&#39;result&#39;)" class="p-3.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">front_hand</span>
+          <span>Уступить</span>
+        </button>
+        <button type="button" onclick="setView(&#39;result&#39;)" class="p-3.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_horiz</span>
+          <span>Перестр.</span>
+        </button>
+        <button type="button" onclick="setView(&#39;result&#39;)" class="p-3.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+          <span>Продолжить</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- View 2: Screen 6 Mobile (Result) -->
+    <main id="panel-result" class="hidden flex-1 p-4 flex-col gap-3">
+      <div class="p-3.5 rounded border border-success bg-success-container text-on-success-container flex items-center justify-between">
+        <span class="font-headline text-title-md">Верно</span>
+        <span class="font-mono text-label-sm">2,4 сек</span>
+      </div>
+      <div class="p-3.5 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Правило ПДД</span>
+        <span class="font-body text-body-sm text-light-on-surface">Уступите автобусу на полосе BRT (п. 18.2 ПДД РК). Штраф: 10 МРП.</span>
+      </div>
+      <button type="button" onclick="setView(&#39;timer&#39;)" class="mt-auto w-full py-3 rounded bg-warning text-on-warning font-label text-label-md">Дальше</button>
+    </main>
+
+    <!-- View 3: Screen 2 Mobile (Map + Bottom Sheet List) -->
+    <main id="panel-map" class="hidden flex-1 flex-col">
+      <div class="p-4">
+        <div class="w-full h-48 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center font-body text-body-sm text-light-on-surface-variant">
+          Карта Алматы (© OpenStreetMap contributors)
+        </div>
+      </div>
+      <div class="mt-auto rounded-t-lg border-t border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2">
+        <span class="font-headline text-title-md">Опасные места</span>
+        <div class="p-2.5 rounded border border-warning bg-warning-container flex justify-between font-label text-label-sm text-on-warning-container">
+          <span>ул. Толе би × Сейфуллина</span>
+          <span class="font-mono">64 ДТП</span>
+        </div>
+        <span class="font-body text-body-sm text-light-on-surface-variant">Данные: ваши ответы в JolReady KZ</span>
+      </div>
+    </main>
+
+    <!-- View 4: Screen 11 Mobile (Before / After) -->
+    <main id="panel-ba" class="hidden flex-1 p-4 flex-col gap-4">
+      <div class="p-4 rounded border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-2">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Точность решений</span>
+        <div class="flex items-center gap-2 font-mono text-title-lg">
+          <span>До: 50%</span>
+          <span>→</span>
+          <span>После: 80%</span>
+        </div>
+        <span class="font-body text-body-sm text-light-on-surface-variant">Данные: ваши ответы в JolReady KZ</span>
+      </div>
+    </main>
+
+  </div></div></div>
+</template>
+<script type="text/plain" id="js-almaty-mobile">
+function setView(v) {
+      ['timer', 'result', 'map', 'ba'].forEach(k => {
+        document.getElementById('mv-' + k).className = k === v
+          ? 'py-1 rounded bg-warning-container border border-warning text-on-warning-container font-label text-label-sm'
+          : 'py-1 rounded text-light-on-surface-variant font-label text-label-sm';
+        const p = document.getElementById('panel-' + k);
+        if (k === v) {
+          p.classList.remove('hidden');
+          p.classList.add('flex');
+        } else {
+          p.classList.add('hidden');
+          p.classList.remove('flex');
+        }
+      });
+    }
+</script>
 
 <script>
 const WIRING = {
@@ -5534,6 +7113,7 @@ const WIRING = {
 function section(route) {
   if (route.startsWith('ref')) return 'ref';
   if (route.startsWith('builder')) return 'builder';
+  if (route.startsWith('almaty')) return 'almaty';
   if (route.startsWith('lessons') || /^l22\d$/.test(route)) return 'lessons';
   return route;
 }

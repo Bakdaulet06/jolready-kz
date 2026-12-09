@@ -335,3 +335,109 @@ progress bar per step, the active step's explanation row highlighted. **Reuse th
 - [x] «Проверь себя» mode
 - [x] Share link
 - [x] Mobile layout (tabs Добавить / Свойства / Порядок, fixed «Решить»)
+
+---
+
+## Almaty section («Алматы») — local road safety + measurable results
+
+A separate sidebar section (icon `location_city`, between Конструктор and Справочник). Purpose: train fast decisions
+in typical Almaty situations, teach the 2026 scooter rules, and **measure learning** with a pre-test → training →
+post-test flow whose results can be exported for the final report.
+
+**Design:** `design/jolready-design-v3.html`, routes `almaty*` (tab strip «Экраны «Алматы»» at the top of each screen).
+The design's numbers and scripts are mockups. Hotspot numbers on the map/place screens are marked
+«ДЕМО-данные» — real data must replace them (see "Facts").
+
+### App routes
+| Route | Screen (design template) |
+|---|---|
+| `/almaty` | Section home — `tpl-almaty` |
+| `/almaty/map`, `/almaty/map/:placeId` | Hotspot map + place card — `tpl-almaty-map`, `tpl-almaty-place` |
+| `/almaty/train` | Trainer start (set, count, timer on/off) — `tpl-almaty-trainer` |
+| `/almaty/train/run` | Timed situation → result → … — `tpl-almaty-situation`, `tpl-almaty-result` |
+| `/almaty/train/summary` | Session summary — `tpl-almaty-summary` |
+| `/almaty/scooters`, `/almaty/scooters/task` | Scooter rules + "Где можно ехать?" — `tpl-almaty-scooters`, `tpl-almaty-scooters-task` |
+| `/almaty/assess` | Evaluation start (profile questions) — `tpl-almaty-assess` |
+| `/almaty/assess/pre`, `/almaty/assess/post` | Pre / post test (same runner, timer forced on) |
+| `/almaty/assess/results` | Before / after + export — `tpl-almaty-beforeafter` |
+| `/almaty/assess/survey` | Usability survey (SUS) — `tpl-almaty-survey` |
+| `/almaty/report` | **Team-only** aggregate report (hidden; open with `?team=1`) |
+
+### Reuse — do NOT duplicate
+- **Scenes**: the same scene model + renderer + framer-motion animation as lessons and the constructor.
+  New participants/elements needed here are added to the **element registry** once and work everywhere:
+  `scooter`, `bus` (on a BRT lane), `bikeLane` / `bikePath` / `sidewalk` strips, `courtyardExit`.
+- **Fines, rules, reference links**: same data as Справочник (`fineId`, `ruleId` → reference cards). Money via `MRP_KZT`.
+- **Weak categories**: extend the readiness/progress engine with Almaty categories; don't write a second one.
+- **Map**: same `react-leaflet` component as the mini-map, OSM attribution required.
+
+### Data — `src/data/almaty/*.json` (content = data, RU + KZ for every text)
+```ts
+type AlmatyCategory = 'maneuvers' | 'brtOneWay' | 'scooters2026' | 'intersections';
+
+type Source = { name: L10n; date: string; url?: string };            // REQUIRED on every statistic
+
+type Hotspot = {
+  id: string; name: L10n; lat: number; lng: number; district?: L10n;
+  stats: { accidents: number; deaths: number; injured: number; period: L10n; source: Source };
+  causes: { label: L10n; share?: number }[];                       // share only if the source gives it
+  typicalSituation: L10n; scenarioIds: string[];                   // "Тренировать эту зону"
+  demo?: boolean;                                                  // true until replaced with sourced data
+};
+
+type CityStat = { id: string; value: string; label: L10n; source: Source };   // home screen cards
+
+type Action = 'brake' | 'yield' | 'changeLane' | 'proceed' | 'stop' | 'wait';
+type AlmatyScenario = {
+  id: string; category: AlmatyCategory; hotspotId?: string; place?: L10n;
+  scene: Scene;                                   // shared scene model
+  prompt: L10n; timerSec: number;                 // 7–10
+  actions: Action[];                              // buttons shown (usually 4)
+  correct: Action;
+  outcomes: Partial<Record<Action, { animation?: 'collision' | 'nearMiss' | 'safe'; text: L10n }>>;
+  explanation: L10n; ruleId: string; fineId?: string; consequence: L10n;
+  set?: 'A' | 'B';                                // assessment forms; omit for training-only
+  sample?: boolean;
+};
+
+type ScooterZoneTask = { id: string; zones: { id: 'sidewalk'|'bikePath'|'bikeLane'|'roadRightEdge'; allowed: boolean; note: L10n }[]; explanation: L10n; source: Source };
+```
+
+### Facts rule (non-negotiable)
+- Every statistic in the UI shows its **source and date**. No number without a `Source`.
+- Hotspots with `demo: true` show the label «ДЕМО-данные» until replaced.
+- Verified so far (use these): Almaty 2026 police data via BES.media — **5 682 accidents, 49 deaths, 6 427 injured**;
+  the most common cause is **breaking maneuvering rules** (≈ half). Street data from the same source:
+  **Толе би — 118 ДТП, 1 погибший, 123 пострадавших; Аль-Фараби — 82 ДТП, 4 погибших, 93 пострадавших**.
+- Scooters (from 25.08.2026): no sidewalks/footpaths; bike paths & bike lanes, else right edge of the road / shoulder;
+  on the roadway — licence + helmet. Almaty **rental** scooter limits (akimat, from 06.07.2026): 15 km/h bike paths,
+  10 km/h sidewalks & roads, 6 km/h near schools & hospitals. Word it as rental limits.
+- Rule point numbers and fines stay placeholders until the content team verifies them (Приказ МВД № 534, КоАП РК).
+
+### Trainer logic
+- Session = N scenarios from a chosen set (all / zone / weak categories / category). Weak-category sets use the progress engine.
+- Timer starts when the scene is shown; **reaction time** = ms until an action is pressed. Timeout → recorded as wrong with `timedOut: true`.
+- Result screen plays the outcome animation for the chosen action, then shows correct action, explanation, rule, fine (МРП + ₸), consequence.
+- Summary: score, average reaction time (correct answers only, and overall), per-category bars, «Повторить ошибки».
+
+### Evaluation (pre / post) — for the final report
+- **Profile** (once, before pre-test): driving experience (none / < 2 years / more), age group, main mode (car / scooter / walking). Anonymous `participantId` (random UUID).
+- **Pre-test** = set A (10 scenarios, timer forced on). **Post-test** = set B (10 different scenarios, same category balance). Post-test unlocks after at least one training session.
+- **Results**: score before → after, avg reaction time before → after, per-category before/after.
+- **SUS survey** (10 standard items, 1–5). Score: odd items (x−1), even items (5−x), sum × 2.5 → 0–100. Optional comment.
+- **Export** (results screen): JSON (full records) and CSV (one row per answer: participantId, phase, scenarioId, category, action, correct, reactionMs, timedOut, ts).
+- **Team report** `/almaty/report?team=1`: import many exported JSON files (from different testers' devices) → aggregate table + charts: mean pre vs post score, mean reaction time, per category, SUS mean, N participants. Export aggregate CSV. This is what goes into the defense.
+- All of this is pure functions in `src/logic/evaluation.ts` with tests (SUS scoring, aggregation, CSV format).
+
+### Storage
+Same storage module; new keys under `almaty`: `{ profile, sessions[], assessments: { pre?, post? }, sus? }`. Reset clears them too.
+
+### Build order (Almaty)
+- [ ] Types + sample data (6 sourced city/hotspot entries incl. 2 real hotspots, 20 scenarios split A/B, 5 scooter tasks) + validate script covers them
+- [ ] Registry: scooter, bus/BRT lane, bike lane/path/sidewalk strips, courtyard exit
+- [ ] Trainer: start → timed situation → result (outcome animation) → summary
+- [ ] Evaluation: profile → pre → (training) → post → results → SUS → export
+- [ ] Team report with JSON import + aggregate charts
+- [ ] Section home, hotspot map + place card («Тренировать эту зону»)
+- [ ] Scooters: rules overview + "Где можно ехать?" task + scooter scenarios
+- [ ] Mobile layout (situation + result 2×2 buttons, map bottom sheet, before/after)
