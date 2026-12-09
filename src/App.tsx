@@ -8,6 +8,7 @@ import LessonDone from "./pages/LessonDone.tsx";
 import ModuleTest from "./pages/ModuleTest.tsx";
 import Situations from "./pages/Situations.tsx";
 import Builder from "./pages/Builder.tsx";
+import BuilderSolve from "./pages/BuilderSolve.tsx";
 import RefHome from "./pages/RefHome.tsx";
 import RefSigns from "./pages/RefSigns.tsx";
 import RefSign from "./pages/RefSign.tsx";
@@ -33,6 +34,7 @@ export default function App() {
 
         <Route path="situations" element={<Situations />} />
         <Route path="builder" element={<Builder />} />
+        <Route path="builder/solve" element={<BuilderSolve />} />
 
         <Route path="ref" element={<RefHome />} />
         <Route path="ref/signs" element={<RefSigns />} />

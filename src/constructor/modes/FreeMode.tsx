@@ -1,13 +1,13 @@
 // «Свободный» mode (design tpl-builder): palette | toolbar + canvas | properties.
-// «Решить ситуацию», «Поделиться» and the mode switch arrive with their own build-order items.
+// «Решить ситуацию» opens /builder/solve. «Поделиться» and the mode switch arrive with their own build-order items.
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Icon from "../../components/ui/Icon.tsx";
 import { useT } from "../../i18n/useT.ts";
 import ConstructorCanvas from "../render/ConstructorCanvas.tsx";
 import Palette from "../editor/Palette.tsx";
 import PropertiesPanel from "../editor/PropertiesPanel.tsx";
-import { useEditor } from "../editor/useEditor.ts";
+import { saveSessionScene, useEditor } from "../editor/useEditor.ts";
 import { DRAG_MIME, decodeTool, toolAction, type Tool } from "../editor/tools.ts";
 
 const TOOL = "px-2 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-sm flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-light-surface-container-lowest";
@@ -15,6 +15,7 @@ const TOOL = "px-2 py-1.5 rounded border border-light-outline-variant bg-light-s
 export default function FreeMode() {
   const { t } = useT();
   const [params] = useSearchParams();
+  const navigate = useNavigate();
   const [state, dispatch] = useEditor(params);
   const [dragging, setDragging] = useState<Tool | null>(null);
   const { scene, selection } = state;
@@ -50,7 +51,7 @@ export default function FreeMode() {
             </button>
           </div>
 
-          <div className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-3">
+          <div className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-3 flex flex-col gap-3">
             <div className="w-full rounded border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
               <ConstructorCanvas
                 scene={scene}
@@ -67,6 +68,17 @@ export default function FreeMode() {
                 }}
               />
             </div>
+            <button
+              type="button"
+              onClick={() => {
+                saveSessionScene(scene);
+                navigate("/builder/solve");
+              }}
+              className="w-full py-3 px-4 rounded bg-warning hover:opacity-95 text-on-warning font-label text-label-lg flex items-center justify-center gap-2 transition-opacity duration-state-change"
+            >
+              <Icon name="play_circle" size={20} />
+              <span>{t("builder.toolbar.solve")}</span>
+            </button>
           </div>
         </section>
 

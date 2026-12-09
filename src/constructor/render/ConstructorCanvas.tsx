@@ -38,6 +38,8 @@ type Props = {
   highlight?: string[];
   /** Order number per participant id. */
   badges?: Record<string, number>;
+  /** Result view: the participants of the active step — drawn like selected, with strong paths; the other paths fade. */
+  focus?: string[];
   /** Animation frame per participant id. */
   poses?: Record<string, Pose>;
   /** Manoeuvre arrows: "all" = faint for everyone, strong for the selected one; "selected" = only the selected one. */
@@ -87,6 +89,7 @@ export default function ConstructorCanvas({
   selection = null,
   highlight = [],
   badges,
+  focus,
   poses,
   paths = "all",
   onSelectParticipant,
@@ -98,7 +101,7 @@ export default function ConstructorCanvas({
   const { t } = useT();
   const g = geometryOf(scene);
   const { box } = g;
-  const isSelected = (p: Participant) => selection?.kind === "participant" && selection.id === p.id;
+  const isSelected = (p: Participant) => (selection?.kind === "participant" && selection.id === p.id) || !!focus?.includes(p.id);
   const sideName = (side: Approach) => t(`builder.side.${side}`);
 
   // Main road line (no lights, signs define a main road).
@@ -212,7 +215,7 @@ export default function ConstructorCanvas({
               stroke={sel ? CANVAS.pathSelected : CANVAS.path}
               strokeWidth={sel ? 3 : 2}
               strokeDasharray={sel ? "6 4" : "5 4"}
-              opacity={sel ? 0.95 : 0.55}
+              opacity={sel ? 0.95 : focus ? 0.3 : 0.55}
               pointerEvents="none"
             />
           );

@@ -17,7 +17,7 @@ export function loadSessionScene(): ConstructorScene | null {
   }
 }
 
-function saveSessionScene(scene: ConstructorScene) {
+export function saveSessionScene(scene: ConstructorScene) {
   try {
     sessionStorage.setItem(SESSION_KEY, encodeScene(scene));
   } catch {
