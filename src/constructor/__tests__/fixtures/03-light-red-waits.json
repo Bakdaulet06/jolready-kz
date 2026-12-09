@@ -1,0 +1,9 @@
+{
+  "name": "Красный — машина стоит",
+  "scene": { "version": 1, "layout": { "type": "cross", "rotation": 0, "lanes": {} }, "approaches": { "N": { "control": { "kind": "light", "state": "green" } }, "S": { "control": { "kind": "light", "state": "green" } }, "E": { "control": { "kind": "light", "state": "red" } }, "W": { "control": { "kind": "light", "state": "red" } } }, "participants": [
+    { "id": "A", "kind": "car", "from": "S", "lane": 1, "maneuver": "straight", "label": "A" },
+    { "id": "B", "kind": "car", "from": "E", "lane": 1, "maneuver": "straight", "label": "B" }
+  ] },
+  "expected": [["A"]],
+  "waiting": ["B"]
+}

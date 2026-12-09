@@ -1,0 +1,9 @@
+{
+  "name": "Главная поворачивает: на главной помеха справа",
+  "scene": { "version": 1, "layout": { "type": "cross", "rotation": 0, "lanes": {} }, "approaches": { "N": { "control": { "kind": "sign", "sign": "yield" } }, "E": { "control": { "kind": "sign", "sign": "main", "mainDirection": ["S", "E"] } }, "S": { "control": { "kind": "sign", "sign": "main", "mainDirection": ["S", "E"] } }, "W": { "control": { "kind": "sign", "sign": "yield" } } }, "participants": [
+    { "id": "A", "kind": "car", "from": "S", "lane": 1, "maneuver": "left", "label": "A" },
+    { "id": "B", "kind": "car", "from": "E", "lane": 1, "maneuver": "straight", "label": "B" },
+    { "id": "C", "kind": "car", "from": "W", "lane": 1, "maneuver": "straight", "label": "C" }
+  ] },
+  "expected": [["B"], ["A"], ["C"]]
+}

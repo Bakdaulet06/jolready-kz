@@ -1,0 +1,10 @@
+{
+  "name": "Четыре машины прямо на равнозначном — тупик",
+  "scene": { "version": 1, "layout": { "type": "cross", "rotation": 0, "lanes": {} }, "approaches": {  }, "participants": [
+    { "id": "A", "kind": "car", "from": "S", "lane": 1, "maneuver": "straight", "label": "A" },
+    { "id": "B", "kind": "car", "from": "E", "lane": 1, "maneuver": "straight", "label": "B" },
+    { "id": "C", "kind": "car", "from": "N", "lane": 1, "maneuver": "straight", "label": "C" },
+    { "id": "D", "kind": "car", "from": "W", "lane": 1, "maneuver": "straight", "label": "D" }
+  ] },
+  "expected": { "kind": "deadlock" }
+}
