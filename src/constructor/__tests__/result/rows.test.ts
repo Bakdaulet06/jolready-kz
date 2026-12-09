@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { presetById } from "../../model/presets.ts";
-import { badgesOf, chipsOf, explainingReasons, highlightOf, junctionSummary, participantCount, resultRows } from "../../result/rows.ts";
+import { badgesOf, chipsOf, explainingReasons, highlightOf, junctionSummary, orderChanges, participantCount, resultRows } from "../../result/rows.ts";
 import { solve } from "../../solver/index.ts";
 import type { Reason } from "../../solver/types.ts";
 import { car, light, main, mk, yieldSign } from "../helpers.ts";
@@ -95,6 +95,28 @@ describe("badges, highlights, counts", () => {
     const h = highlightOf(result);
     expect(new Set(h).size).toBe(h.length);
     expect(h).toEqual(expect.arrayContaining(["A", "B"]));
+  });
+});
+
+describe("orderChanges", () => {
+  test("the design's «Пересчёт»: a 2.1 sign for A swaps A and B", () => {
+    const before = solve(mk([car("A", "S"), car("B", "E")]));
+    const after = solve(mk([car("A", "S"), car("B", "E")], { approaches: { S: main() } }));
+    expect(badgesOf(before)).toEqual({ B: 1, A: 2 });
+    expect(orderChanges(before, after)).toEqual({ A: 2, B: 1 });
+  });
+
+  test("a new participant counts as changed, with no previous step", () => {
+    const before = solve(mk([car("A", "S"), car("B", "N")]));
+    const after = solve(mk([car("A", "S"), car("B", "N"), car("C", "W", "right")]));
+    expect(orderChanges(before, after).C).toBeNull();
+    expect("A" in orderChanges(before, after)).toBe(false); // A's step didn't move
+  });
+
+  test("nothing when the order stays or a side isn't solved", () => {
+    const s = mk([car("A", "S"), car("B", "E")]);
+    expect(orderChanges(solve(s), solve(s))).toEqual({});
+    expect(orderChanges(solve(mk([car("A", "S")])), solve(s))).toEqual({});
   });
 });
 

@@ -202,7 +202,6 @@ export default function ConstructorCanvas({
 
       {/* Manoeuvre paths */}
       {paths !== "none" &&
-        !poses &&
         scene.participants.map((p) => {
           if (p.kind === "pedestrian") return null;
           const sel = isSelected(p);

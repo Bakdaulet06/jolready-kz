@@ -13,10 +13,13 @@ export default function PropertiesPanel({
   scene,
   selection,
   dispatch,
+  width = "lg:w-[300px]",
 }: {
   scene: ConstructorScene;
   selection: CanvasSelection;
   dispatch: (a: EditorAction) => void;
+  /** Width on large screens (the result view stacks it in its 340 px column). */
+  width?: string;
 }) {
   const { t } = useT();
   const p = selection?.kind === "participant" ? scene.participants.find((x) => x.id === selection.id) : undefined;
@@ -49,7 +52,7 @@ export default function PropertiesPanel({
   return (
     <aside
       aria-label={t("builder.props.label")}
-      className="w-full lg:w-[300px] shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-4"
+      className={`w-full ${width} shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-4`}
     >
       <div className="flex items-center justify-between gap-2 border-b border-light-outline-variant pb-3">
         <h2 className="font-headline text-title-md text-light-on-surface">{title}</h2>

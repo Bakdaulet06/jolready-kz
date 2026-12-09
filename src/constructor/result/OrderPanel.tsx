@@ -3,13 +3,15 @@
 import { Link } from "react-router-dom";
 import Icon from "../../components/ui/Icon.tsx";
 import { useT } from "../../i18n/useT.ts";
-import type { Chip, ResultRow } from "./rows.ts";
+import type { Chip, OrderChanges, ResultRow } from "./rows.ts";
 
 type Props = {
   rows: ResultRow[];
   count: number;
   active: number;
   onActivate: (index: number) => void;
+  /** Live re-solve: who moved in the order with the last edit (rows with them are marked). */
+  changes?: OrderChanges;
 };
 
 function ChipLink({ chip, active }: { chip: Chip; active: boolean }) {
@@ -27,10 +29,13 @@ function ChipLink({ chip, active }: { chip: Chip; active: boolean }) {
   );
 }
 
-function useRowTitle() {
+function useRowTitle(changes: OrderChanges) {
   const { t, pick } = useT();
   return (row: ResultRow) => {
-    const names = row.participants.map((p) => (p.isMe ? `${pick(p.name)} (${t("builder.solve.me")})` : pick(p.name)));
+    const names = row.participants.map((p) => {
+      const notes = [p.isMe ? t("builder.solve.me") : null, typeof changes[p.id] === "number" ? t("builder.solve.was", { n: changes[p.id]! }) : null].filter(Boolean);
+      return notes.length ? `${pick(p.name)} (${notes.join(", ")})` : pick(p.name);
+    });
     const and = t("builder.solve.and");
     const list = names.length > 1 ? `${names.slice(0, -1).join(", ")}${and}${names[names.length - 1]}` : names[0] ?? "";
     if (row.kind === "waiting") return `${t("builder.solve.waiting")} — ${list}`;
@@ -39,9 +44,10 @@ function useRowTitle() {
   };
 }
 
-export default function OrderPanel({ rows, count, active, onActivate }: Props) {
+export default function OrderPanel({ rows, count, active, onActivate, changes = {} }: Props) {
   const { t, pick, plural } = useT();
-  const title = useRowTitle();
+  const title = useRowTitle(changes);
+  const changed = Object.keys(changes).length > 0;
   return (
     <aside
       className="w-full lg:w-[340px] shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-4"
@@ -49,18 +55,23 @@ export default function OrderPanel({ rows, count, active, onActivate }: Props) {
     >
       <div className="flex items-center justify-between border-b border-light-outline-variant pb-3">
         <h2 className="font-headline text-title-md text-light-on-surface">{t("builder.solve.title")}</h2>
-        <span className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">{plural("builder.solve.participants", count)}</span>
+        {changed ? (
+          <span className="px-2 py-0.5 rounded bg-warning-container border border-warning font-label text-label-sm text-on-warning-container">{t("builder.solve.updated")}</span>
+        ) : (
+          <span className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">{plural("builder.solve.participants", count)}</span>
+        )}
       </div>
 
       <ol className="flex flex-col gap-3">
         {rows.map((row, i) => {
           const on = i === active;
+          const moved = row.participants.some((p) => p.id in changes);
           return (
             <li
               key={`${row.kind}-${row.step}`}
               onClick={() => onActivate(i)}
               className={`p-3 rounded border flex flex-col gap-2 cursor-pointer transition-colors duration-state-change ${
-                on ? "border-warning bg-warning-container" : "border-light-outline-variant bg-light-surface-container-low"
+                on ? "border-warning bg-warning-container" : moved ? "border-warning bg-light-surface-container-low" : "border-light-outline-variant bg-light-surface-container-low"
               }`}
             >
               <button type="button" aria-pressed={on} className="flex items-center gap-2 text-left outline-none focus-visible:underline">

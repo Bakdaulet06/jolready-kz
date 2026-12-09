@@ -92,6 +92,23 @@ export function badgesOf(result: SolveResult): Record<string, number> {
   return badges;
 }
 
+/**
+ * Live re-solve: participants whose place in the order changed with the last edit, with the step they had before
+ * (null = they had no step: new, or on red before). Empty unless both results are solved orders.
+ */
+export type OrderChanges = Record<string, number | null>;
+
+export function orderChanges(before: SolveResult, after: SolveResult): OrderChanges {
+  if (!before.ok || !after.ok) return {};
+  const was = badgesOf(before);
+  const now = badgesOf(after);
+  const changes: OrderChanges = {};
+  for (const [id, step] of Object.entries(now)) {
+    if (was[id] !== step) changes[id] = was[id] ?? null;
+  }
+  return changes;
+}
+
 /** What to highlight calmly on the canvas when the scene can't be solved. */
 export function highlightOf(result: SolveResult): string[] {
   if (result.ok) return [];
