@@ -1,7 +1,8 @@
 // Bridge between the lessons' `Scene` (src/types.ts) and the constructor's scene, so constructor situations
 // can become lesson tasks later and lesson scenarios can open in the constructor.
 // Each direction returns null when the other side can't express the scene:
-// - lesson → constructor: the "straight" layout (no junction) and the «Въезд запрещён» sign.
+// - lesson → constructor: the "straight" layout (no junction), the «Въезд запрещён» sign, strips, courtyards
+//   and scooters riding beside the road (`place`). Buses and scooters in lanes map to the same kinds.
 // - constructor → lesson: U-turns, emergency vehicles, light arrows and the plate 7.13 (bending main road).
 // Lanes: lesson roads count both directions; the constructor counts incoming lanes per approach (total ÷ 2).
 // A lesson crosswalk with `pedestrian: true` becomes a pedestrian with id "P-<side>"; directions are not kept.
@@ -29,6 +30,8 @@ export const pedestrianIdAt = (a: Approach) => `P-${a}`;
 
 export function fromLessonScene(scene: Scene): ConstructorScene | null {
   if (scene.layout === "straight") return null;
+  // Strips, courtyards and scooters off the roadway have no place in the constructor model.
+  if (scene.strips?.length || scene.courtyards?.length || scene.cars.some((c) => c.place || c.courtyard)) return null;
   const layout: ConstructorScene["layout"] = {
     type: scene.layout,
     rotation: scene.layout === "T" ? ROTATION[scene.closed ?? "N"] : 0,
@@ -56,15 +59,12 @@ export function fromLessonScene(scene: Scene): ConstructorScene | null {
     set(c.at, { crosswalk: true });
     if (c.pedestrian) participants.push({ id: pedestrianIdAt(c.at), kind: "pedestrian", crosswalk: c.at, direction: "cw" });
   }
-  const cars: Participant[] = scene.cars.map((c) => ({
-    id: c.id,
-    kind: "car",
-    from: c.from,
-    lane: c.lane ?? 1,
-    maneuver: c.turn,
-    ...(c.isPlayer ? { isMe: true } : {}),
-    label: c.label,
-  }));
+  const cars: Participant[] = scene.cars.map((c): Participant => {
+    const base = { id: c.id, from: c.from, lane: c.lane ?? 1, maneuver: c.turn, label: c.label };
+    if (c.kind === "bus") return { ...base, kind: "bus" };
+    const me = c.isPlayer ? { isMe: true } : {};
+    return c.kind === "scooter" ? { ...base, kind: "scooter", ...me } : { ...base, kind: "car", ...me };
+  });
 
   return canonical({ version: SCENE_VERSION, layout, approaches, participants: [...cars, ...participants] });
 }
@@ -96,7 +96,9 @@ export function toLessonScene(scene: ConstructorScene): Scene | null {
   for (const p of scene.participants) {
     if (p.kind === "pedestrian") continue;
     if (p.kind === "emergency" || p.maneuver === "uturn") return null;
-    cars.push({ id: p.id, from: p.from as Side, turn: p.maneuver, lane: p.lane, ...(p.isMe ? { isPlayer: true } : {}), label: p.label });
+    const kind = p.kind === "car" ? {} : { kind: p.kind };
+    const me = p.kind !== "bus" && p.isMe ? { isPlayer: true } : {};
+    cars.push({ id: p.id, from: p.from as Side, turn: p.maneuver, lane: p.lane, ...kind, ...me, label: p.label });
   }
 
   const roads: SceneRoad[] = (["NS", "EW"] as const).flatMap((dir) => {

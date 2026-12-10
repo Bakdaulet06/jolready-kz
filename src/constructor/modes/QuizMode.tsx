@@ -144,7 +144,14 @@ function ParticipantName({ scene, id, long = false }: { scene: ConstructorScene;
   if (!p) return <>{id}</>;
   if (p.kind === "pedestrian") return <>{t("builder.canvas.pedestrian")}</>;
   if (!long) return <>{pick(nameOf(p))}</>;
-  const key = p.kind === "emergency" ? "builder.canvas.emergency" : p.isMe ? "builder.canvas.me" : "builder.canvas.car";
+  const key =
+    p.kind === "emergency" || p.kind === "bus"
+      ? `builder.canvas.${p.kind}`
+      : p.isMe
+        ? "builder.canvas.me"
+        : p.kind === "scooter"
+          ? "builder.canvas.scooter"
+          : "builder.canvas.car";
   return <>{t(key, { label: p.label })}</>;
 }
 

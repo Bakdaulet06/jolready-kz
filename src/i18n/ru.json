@@ -54,6 +54,8 @@
     "yourOrder": "Порядок проезда",
     "yourCar": "Вы — жёлтая машина {label}.",
     "carLabel": "Машина {label}",
+    "busLabel": "Автобус {label}",
+    "scooterLabel": "Самокат {label}",
     "crumb": "Ситуация {n} из {t}",
     "mapLabel": "Карта: {place}",
     "mapCaption": "{place}, Алматы",
@@ -441,6 +443,8 @@
       "car": "Машина {label}",
       "me": "Моя машина {label}",
       "emergency": "Спецмашина {label}",
+      "bus": "Автобус {label}",
+      "scooter": "Самокат {label}",
       "pedestrian": "Пешеход",
       "approach": "Въезд: {side}",
       "add": "Добавить машину: {side}"
@@ -612,5 +616,35 @@
       "retry": "Ещё раз",
       "animate": "Показать анимацию"
     }
+  },
+  "almaty": {
+    "category": {
+      "maneuvers": "Неправильные манёвры",
+      "brtOneWay": "BRT и односторонние улицы",
+      "scooters2026": "Самокаты 2026",
+      "intersections": "Перекрёстки"
+    },
+    "action": {
+      "brake": "Тормозить",
+      "yield": "Уступить",
+      "changeLane": "Перестроиться",
+      "proceed": "Продолжить",
+      "stop": "Остановиться",
+      "wait": "Ждать"
+    },
+    "zone": {
+      "sidewalk": "Тротуар",
+      "bikePath": "Велодорожка",
+      "bikeLane": "Велополоса",
+      "roadRightEdge": "Правый край проезжей части"
+    },
+    "cause": {
+      "maneuvers": "Манёвры",
+      "oncoming": "Встречная",
+      "pedestrians": "Пешеходы",
+      "scooters": "Самокаты"
+    },
+    "demo": "ДЕМО-данные",
+    "source": "Источник: {name}, {date}"
   }
 }

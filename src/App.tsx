@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import AppShell from "./components/layout/AppShell.tsx";
 import Home from "./pages/Home.tsx";
@@ -19,6 +20,9 @@ import RefFines from "./pages/RefFines.tsx";
 import RefTerms from "./pages/RefTerms.tsx";
 import RefDtp from "./pages/RefDtp.tsx";
 import RefSearch from "./pages/RefSearch.tsx";
+
+/** Dev-only preview of the Almaty sample scenes; the import is dropped from production builds. */
+const DevScenes = import.meta.env.DEV ? lazy(() => import("./pages/DevScenes.tsx")) : null;
 
 /** Routes from the CLAUDE.md table. Unknown paths go home. */
 export default function App() {
@@ -50,6 +54,17 @@ export default function App() {
         <Route path="ref/terms/:id" element={<RefTerms />} />
         <Route path="ref/dtp/:id" element={<RefDtp />} />
         <Route path="ref/search" element={<RefSearch />} />
+
+        {DevScenes && (
+          <Route
+            path="dev/scenes"
+            element={
+              <Suspense fallback={null}>
+                <DevScenes />
+              </Suspense>
+            }
+          />
+        )}
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

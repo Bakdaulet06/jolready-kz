@@ -6,8 +6,8 @@
 //   SmSE,Nn#,WLgl          approaches: side + control + "#" if it has a crosswalk
 //                          control: n none · m main [+ 2 sides of plate 7.13] · y yield · s stop
 //                                   L + light (r/y/g) + arrow (- / l / r)
-//   cS1l*A,eW1s!B~amb,pEcP participants: c car / e emergency + from + lane + maneuver (s/l/r/u)
-//                          + "*" (car: it's me) / "!" (emergency: siren on) + label [+ "~" + id if it differs]
+//   cS1l*A,eW1s!B~amb,pEcP participants: c car / e emergency / b bus / k scooter + from + lane + maneuver (s/l/r/u)
+//                          + "*" (car, scooter: it's me) / "!" (emergency: siren on) + label [+ "~" + id if it differs]
 //                          p pedestrian + crosswalk side + direction (c = cw / a = ccw) + id
 //
 // decodeScene treats its input as untrusted: it never throws and returns null for anything malformed.
@@ -45,10 +45,12 @@ function controlCode(c: Control): string {
 
 function participantCode(p: Participant): string {
   if (p.kind === "pedestrian") return `p${p.crosswalk}${p.direction === "cw" ? "c" : "a"}${p.id}`;
-  const flag = p.kind === "car" ? (p.isMe ? "*" : "") : p.siren ? "!" : "";
+  const flag = p.kind === "car" || p.kind === "scooter" ? (p.isMe ? "*" : "") : p.kind === "emergency" && p.siren ? "!" : "";
   const id = p.id === p.label ? "" : `~${p.id}`;
-  return `${p.kind === "car" ? "c" : "e"}${p.from}${digit(p.lane)}${MANEUVER_CODE[p.maneuver]}${flag}${p.label}${id}`;
+  return `${KIND_CODE[p.kind]}${p.from}${digit(p.lane)}${MANEUVER_CODE[p.maneuver]}${flag}${p.label}${id}`;
 }
+
+const KIND_CODE = { car: "c", emergency: "e", bus: "b", scooter: "k" } as const;
 
 export function encodeScene(scene: ConstructorScene): string {
   const s = canonical(scene);
@@ -134,15 +136,17 @@ function parseParticipant(token: string): Participant | null {
     if (!ID_PATTERN.test(ped[3])) return null;
     return { id: ped[3], kind: "pedestrian", crosswalk: ped[1] as Approach, direction: ped[2] === "c" ? "cw" : "ccw" };
   }
-  const m = /^([ce])([NESW])([1-9])([slru])([*!]?)([^~]+)(?:~(.+))?$/.exec(token);
+  const m = /^([cebk])([NESW])([1-9])([slru])([*!]?)([^~]+)(?:~(.+))?$/.exec(token);
   if (!m) return null;
   const [, kind, from, lane, man, flag, label, id = label] = m;
   if (!ID_PATTERN.test(label) || !ID_PATTERN.test(id)) return null;
   const base = { id, from: from as Approach, lane: Number(lane), maneuver: CODE_MANEUVER[man], label };
-  if (kind === "c") {
+  if (kind === "c" || kind === "k") {
     if (flag === "!") return null;
-    return flag === "*" ? { ...base, kind: "car", isMe: true } : { ...base, kind: "car" };
+    const k = kind === "c" ? "car" : "scooter";
+    return flag === "*" ? { ...base, kind: k, isMe: true } : { ...base, kind: k };
   }
+  if (kind === "b") return flag === "" ? { ...base, kind: "bus" } : null;
   if (flag === "*") return null;
   return { ...base, kind: "emergency", siren: flag === "!" };
 }

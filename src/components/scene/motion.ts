@@ -1,7 +1,7 @@
 // Pure planning for the after-answer animation: which cars drive, when, and where they meet.
 // The player draws a frame with posesAt(plan, t); nothing here touches React.
 import type { Scenario, ScenarioAnswer } from "../../types.ts";
-import { SIZE, angleOf, carPosition, carRoute, queueIndexes, type Vec } from "./geometry.ts";
+import { SIZE, angleOf, carRoute, streamOf, waitingPoses, type Vec } from "./geometry.ts";
 
 /** px per second. */
 export const SPEED = 220;
@@ -60,7 +60,7 @@ function sequence(scenario: Scenario, given: ScenarioAnswer, correct: boolean): 
   const cars = scenario.scene.cars;
   const player = cars.find((c) => c.isPlayer);
   // Cross traffic only: a neighbour waiting beside you (same side) stays put.
-  const others = cars.filter((c) => !c.isPlayer && c.from !== player?.from).map((c) => c.id);
+  const others = cars.filter((c) => !c.isPlayer && (!player || streamOf(c) !== streamOf(player))).map((c) => c.id);
   if (given.type === "order") {
     // Cars go in the order the user gave (when that is right, it is the right order).
     return { ids: given.order, gap: correct ? GAP_OK : GAP_BAD };
@@ -79,12 +79,7 @@ function sequence(scenario: Scenario, given: ScenarioAnswer, correct: boolean): 
  */
 export function planMotion(scenario: Scenario, given: ScenarioAnswer, correct: boolean): MotionPlan {
   const { scene } = scenario;
-  const queues = queueIndexes(scene.cars);
-  const paths: Record<string, Vec[]> = {};
-  for (const car of scene.cars) {
-    const start = carPosition(scene, car, queues[car.id]);
-    paths[car.id] = [start, ...carRoute(scene, car, start, RUN_OUT).points];
-  }
+  const paths = drivePaths(scene);
 
   const { ids, gap } = sequence(scenario, given, correct);
   const starts: Record<string, number> = {};
@@ -95,13 +90,16 @@ export function planMotion(scenario: Scenario, given: ScenarioAnswer, correct: b
   if (correct || Object.keys(starts).length < 2) return plan;
 
   const near = HIT[scenario.wrongAnimation ?? "collision"];
-  const fromOf = (id: string) => scene.cars.find((c) => c.id === id)?.from;
+  const stream = (id: string) => {
+    const car = scene.cars.find((c) => c.id === id);
+    return car ? streamOf(car) : undefined;
+  };
   const firstHit = (p: MotionPlan): MotionPlan | undefined => {
     for (let t = 0; t <= p.end; t += 1 / 60) {
       const poses = posesAt(p, t);
       for (const a of Object.keys(p.starts)) {
         for (const b of Object.keys(p.paths)) {
-          if (a === b || fromOf(a) === fromOf(b)) continue;
+          if (a === b || stream(a) === stream(b)) continue;
           if (inPicture(poses[a].pos) && dist(poses[a].pos, poses[b].pos) < near) return { ...p, end: t, hit: { t, ids: [a, b] } };
         }
       }
@@ -148,11 +146,17 @@ export function posesAt(plan: MotionPlan, t: number): Record<string, Pose> {
 
 /** "Найди нарушителя": after the answer only the violator drives its route, off the picture. */
 export function planSingleCar(scene: Scenario["scene"], carId: string): MotionPlan {
-  const queues = queueIndexes(scene.cars);
+  const paths = drivePaths(scene);
+  return withEnd({ paths, starts: paths[carId] ? { [carId]: 0 } : {}, end: 0 });
+}
+
+/** Polyline per vehicle from its waiting spot, through the junction and off the picture. */
+export function drivePaths(scene: Scenario["scene"]): Record<string, Vec[]> {
+  const waiting = waitingPoses(scene);
   const paths: Record<string, Vec[]> = {};
   for (const car of scene.cars) {
-    const start = carPosition(scene, car, queues[car.id]);
+    const start = waiting[car.id].pos;
     paths[car.id] = [start, ...carRoute(scene, car, start, RUN_OUT).points];
   }
-  return withEnd({ paths, starts: paths[carId] ? { [carId]: 0 } : {}, end: 0 });
+  return paths;
 }

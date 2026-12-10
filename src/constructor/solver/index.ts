@@ -2,7 +2,7 @@
 //   validate → light pre-pass (who doesn't move) → conflicting pairs → first applying rule decides each pair
 //   → yield graph → steps (participants in one step move together) or a deadlock.
 // A conflicting pair that no rule decides gives `unsupported`: the solver never guesses.
-import { hasSiren, nameOf, type ConstructorScene, type Participant } from "../model/scene.ts";
+import { hasSiren, isUnsupported, nameOf, type ConstructorScene, type Participant } from "../model/scene.ts";
 import { validate } from "../model/validate.ts";
 import { FREE_TEXT, MESSAGES } from "./citations.ts";
 import { conflicts } from "./conflicts.ts";
@@ -13,6 +13,12 @@ import type { Reason, SolveResult } from "./types.ts";
 export type { Reason, SolveResult, SolveStep, Citation, Rule } from "./types.ts";
 
 export function solve(scene: ConstructorScene): SolveResult {
+  // Bus and scooter have no solver rule yet: never guess.
+  const unsupported = scene.participants.filter(isUnsupported);
+  if (unsupported.length > 0) {
+    return { ok: false, kind: "unsupported", title: MESSAGES.unsupportedTitle, ...MESSAGES.busOrScooter, highlight: unsupported.map((p) => p.id) };
+  }
+
   const problems = validate(scene);
   if (problems.length > 0) return { ok: false, kind: "invalid", problems };
 

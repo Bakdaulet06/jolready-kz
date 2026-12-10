@@ -22,8 +22,12 @@ export type Control =
 export type Participant =
   | { id: string; kind: "car"; from: Approach; lane: number; maneuver: Maneuver; isMe?: boolean; label: string }
   | { id: string; kind: "emergency"; from: Approach; lane: number; maneuver: Maneuver; siren: boolean; label: string }
-  | { id: string; kind: "pedestrian"; crosswalk: Approach; direction: "cw" | "ccw" };
-// later: tram, bus, scooter — add a union member + registry entry + rule, nothing else changes
+  | { id: string; kind: "pedestrian"; crosswalk: Approach; direction: "cw" | "ccw" }
+  // Drawn through the shared vehicle registry (components/scene/elements). No solver rule yet:
+  // validate() reports a scene with them as unsupported, so the solver never guesses.
+  | { id: string; kind: "bus"; from: Approach; lane: number; maneuver: Maneuver; label: string }
+  | { id: string; kind: "scooter"; from: Approach; lane: number; maneuver: Maneuver; isMe?: boolean; label: string };
+// later: tram — add a union member + registry entry + rule, nothing else changes
 
 export type ApproachConfig = { control: Control; crosswalk?: boolean };
 
@@ -34,8 +38,12 @@ export type ConstructorScene = {
   participants: Participant[];
 };
 
+/** Vehicles the solver handles. */
 export type Vehicle = Extract<Participant, { kind: "car" | "emergency" }>;
+/** Anything that drives along a lane (drawn and animated the same way). */
+export type Driving = Extract<Participant, { kind: "car" | "emergency" | "bus" | "scooter" }>;
 export type Pedestrian = Extract<Participant, { kind: "pedestrian" }>;
+export type Unsupported = Extract<Participant, { kind: "bus" | "scooter" }>;
 
 // ---------- Directions ----------
 
@@ -91,6 +99,8 @@ export const hasLights = (scene: ConstructorScene): boolean =>
 // ---------- Participants ----------
 
 export const isVehicle = (p: Participant): p is Vehicle => p.kind === "car" || p.kind === "emergency";
+export const isDriving = (p: Participant): p is Driving => p.kind !== "pedestrian";
+export const isUnsupported = (p: Participant): p is Unsupported => p.kind === "bus" || p.kind === "scooter";
 export const isPedestrian = (p: Participant): p is Pedestrian => p.kind === "pedestrian";
 export const vehicles = (scene: ConstructorScene): Vehicle[] => scene.participants.filter(isVehicle);
 export const pedestrians = (scene: ConstructorScene): Pedestrian[] => scene.participants.filter(isPedestrian);
@@ -98,7 +108,7 @@ export const hasSiren = (p: Participant): boolean => p.kind === "emergency" && p
 
 /** Name shown in reasons and messages: the vehicle's letter, or «Пешеход». */
 export function nameOf(p: Participant): L10n {
-  if (isVehicle(p)) return { ru: p.label, kz: p.label };
+  if (isDriving(p)) return { ru: p.label, kz: p.label };
   return { ru: "Пешеход", kz: "Жаяу жүргінші" };
 }
 
@@ -106,7 +116,7 @@ const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 /** The first free letter for a new vehicle. */
 export function nextLabel(scene: ConstructorScene): string {
-  const used = new Set(vehicles(scene).map((v) => v.label));
+  const used = new Set(scene.participants.filter(isDriving).map((v) => v.label));
   return LETTERS.find((l) => !used.has(l)) ?? `V${scene.participants.length + 1}`;
 }
 
@@ -132,6 +142,10 @@ export function canonical(scene: ConstructorScene): ConstructorScene {
   }
   const participants = scene.participants.map((p): Participant => {
     if (p.kind === "car") {
+      const { isMe, ...rest } = p;
+      return isMe ? { ...rest, isMe: true } : rest;
+    }
+    if (p.kind === "scooter") {
       const { isMe, ...rest } = p;
       return isMe ? { ...rest, isMe: true } : rest;
     }

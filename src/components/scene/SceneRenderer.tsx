@@ -1,9 +1,11 @@
 import { motion } from "framer-motion";
 import type { Scene, Side } from "../../types.ts";
 import { useT } from "../../i18n/useT.ts";
-import Car from "./Car.tsx";
 import Sign from "./Sign.tsx";
 import TrafficLight from "./TrafficLight.tsx";
+import Courtyard from "./elements/Courtyard.tsx";
+import Strip from "./elements/Strip.tsx";
+import { vehicleKind } from "./elements/registry.ts";
 import {
   C,
   CROSSWALK_DEPTH,
@@ -13,17 +15,16 @@ import {
   approachPoint,
   approaches,
   closedSide,
-  carPosition,
   carRoute,
   heading,
   laneOffset,
   laneStrip,
   laneWidth,
   lanesPerDir,
-  queueIndexes,
   roadFor,
   roadWidth,
   stopDistance,
+  waitingPoses,
   type Vec,
 } from "./geometry.ts";
 import type { Pose } from "./motion.ts";
@@ -70,7 +71,7 @@ export default function SceneRenderer({ scene, label, badges, routes = "hidden",
   const { t, pick } = useT();
   const player = scene.cars.find((c) => c.isPlayer);
   const sides = approaches(scene);
-  const queues = queueIndexes(scene.cars);
+  const waiting = waitingPoses(scene);
   const lightAt = (side: Side) => scene.light?.find((l) => l.at === side);
   const signsAt = (side: Side) => scene.signs.filter((s) => s.at === side);
   const crosswalkAt = (side: Side) => scene.crosswalks?.find((c) => c.at === side);
@@ -119,6 +120,10 @@ export default function SceneRenderer({ scene, label, badges, routes = "hidden",
           </g>
         );
       })}
+
+      {/* Strips along the road (BRT / bike lane / bike path / sidewalk), then courtyard driveways across them */}
+      {scene.strips?.map((strip, i) => <Strip key={`strip-${i}`} scene={scene} strip={strip} />)}
+      {scene.courtyards?.map((cy) => <Courtyard key={`yard-${cy.id}`} scene={scene} cy={cy} />)}
 
       {/* Crosswalks as white blocks */}
       {sides.map((side) => {
@@ -197,7 +202,7 @@ export default function SceneRenderer({ scene, label, badges, routes = "hidden",
       {routes !== "hidden" &&
         scene.cars.map((car) => {
           if (routeCars && !routeCars.includes(car.id)) return null;
-          const route = carRoute(scene, car, carPosition(scene, car, queues[car.id]));
+          const route = carRoute(scene, car, waiting[car.id].pos);
           const stroke = routes === "ok" ? COLORS.ok : routes === "alert" ? COLORS.bad : COLORS.ink;
           const faded = routes === "bad" && !car.isPlayer;
           return (
@@ -242,19 +247,22 @@ export default function SceneRenderer({ scene, label, badges, routes = "hidden",
       })}
 
       {/* Cars on top */}
-      {scene.cars.map((car) => (
-        <Car
-          key={car.id}
-          pos={poses?.[car.id]?.pos ?? carPosition(scene, car, queues[car.id])}
-          angle={poses?.[car.id]?.angle ?? angleOf(heading(car.from))}
-          label={car.label}
-          isPlayer={car.isPlayer}
-          tone={alertCars?.includes(car.id) ? "alert" : undefined}
-          badge={badges?.[car.id]}
-          ariaLabel={t("scenario.carLabel", { label: car.label })}
-          onClick={onCarClick ? () => onCarClick(car.id) : undefined}
-        />
-      ))}
+      {scene.cars.map((car) => {
+        const { Body, ariaKey } = vehicleKind(car.kind);
+        return (
+          <Body
+            key={car.id}
+            pos={poses?.[car.id]?.pos ?? waiting[car.id].pos}
+            angle={poses?.[car.id]?.angle ?? waiting[car.id].angle}
+            label={car.label}
+            isPlayer={car.isPlayer}
+            tone={alertCars?.includes(car.id) ? "alert" : undefined}
+            badge={badges?.[car.id]}
+            ariaLabel={t(ariaKey, { label: car.label })}
+            onClick={onCarClick ? () => onCarClick(car.id) : undefined}
+          />
+        );
+      })}
 
       {flash && (
         <motion.rect

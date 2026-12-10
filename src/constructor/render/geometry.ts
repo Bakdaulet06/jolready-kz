@@ -12,9 +12,10 @@ import {
   presentApproaches,
   type Approach,
   type ConstructorScene,
+  type Driving,
   type Pedestrian,
-  type Vehicle,
 } from "../model/scene.ts";
+import { VEHICLE_SIZE } from "../../components/scene/geometry.ts";
 
 export const W = 560;
 export const H = 440;
@@ -99,11 +100,16 @@ const hasCrosswalk = (g: CanvasGeometry, side: Approach) => !!g.scene.approaches
 export const stopLine = (g: CanvasGeometry, side: Approach) => (hasCrosswalk(g, side) ? CROSSWALK_FROM + CROSSWALK_DEPTH + 6 : 6);
 
 /** Centre of a waiting vehicle. */
-export function vehiclePosition(g: CanvasGeometry, v: Vehicle): Vec {
-  return sidePoint(g, v.from, stopLine(g, v.from) + 6 + CAR_L / 2, inLaneOffset(g, v.from, v.lane));
+export function vehiclePosition(g: CanvasGeometry, v: Driving): Vec {
+  return sidePoint(g, v.from, stopLine(g, v.from) + 6 + drivingLength(v) / 2, inLaneOffset(g, v.from, v.lane));
 }
 
-export const vehicleAngle = (v: Vehicle) => angleOf(heading(v.from));
+/** Bus and scooter use the shared bodies (components/scene/elements), scaled from lesson size to constructor size. */
+export const SHARED_BODY_SCALE = CAR_L / VEHICLE_SIZE.car.length;
+export const drivingLength = (v: Driving) =>
+  v.kind === "bus" || v.kind === "scooter" ? VEHICLE_SIZE[v.kind].length * SHARED_BODY_SCALE : CAR_L;
+
+export const vehicleAngle = (v: Driving) => angleOf(heading(v.from));
 
 /** Quadratic Bézier sampled into points (without the start point). */
 function bezier(a: Vec, c: Vec, b: Vec, n = 12): Vec[] {
@@ -119,7 +125,7 @@ function bezier(a: Vec, c: Vec, b: Vec, n = 12): Vec[] {
  * The vehicle's path as a polyline, starting at its waiting position. `runOut` = how far it goes past the
  * junction edge: short for the drawn manoeuvre arrow, long (off the picture) for animation.
  */
-export function vehiclePath(g: CanvasGeometry, v: Vehicle, runOut = 50): Vec[] {
+export function vehiclePath(g: CanvasGeometry, v: Driving, runOut = 50): Vec[] {
   const start = vehiclePosition(g, v);
   const across = inLaneOffset(g, v.from, v.lane);
   const entry = sidePoint(g, v.from, 0, across);

@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import type { ConstructorScene, Participant } from "../../model/scene.ts";
 import type { EditorAction } from "../editorState.ts";
 import PedestrianPanel from "./PedestrianPanel.tsx";
+import UnsupportedPanel from "./UnsupportedPanel.tsx";
 import VehiclePanel from "./VehiclePanel.tsx";
 
 export type PanelProps<P> = { scene: ConstructorScene; p: P; dispatch: (a: EditorAction) => void };
@@ -15,4 +16,6 @@ export const PANELS: { [K in Participant["kind"]]: ComponentType<PanelProps<Extr
   car: VehiclePanel,
   emergency: VehiclePanel,
   pedestrian: PedestrianPanel,
+  bus: UnsupportedPanel,
+  scooter: UnsupportedPanel,
 };

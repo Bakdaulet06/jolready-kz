@@ -54,6 +54,8 @@
     "yourOrder": "Өту реті",
     "yourCar": "Сіз — сары {label} көлігісіз.",
     "carLabel": "{label} көлігі",
+    "busLabel": "{label} автобусы",
+    "scooterLabel": "{label} самокаты",
     "crumb": "{t} ішінен {n}-жағдаят",
     "mapLabel": "Карта: {place}",
     "mapCaption": "{place}, Алматы",
@@ -441,6 +443,8 @@
       "car": "{label} көлігі",
       "me": "Менің көлігім {label}",
       "emergency": "Арнайы көлік {label}",
+      "bus": "{label} автобусы",
+      "scooter": "{label} самокаты",
       "pedestrian": "Жаяу жүргінші",
       "approach": "Кіреберіс: {side}",
       "add": "Көлік қосу: {side}"
@@ -612,5 +616,35 @@
       "retry": "Тағы бір рет",
       "animate": "Анимацияны көрсету"
     }
+  },
+  "almaty": {
+    "category": {
+      "maneuvers": "Дұрыс емес маневрлер",
+      "brtOneWay": "BRT және бір бағытты көшелер",
+      "scooters2026": "Самокаттар 2026",
+      "intersections": "Қиылыстар"
+    },
+    "action": {
+      "brake": "Тежеу",
+      "yield": "Жол беру",
+      "changeLane": "Қайта тұру",
+      "proceed": "Жалғастыру",
+      "stop": "Тоқтау",
+      "wait": "Күту"
+    },
+    "zone": {
+      "sidewalk": "Жаяу жүргіншілер жолы",
+      "bikePath": "Велосипед жолы",
+      "bikeLane": "Велосипед жолағы",
+      "roadRightEdge": "Жүру бөлігінің оң жақ шеті"
+    },
+    "cause": {
+      "maneuvers": "Маневрлер",
+      "oncoming": "Қарсы жолақ",
+      "pedestrians": "Жаяу жүргіншілер",
+      "scooters": "Самокаттар"
+    },
+    "demo": "ДЕМО-деректер",
+    "source": "Дереккөз: {name}, {date}"
   }
 }

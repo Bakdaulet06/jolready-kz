@@ -205,6 +205,10 @@ Rules so the real content drops in later with **no code changes**:
 - **Commands:** `npm run dev` · `build` (tsc -b + vite) · `test` (vitest) · `lint` · `validate`.
 - **Environment:** Windows + PowerShell. Tailwind is **v4** (`@tailwindcss/vite`): load `tailwind.config.js` with `@config` in `src/index.css` (no PostCSS config). React Router 7, framer-motion 15. Smoke-test with `npx.cmd vite --port 5179 --strictPort`. Edge is installed for headless screenshots.
 - **Scene conventions:** `cross` = NS × EW road; `T` = EW through road + a stem to the S; `straight` = one road, no junction. `roads[].lanes` = total lanes in both directions. `at` on signs, lights and crosswalks = the approach from that side. `cars[].lane`: 1 = leftmost lane in the car's own direction. `lanes[]` for `lane` scenarios are listed left to right (`l1` = leftmost). Scene SVG is 400×400, drawn from data by `SceneRenderer`.
+  `cars[].kind`: car (default) / bus / scooter — registered once in `components/scene/elements/registry.ts` (+ size in `VEHICLE_SIZE`); the constructor reuses the same bodies.
+  `strips[]`: `brtLane` / `bikeLane` mark an existing lane of traffic from `at` (default the rightmost); `bikePath` / `sidewalk` lie beside the road on that driver's right.
+  `courtyards[]`: driveway on the right of traffic from `at`, `along` px from the junction edge (negative = past the centre on a straight road); a car with `courtyard` starts there.
+  A scooter with `place` rides on that strip instead of a lane.
 - **Retries:** only the first attempt per player session counts toward readiness; later attempts are stored with `retry: true`. A retry still marks the step done.
 - **Mini-map:** react-leaflet, lazy-loaded, zoom 17, static (no drag or zoom). The pin is a CircleMarker, so Leaflet's broken default icon is never used. The OSM attribution must always show. Import `leaflet/dist/leaflet.css`.
 - **i18n:** `t("key")` for UI strings, `pick(l10n)` for content. A missing key renders the key itself. `<html lang>` is `kk` for Kazakh.
@@ -433,8 +437,8 @@ type ScooterZoneTask = { id: string; zones: { id: 'sidewalk'|'bikePath'|'bikeLan
 Same storage module; new keys under `almaty`: `{ profile, sessions[], assessments: { pre?, post? }, sus? }`. Reset clears them too.
 
 ### Build order (Almaty)
-- [ ] Types + sample data (6 sourced city/hotspot entries incl. 2 real hotspots, 20 scenarios split A/B, 5 scooter tasks) + validate script covers them
-- [ ] Registry: scooter, bus/BRT lane, bike lane/path/sidewalk strips, courtyard exit
+- [x] Types + sample data (6 sourced city/hotspot entries incl. 2 real hotspots, 20 scenarios split A/B, 5 scooter tasks) + validate script covers them
+- [x] Registry: scooter, bus/BRT lane, bike lane/path/sidewalk strips, courtyard exit
 - [ ] Trainer: start → timed situation → result (outcome animation) → summary
 - [ ] Evaluation: profile → pre → (training) → post → results → SUS → export
 - [ ] Team report with JSON import + aggregate charts

@@ -25,6 +25,7 @@ export const trafficLight: Rule = {
   blocked(scene, p: Participant) {
     if (!hasLights(scene) || hasSiren(p)) return null;
     if (isVehicle(p)) return signalFor(scene, p) === "stop" ? WAIT_TEXTS.vehicleRed(nameOf(p)) : null;
+    if (p.kind !== "pedestrian") return null; // bus / scooter never reach the solver (unsupported)
     const c = controlAt(scene, p.crosswalk);
     return c.kind === "light" && c.state !== "red" ? WAIT_TEXTS.pedestrianRed() : null;
   },

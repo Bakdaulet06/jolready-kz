@@ -41,16 +41,38 @@ export type LightState = "red" | "yellow" | "green";
 export type SceneLight = { at: Side; state: LightState };
 
 export type Turn = "straight" | "left" | "right";
+
+/** Vehicle kinds drawn in scenes. Each is registered once in components/scene/elements/registry.ts. */
+export type VehicleKind = "car" | "bus" | "scooter";
+
 export type SceneCar = {
   id: string;
   from: Side;
   turn: Turn;
   lane?: number;
+  /** Default "car". */
+  kind?: VehicleKind;
+  /** Scooters only: rides on this strip beside the road (on the right of `from`) instead of in a lane. */
+  place?: "bikePath" | "sidewalk";
+  /** Starts in this courtyard exit (id from `Scene.courtyards`) and joins the road: right = same way as traffic from `from`, left = across to the far side. */
+  courtyard?: string;
   /** Optional: the design draws every car white and the player's car yellow. */
   color?: string;
   isPlayer?: boolean;
   label: string;
 };
+
+export type StripKind = "brtLane" | "bikeLane" | "bikePath" | "sidewalk";
+
+/**
+ * A strip along the road for traffic coming from `at`.
+ * - brtLane / bikeLane mark an existing lane of that direction (`lane`, default = the rightmost one).
+ * - bikePath / sidewalk are drawn beside the roadway, on the driver's right.
+ */
+export type SceneStrip = { kind: StripKind; at: Side; lane?: number };
+
+/** Driveway from a courtyard, on the right side of the road for traffic from `at`, `along` px out from the junction edge. */
+export type SceneCourtyard = { id: string; at: Side; along: number };
 
 export type SceneLane = { id: string; label: L10n };
 
@@ -68,6 +90,8 @@ export type Scene = {
   /** Selectable lanes for "lane" scenarios, left to right. */
   lanes?: SceneLane[];
   crosswalks?: SceneCrosswalk[];
+  strips?: SceneStrip[];
+  courtyards?: SceneCourtyard[];
 };
 
 // ---------- Scenarios (template «Ситуация») ----------
@@ -313,6 +337,95 @@ export type Reference = {
   fines: RefFine[];
   terms: RefTerm[];
   dtp: RefDtp[];
+};
+
+// ---------- Almaty section ----------
+
+export type AlmatyCategory = "maneuvers" | "brtOneWay" | "scooters2026" | "intersections";
+
+/** Where a number comes from. REQUIRED on every statistic shown in the UI (Facts rule). */
+export type Source = { name: L10n; date: string /* "2026" or "2026-08-25" */; url?: string };
+
+/** Home screen card. */
+export type CityStat = ContentFlags & { id: string; value: string; label: L10n; source: Source };
+
+/** Map filter ids for causes (design: Манёвры / Встречная / Пешеходы / Самокаты). */
+export type CauseTag = "maneuvers" | "oncoming" | "pedestrians" | "scooters";
+
+export type Hotspot = ContentFlags & {
+  id: string;
+  name: L10n;
+  lat: number;
+  lng: number;
+  district?: L10n;
+  stats: { accidents: number; deaths: number; injured: number; period: L10n; source: Source };
+  /** `share` only if the source gives it. */
+  causes: { label: L10n; share?: number; tag?: CauseTag }[];
+  typicalSituation: L10n;
+  /** «Тренировать эту зону»: ids in almaty/scenarios.json. */
+  scenarioIds: string[];
+  /** true until replaced with sourced data: the UI shows «ДЕМО-данные». */
+  demo?: boolean;
+};
+
+export type Action = "brake" | "yield" | "changeLane" | "proceed" | "stop" | "wait";
+export type OutcomeAnimation = "collision" | "nearMiss" | "safe";
+
+export type AlmatyScenario = ContentFlags & {
+  id: string;
+  category: AlmatyCategory;
+  hotspotId?: string;
+  place?: L10n;
+  scene: Scene;
+  prompt: L10n;
+  /** Line under the prompt (design: «Полоса BRT справа, автобус догоняет сзади»). */
+  context?: L10n;
+  /** 7–10 s. */
+  timerSec: number;
+  /** Buttons shown (usually 4). */
+  actions: Action[];
+  /** Small text under each action button (design: «Пропустить автобус»). */
+  actionHints?: Partial<Record<Action, L10n>>;
+  correct: Action;
+  outcomes: Partial<Record<Action, { animation?: OutcomeAnimation; text: L10n }>>;
+  /** Target lane of the player for the "changeLane" animation. Required when "changeLane" is offered. */
+  changeLaneTo?: number;
+  explanation: L10n;
+  ruleId: string;
+  fineId?: string;
+  /** «Чем обычно заканчивается». */
+  consequence: L10n;
+  /** Assessment forms; omit for training-only. */
+  set?: "A" | "B";
+};
+
+export type ScooterZoneId = "sidewalk" | "bikePath" | "bikeLane" | "roadRightEdge";
+
+export type ScooterZoneTask = ContentFlags & {
+  id: string;
+  /** Short description of the street: which zones exist. */
+  prompt?: L10n;
+  zones: { id: ScooterZoneId; allowed: boolean; note: L10n }[];
+  explanation: L10n;
+  source: Source;
+};
+
+/** Rule card on «Самокаты 2026». `icon` = Material Symbols name. */
+export type ScooterRule = ContentFlags & {
+  id: string;
+  icon: string;
+  title: L10n;
+  text: L10n;
+  chips?: { text: L10n; highlight?: boolean }[];
+  source: Source;
+};
+
+export type AlmatyContent = {
+  cityStats: CityStat[];
+  hotspots: Hotspot[];
+  scenarios: AlmatyScenario[];
+  scooterTasks: ScooterZoneTask[];
+  scooterRules: ScooterRule[];
 };
 
 // ---------- Progress ----------

@@ -3,6 +3,7 @@
 import {
   closedSide,
   controlAt,
+  isDriving,
   isVehicle,
   lanesAt,
   nextLabel,
@@ -97,7 +98,7 @@ function laneFor(scene: ConstructorScene, side: Approach, maneuver: Maneuver, cu
 export function updateVehicle(scene: ConstructorScene, id: string, patch: VehiclePatch): ConstructorScene {
   const v = scene.participants.find((p): p is Vehicle => p.id === id && isVehicle(p));
   if (!v) return scene;
-  if (patch.label !== undefined && scene.participants.some((p) => p.id !== id && isVehicle(p) && p.label === patch.label)) return scene;
+  if (patch.label !== undefined && scene.participants.some((p) => p.id !== id && isDriving(p) && p.label === patch.label)) return scene;
 
   let next: Vehicle = { ...v };
   if (patch.label !== undefined) next.label = patch.label;
@@ -196,7 +197,7 @@ export function setLanes(scene: ConstructorScene, side: Approach, lanes: number)
   const n = Math.max(1, Math.min(MAX_LANES, Math.round(lanes)));
   if (lanesAt(scene.layout, side) === n) return scene;
   const layout = { ...scene.layout, lanes: { ...scene.layout.lanes, [side]: n } };
-  const participants = scene.participants.map((p) => (isVehicle(p) && p.from === side && p.lane > n ? { ...p, lane: n } : p));
+  const participants = scene.participants.map((p) => (isDriving(p) && p.from === side && p.lane > n ? { ...p, lane: n } : p));
   return { ...scene, layout, participants };
 }
 
@@ -208,7 +209,7 @@ function dropClosedSide(scene: ConstructorScene): ConstructorScene {
   if (!closed) return scene;
   const approaches = { ...scene.approaches };
   delete approaches[closed];
-  const participants = scene.participants.filter((p) => (isVehicle(p) ? p.from !== closed : p.crosswalk !== closed));
+  const participants = scene.participants.filter((p) => (isDriving(p) ? p.from !== closed : p.crosswalk !== closed));
   return { ...scene, approaches, participants };
 }
 
