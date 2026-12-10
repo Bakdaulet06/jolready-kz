@@ -414,6 +414,8 @@ export type ScooterZoneTask = ContentFlags & {
 export type ScooterRule = ContentFlags & {
   id: string;
   icon: string;
+  /** Icon box colour: "forbidden" = red (a ban), "allowed" = accent; omitted = neutral. */
+  tone?: "forbidden" | "allowed";
   title: L10n;
   text: L10n;
   chips?: { text: L10n; highlight?: boolean }[];

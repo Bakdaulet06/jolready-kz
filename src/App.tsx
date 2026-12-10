@@ -14,6 +14,8 @@ import BuilderQuiz from "./pages/BuilderQuiz.tsx";
 import AlmatyHome from "./pages/AlmatyHome.tsx";
 import AlmatyMap from "./pages/AlmatyMap.tsx";
 import AlmatyPlace from "./pages/AlmatyPlace.tsx";
+import AlmatyScooters from "./pages/AlmatyScooters.tsx";
+import AlmatyScooterTask from "./pages/AlmatyScooterTask.tsx";
 import AlmatyTrainer from "./pages/AlmatyTrainer.tsx";
 import AlmatyTrainRun from "./pages/AlmatyTrainRun.tsx";
 import AlmatyTrainSummary from "./pages/AlmatyTrainSummary.tsx";
@@ -56,6 +58,8 @@ export default function App() {
         <Route path="almaty" element={<AlmatyHome />} />
         <Route path="almaty/map" element={<AlmatyMap />} />
         <Route path="almaty/map/:placeId" element={<AlmatyPlace />} />
+        <Route path="almaty/scooters" element={<AlmatyScooters />} />
+        <Route path="almaty/scooters/task" element={<AlmatyScooterTask />} />
         <Route path="almaty/train" element={<AlmatyTrainer />} />
         <Route path="almaty/train/run" element={<AlmatyTrainRun />} />
         <Route path="almaty/train/summary" element={<AlmatyTrainSummary />} />

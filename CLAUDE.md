@@ -223,6 +223,9 @@ Rules so the real content drops in later with **no code changes**:
 - **Hotspot map:** react-leaflet like the mini-map (lazy, OSM attribution), CircleMarkers sized by area
   (`markerRadius`), the number on each marker. Every number on the map/place screens shows its `Source`; causes
   without `share` are listed, never given percentages. The place card's still scene is a training situation (never set B).
+- **Scooters:** rule cards and zone tasks are data (`scooterRules.json` with optional `tone`, `scooterTasks.json`).
+  A task is right only when exactly the allowed zones are picked; each answer is a readiness attempt for
+  `almaty:scooters2026` (weight 1). The scooter situations themselves are the trainer's `scooters2026` category.
 - **Evaluation:** tests show no result screen between situations (they measure, the trainer teaches). Pre = set A,
   post = set B, both shuffled, timer forced on; stored in `almaty.assessments.pre|post` (one each). The post-test
   unlocks after a finished training session started after the pre-test. SUS items are data (`almaty/sus.json`,
@@ -456,5 +459,5 @@ Same storage module; new keys under `almaty`: `{ profile, sessions[], assessment
 - [x] Evaluation: profile → pre → (training) → post → results → SUS → export
 - [x] Team report with JSON import + aggregate charts
 - [x] Section home, hotspot map + place card («Тренировать эту зону»)
-- [ ] Scooters: rules overview + "Где можно ехать?" task + scooter scenarios
+- [x] Scooters: rules overview + "Где можно ехать?" task + scooter scenarios
 - [ ] Mobile layout (situation + result 2×2 buttons, map bottom sheet, before/after)

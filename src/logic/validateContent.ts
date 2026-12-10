@@ -88,7 +88,7 @@ const SPECS = {
   outcome: { animation: "string?", text: "l10n" },
   scooterTask: { id: "string", prompt: "l10n?", zones: "array", explanation: "l10n", source: "object" },
   zone: { id: "string", allowed: "boolean", note: "l10n" },
-  scooterRule: { id: "string", icon: "string", title: "l10n", text: "l10n", chips: "array?", source: "object" },
+  scooterRule: { id: "string", icon: "string", tone: "string?", title: "l10n", text: "l10n", chips: "array?", source: "object" },
   chip: { text: "l10n", highlight: "boolean?" },
   susItem: { id: "string", text: "l10n" },
   sign: {
@@ -137,6 +137,7 @@ const ENUMS = {
   set: ["A", "B"],
   zone: ["sidewalk", "bikePath", "bikeLane", "roadRightEdge"],
   causeTag: ["maneuvers", "oncoming", "pedestrians", "scooters"],
+  ruleTone: ["forbidden", "allowed"],
 };
 
 const STEP_TYPES: string[] = ["theory", "truefalse", "mcq", "signMatch", "spotViolator", "fine", "scenario", "finalRound"] satisfies Step["type"][];
@@ -615,6 +616,7 @@ export function validateContent(bundle: ContentBundle): Issue[] {
     rulesList.forEach((x) => {
       const at = `almaty/scooterRules.json › ${String(x.id)}`;
       fields(x, SPECS.scooterRule, at);
+      oneOf(x.tone, ENUMS.ruleTone, at, "tone");
       source(x.source, at);
       (Array.isArray(x.chips) ? x.chips : []).forEach((c, i) => fields(c, SPECS.chip, `${at} › chip ${i + 1}`));
     });

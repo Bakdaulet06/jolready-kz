@@ -2,6 +2,7 @@
   {
     "id": "scooter-rule-no-sidewalks",
     "icon": "block",
+    "tone": "forbidden",
     "title": {
       "ru": "Тротуары — нельзя",
       "kz": "Жаяу жүргіншілер жолы — болмайды"
@@ -21,6 +22,7 @@
   {
     "id": "scooter-rule-bike-or-edge",
     "icon": "pedal_bike",
+    "tone": "allowed",
     "title": {
       "ru": "Велодорожка или правый край",
       "kz": "Велосипед жолы не оң жақ шеті"
