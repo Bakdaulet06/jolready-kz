@@ -11,6 +11,9 @@ import Situations from "./pages/Situations.tsx";
 import Builder from "./pages/Builder.tsx";
 import BuilderSolve from "./pages/BuilderSolve.tsx";
 import BuilderQuiz from "./pages/BuilderQuiz.tsx";
+import AlmatyTrainer from "./pages/AlmatyTrainer.tsx";
+import AlmatyTrainRun from "./pages/AlmatyTrainRun.tsx";
+import AlmatyTrainSummary from "./pages/AlmatyTrainSummary.tsx";
 import RefHome from "./pages/RefHome.tsx";
 import RefSigns from "./pages/RefSigns.tsx";
 import RefSign from "./pages/RefSign.tsx";
@@ -41,6 +44,12 @@ export default function App() {
         <Route path="builder" element={<Builder />} />
         <Route path="builder/solve" element={<BuilderSolve />} />
         <Route path="builder/quiz" element={<BuilderQuiz />} />
+
+        {/* Section home comes with build item 6; until then /almaty opens the trainer. */}
+        <Route path="almaty" element={<Navigate to="/almaty/train" replace />} />
+        <Route path="almaty/train" element={<AlmatyTrainer />} />
+        <Route path="almaty/train/run" element={<AlmatyTrainRun />} />
+        <Route path="almaty/train/summary" element={<AlmatyTrainSummary />} />
 
         <Route path="ref" element={<RefHome />} />
         <Route path="ref/signs" element={<RefSigns />} />

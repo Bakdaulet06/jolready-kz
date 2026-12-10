@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ProgressContext, type ProgressValue } from "./ProgressContext.ts";
 import { loadState, resetProgress, saveState, seedDemoProgress } from "./logic/storage.ts";
+import { answerAttempt, withAnswer, withFinished, withSessionStarted } from "./logic/trainer.ts";
 import { course } from "./data/index.ts";
 import type { StoredState } from "./types.ts";
 
@@ -38,6 +39,15 @@ export default function ProgressProvider({ children }: { children: ReactNode }) 
       },
       clearSteps: (stepIds) =>
         setState((s) => ({ ...s, steps: Object.fromEntries(Object.entries(s.steps).filter(([id]) => !stepIds.includes(id))) })),
+      almaty: state.almaty,
+      startSession: (session) => setState((s) => ({ ...s, almaty: withSessionStarted(s.almaty, session, Date.now()) })),
+      answerSession: (answer) =>
+        setState((s) => {
+          const almaty = withAnswer(s.almaty, answer);
+          if (almaty === s.almaty) return s;
+          return { ...s, almaty, attempts: [...s.attempts, answerAttempt(answer)] };
+        }),
+      finishSession: (id) => setState((s) => ({ ...s, almaty: withFinished(s.almaty, Date.now(), id) })),
       reset: () => setState(resetProgress),
       seedDemo: () => setState((s) => seedDemoProgress(s, course)),
     }),

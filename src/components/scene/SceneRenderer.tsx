@@ -17,10 +17,11 @@ import {
   closedSide,
   carRoute,
   heading,
-  laneOffset,
   laneStrip,
   laneWidth,
   lanesPerDir,
+  pedestrianId,
+  pedestrianSpot,
   roadFor,
   roadWidth,
   stopDistance,
@@ -237,7 +238,7 @@ export default function SceneRenderer({ scene, label, badges, routes = "hidden",
       {/* Pedestrians on crosswalks, in front of lane 1 */}
       {sides.map((side) => {
         if (!crosswalkAt(side)?.pedestrian) return null;
-        const p = approachPoint(scene, side, CROSSWALK_GAP + CROSSWALK_DEPTH / 2, laneOffset(roadFor(scene, side), 1));
+        const p = poses?.[pedestrianId(side)]?.pos ?? pedestrianSpot(scene, side);
         return (
           <g key={`ped-${side}`} transform={`translate(${p.x} ${p.y}) rotate(${angleOf(heading(side)) + 90})`} aria-hidden>
             <ellipse rx={10} ry={6} fill={COLORS.ink} />

@@ -25,7 +25,7 @@ export default function Home() {
   const { steps, attempts } = useProgress();
   const ids = course.modules.map((m) => m.id);
   const readiness = overallReadiness(moduleScores(attempts, ids), ids);
-  const tone = readinessTone(readiness, attempts.some((a) => !a.retry));
+  const tone = readinessTone(readiness, attempts.some((a) => !a.retry && ids.includes(a.moduleId)));
   const current = currentStep(course, steps);
   const situationsCount = situationList(course, scenarios).items.length;
 

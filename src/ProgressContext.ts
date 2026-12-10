@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { Attempt, Lang, StepProgress } from "./types.ts";
+import type { AlmatyAnswer, AlmatyProgress, Attempt, Lang, StepProgress, TrainerSession } from "./types.ts";
 
 export type AnswerInput = {
   stepId: string;
@@ -21,6 +21,14 @@ export type ProgressValue = {
   answerStep: (answer: AnswerInput) => void;
   /** Forgets these steps (retry a module test, "Повторить ошибки"); attempts stay for readiness. */
   clearSteps: (stepIds: string[]) => void;
+  /** Almaty section progress (trainer sessions). */
+  almaty: AlmatyProgress;
+  /** Starts a training session; an unfinished earlier one is closed. */
+  startSession: (session: TrainerSession) => void;
+  /** Records an answer in the current session and feeds readiness (category "modules"). */
+  answerSession: (answer: AlmatyAnswer) => void;
+  /** Closes the open session, or only session `id` (summary). */
+  finishSession: (id?: string) => void;
   reset: () => void;
   /** Replaces progress with the demo-script starting point (see seedDemoProgress). */
   seedDemo: () => void;

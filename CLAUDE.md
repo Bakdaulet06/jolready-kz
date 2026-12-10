@@ -214,6 +214,12 @@ Rules so the real content drops in later with **no code changes**:
 - **i18n:** `t("key")` for UI strings, `pick(l10n)` for content. A missing key renders the key itself. `<html lang>` is `kk` for Kazakh.
 - **Storage:** every read and write is in try/catch; bad data falls back to an empty state.
 - **Reduced motion:** with `prefers-reduced-motion`, the scene result shows at once (no driving, flash or shake).
+- **Almaty trainer:** training never uses set B (the post-test stays unseen). Answers are also stored as readiness
+  attempts with `moduleId: "almaty:<category>"` (weight 2); course readiness ignores them. Sessions live in
+  `almaty.sessions` (last 50); the summary page closes the session it shows. Outcome animations come from
+  `planOutcome` (`scene/motion.ts`): the scenario's `outcomes[action].animation` decides safe / collision / nearMiss,
+  the planner finds where the player meets someone. No animation given → a wrong action only flashes red.
+  `/almaty` redirects to `/almaty/train` until the section home exists.
 
 ---
 
@@ -439,7 +445,7 @@ Same storage module; new keys under `almaty`: `{ profile, sessions[], assessment
 ### Build order (Almaty)
 - [x] Types + sample data (6 sourced city/hotspot entries incl. 2 real hotspots, 20 scenarios split A/B, 5 scooter tasks) + validate script covers them
 - [x] Registry: scooter, bus/BRT lane, bike lane/path/sidewalk strips, courtyard exit
-- [ ] Trainer: start → timed situation → result (outcome animation) → summary
+- [x] Trainer: start → timed situation → result (outcome animation) → summary
 - [ ] Evaluation: profile → pre → (training) → post → results → SUS → export
 - [ ] Team report with JSON import + aggregate charts
 - [ ] Section home, hotspot map + place card («Тренировать эту зону»)

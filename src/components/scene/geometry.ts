@@ -97,6 +97,58 @@ export function approachPoint(scene: Scene, side: Side, along: number, across: n
   return add(add(CENTER, mul(d, -(junctionEdge(scene, side) + along))), mul(rightOf(d), across));
 }
 
+/** Inverse of approachPoint: `along` / `across` of a picture point, seen from traffic arriving from `side`. */
+export function approachCoords(scene: Scene, side: Side, p: Vec): { along: number; across: number } {
+  const d = heading(side);
+  const rel = sub(p, CENTER);
+  return { along: -dot(rel, d) - junctionEdge(scene, side), across: dot(rel, rightOf(d)) };
+}
+
+/** `along` of the middle of the zebra on the approach from a side. */
+export const CROSSWALK_MID = CROSSWALK_GAP + CROSSWALK_DEPTH / 2;
+
+/** Key of the pedestrian on the crosswalk at `side` in animation poses. */
+export const pedestrianId = (side: Side) => `ped:${side}`;
+
+/** Where the pedestrian on the crosswalk at `side` stands: in front of lane 1. */
+export const pedestrianSpot = (scene: Scene, side: Side): Vec =>
+  approachPoint(scene, side, CROSSWALK_MID, laneOffset(roadFor(scene, side), 1));
+
+/**
+ * Change into lane `lane` (scooters: off their strip into that lane), then carry on along the car's route.
+ * On a straight road the move takes 70 px; at a junction it is done by the stop line.
+ */
+export function laneChangeRoute(scene: Scene, car: SceneCar, start: Vec, lane: number, runOut: number): Vec[] {
+  const moved: SceneCar = { ...car, lane, place: undefined, courtyard: undefined };
+  const { along } = approachCoords(scene, car.from, start);
+  const midAlong = scene.layout === "straight" ? along - 70 : Math.min(along, carLength(car) / 2);
+  const mid = approachPoint(scene, car.from, midAlong, carAcross(scene, moved));
+  return [start, mid, ...carRoute(scene, moved, mid, runOut).points];
+}
+
+/**
+ * Overtaking the vehicle ahead: out into lane 1 of the oncoming direction, then straight on.
+ * Straight roads only (overtaking in a junction is not drawn).
+ */
+export function overtakeRoute(scene: Scene, car: SceneCar, start: Vec, runOut: number): Vec[] {
+  const road = roadFor(scene, car.from);
+  const { along } = approachCoords(scene, car.from, start);
+  const out = approachPoint(scene, car.from, along - 50, -laneOffset(road, 1));
+  const end = approachPoint(scene, car.from, -SIZE / 2 - runOut, -laneOffset(road, 1));
+  return [start, out, end];
+}
+
+/** The vehicle waiting right ahead of `car` in its own lane (same stream), if any. */
+export function vehicleAhead(scene: Scene, car: SceneCar): SceneCar | undefined {
+  const poses = waitingPoses(scene);
+  const mine = approachCoords(scene, car.from, poses[car.id].pos).along;
+  return scene.cars
+    .filter((c) => c.id !== car.id && streamOf(c) === streamOf(car) && (c.lane ?? 1) === (car.lane ?? 1) && !c.place && !c.courtyard)
+    .map((c) => ({ c, along: approachCoords(scene, car.from, poses[c.id].pos).along }))
+    .filter((x) => x.along < mine)
+    .sort((a, b) => b.along - a.along)[0]?.c;
+}
+
 /** Where cars wait, measured from the junction edge (behind the crosswalk if there is one). */
 export function stopDistance(scene: Scene, side: Side): number {
   return hasCrosswalk(scene, side) ? CROSSWALK_GAP * 2 + CROSSWALK_DEPTH : 4;

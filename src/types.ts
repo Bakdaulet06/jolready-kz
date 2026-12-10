@@ -449,8 +449,42 @@ export type Attempt = {
   retry?: boolean;
 };
 
+/** One answer in the Almaty trainer. `action: null` = the timer ran out (recorded as wrong, `timedOut: true`). */
+export type AlmatyAnswer = {
+  scenarioId: string;
+  category: AlmatyCategory;
+  action: Action | null;
+  correct: boolean;
+  /** ms from the scene being shown to the button press (or to the timeout). */
+  reactionMs: number;
+  timedOut: boolean;
+  ts: number;
+};
+
+/** Which situations a training session draws from (trainer start screen). */
+export type TrainerSet =
+  | { kind: "all" }
+  | { kind: "zone"; hotspotId: string }
+  | { kind: "weak" }
+  | { kind: "category"; category: AlmatyCategory }
+  | { kind: "mistakes"; fromSession: string };
+
+export type TrainerSession = {
+  id: string;
+  set: TrainerSet;
+  scenarioIds: string[];
+  timer: boolean;
+  answers: AlmatyAnswer[];
+  startedAt: number;
+  finishedAt?: number;
+};
+
+/** Almaty section progress. Item 4 adds profile / assessments / sus here. */
+export type AlmatyProgress = { sessions: TrainerSession[] };
+
 export type StoredState = {
   lang: Lang;
   steps: Record<string, StepProgress>;
   attempts: Attempt[];
+  almaty: AlmatyProgress;
 };
