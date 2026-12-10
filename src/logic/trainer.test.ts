@@ -155,9 +155,9 @@ describe("answers", () => {
 describe("currentSession", () => {
   const s: TrainerSession = { id: "a", set: { kind: "all" }, scenarioIds: [], timer: false, answers: [], startedAt: 1 };
   it("is the latest unfinished session", () => {
-    expect(currentSession({ sessions: [] })).toBeUndefined();
-    expect(currentSession({ sessions: [s] })).toBe(s);
-    expect(currentSession({ sessions: [s, { ...s, id: "b", finishedAt: 2 }] })).toBeUndefined();
+    expect(currentSession({ assessments: {}, sessions:[] })).toBeUndefined();
+    expect(currentSession({ assessments: {}, sessions:[s] })).toBe(s);
+    expect(currentSession({ assessments: {}, sessions:[s, { ...s, id: "b", finishedAt: 2 }] })).toBeUndefined();
   });
 });
 
@@ -166,7 +166,7 @@ describe("session state", () => {
   const a = answer("alm-a1-blocked-lane", true, 1000);
 
   it("start closes an unfinished session; answers go to the current one until it is full; finish closes it", () => {
-    let st = withSessionStarted({ sessions: [] }, s, 1);
+    let st = withSessionStarted({ assessments: {}, sessions:[] }, s, 1);
     st = withSessionStarted(st, { ...s, id: "b" }, 5);
     expect(st.sessions.map((x) => [x.id, x.finishedAt])).toEqual([["a", 5], ["b", undefined]]);
     st = withAnswer(st, a);
@@ -178,7 +178,7 @@ describe("session state", () => {
   });
 
   it("finish by id closes only that session", () => {
-    let st = withSessionStarted({ sessions: [{ ...s, finishedAt: 2 }] }, { ...s, id: "b" }, 3);
+    let st = withSessionStarted({ assessments: {}, sessions:[{ ...s, finishedAt: 2 }] }, { ...s, id: "b" }, 3);
     st = withFinished(st, 9, "a");
     expect(st.sessions.map((x) => x.finishedAt)).toEqual([2, undefined]);
     st = withFinished(st, 9, "b");
@@ -186,7 +186,7 @@ describe("session state", () => {
   });
 
   it("keeps at most MAX_SESSIONS", () => {
-    let st = { sessions: [] as TrainerSession[] };
+    let st = { assessments: {}, sessions:[] as TrainerSession[] };
     for (let i = 0; i < MAX_SESSIONS + 3; i++) st = withSessionStarted(st, { ...s, id: `s${i}` }, i);
     expect(st.sessions).toHaveLength(MAX_SESSIONS);
     expect(st.sessions[MAX_SESSIONS - 1].id).toBe(`s${MAX_SESSIONS + 2}`);

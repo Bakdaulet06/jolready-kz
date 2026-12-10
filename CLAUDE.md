@@ -220,6 +220,10 @@ Rules so the real content drops in later with **no code changes**:
   `planOutcome` (`scene/motion.ts`): the scenario's `outcomes[action].animation` decides safe / collision / nearMiss,
   the planner finds where the player meets someone. No animation given → a wrong action only flashes red.
   `/almaty` redirects to `/almaty/train` until the section home exists.
+- **Evaluation:** tests show no result screen between situations (they measure, the trainer teaches). Pre = set A,
+  post = set B, both shuffled, timer forced on; stored in `almaty.assessments.pre|post` (one each). The post-test
+  unlocks after a finished training session started after the pre-test. SUS items are data (`almaty/sus.json`,
+  standard 10, validated). A new participant on the same device: export, then «Сбросить прогресс».
 
 ---
 
@@ -446,7 +450,7 @@ Same storage module; new keys under `almaty`: `{ profile, sessions[], assessment
 - [x] Types + sample data (6 sourced city/hotspot entries incl. 2 real hotspots, 20 scenarios split A/B, 5 scooter tasks) + validate script covers them
 - [x] Registry: scooter, bus/BRT lane, bike lane/path/sidewalk strips, courtyard exit
 - [x] Trainer: start → timed situation → result (outcome animation) → summary
-- [ ] Evaluation: profile → pre → (training) → post → results → SUS → export
+- [x] Evaluation: profile → pre → (training) → post → results → SUS → export
 - [ ] Team report with JSON import + aggregate charts
 - [ ] Section home, hotspot map + place card («Тренировать эту зону»)
 - [ ] Scooters: rules overview + "Где можно ехать?" task + scooter scenarios

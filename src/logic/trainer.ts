@@ -81,6 +81,9 @@ export function setScenarios(input: Omit<BuildInput, "count" | "timer" | "now">)
       if (!anyTried) return shuffle(pool);
       return weakCategories(attempts).flatMap((c) => shuffle(pool.filter((s) => s.category === c), c));
     }
+    case "assessment":
+      // Evaluation forms: pre-test = set A, post-test = set B (the training pool never has B).
+      return shuffle(scenarios.filter((s) => s.set === (set.phase === "pre" ? "A" : "B")));
     case "mistakes": {
       // The wrong ones of that session, in the order they came up.
       const from = sessions.find((s) => s.id === set.fromSession);
@@ -90,10 +93,11 @@ export function setScenarios(input: Omit<BuildInput, "count" | "timer" | "now">)
   }
 }
 
-/** A new session; `count` is cut to what the set has (mistakes: all of them). */
+/** A new session; `count` is cut to what the set has (mistakes and assessments: all of them). */
 export function buildSession(input: BuildInput): TrainerSession {
   const list = setScenarios(input);
-  const take = input.set.kind === "mistakes" ? list.length : Math.min(input.count, list.length);
+  const whole = input.set.kind === "mistakes" || input.set.kind === "assessment";
+  const take = whole ? list.length : Math.min(input.count, list.length);
   return {
     id: input.id,
     set: input.set,

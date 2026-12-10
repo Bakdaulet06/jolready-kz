@@ -6,6 +6,7 @@ import hotspots from "./almaty/hotspots.json";
 import almatyScenarios from "./almaty/scenarios.json";
 import scooterTasks from "./almaty/scooterTasks.json";
 import scooterRules from "./almaty/scooterRules.json";
+import sus from "./almaty/sus.json";
 import courseRaw from "./course.json";
 import scenariosRaw from "./scenarios.json";
 import signs from "./ref/signs.json";
@@ -24,6 +25,6 @@ export const scenarioById = (id: string) => scenarios.find((s) => s.id === id);
 export const fineById = (id: string | undefined) => (id ? reference.fines.find((f) => f.id === id) : undefined);
 
 /** Almaty section content (src/data/almaty/*.json). */
-export const almaty = { cityStats, hotspots, scenarios: almatyScenarios, scooterTasks, scooterRules } as AlmatyContent;
+export const almaty = { cityStats, hotspots, scenarios: almatyScenarios, scooterTasks, scooterRules, sus } as AlmatyContent;
 export const almatyScenarioById = (id: string) => almaty.scenarios.find((s) => s.id === id);
 export const hotspotById = (id: string | undefined) => (id ? almaty.hotspots.find((h) => h.id === id) : undefined);

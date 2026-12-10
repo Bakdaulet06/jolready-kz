@@ -37,6 +37,7 @@ const issues = validateContent({
     scenarios: read("almaty/scenarios.json"),
     scooterTasks: read("almaty/scooterTasks.json"),
     scooterRules: read("almaty/scooterRules.json"),
+    sus: read("almaty/sus.json"),
   },
   signImages: existsSync(signsDir) ? readdirSync(signsDir) : [],
 });

@@ -14,6 +14,10 @@ import BuilderQuiz from "./pages/BuilderQuiz.tsx";
 import AlmatyTrainer from "./pages/AlmatyTrainer.tsx";
 import AlmatyTrainRun from "./pages/AlmatyTrainRun.tsx";
 import AlmatyTrainSummary from "./pages/AlmatyTrainSummary.tsx";
+import AlmatyAssess from "./pages/AlmatyAssess.tsx";
+import AlmatyAssessRun from "./pages/AlmatyAssessRun.tsx";
+import AlmatyAssessResults from "./pages/AlmatyAssessResults.tsx";
+import AlmatyAssessSurvey from "./pages/AlmatyAssessSurvey.tsx";
 import RefHome from "./pages/RefHome.tsx";
 import RefSigns from "./pages/RefSigns.tsx";
 import RefSign from "./pages/RefSign.tsx";
@@ -50,6 +54,11 @@ export default function App() {
         <Route path="almaty/train" element={<AlmatyTrainer />} />
         <Route path="almaty/train/run" element={<AlmatyTrainRun />} />
         <Route path="almaty/train/summary" element={<AlmatyTrainSummary />} />
+        <Route path="almaty/assess" element={<AlmatyAssess />} />
+        <Route path="almaty/assess/pre" element={<AlmatyAssessRun phase="pre" key="pre" />} />
+        <Route path="almaty/assess/post" element={<AlmatyAssessRun phase="post" key="post" />} />
+        <Route path="almaty/assess/results" element={<AlmatyAssessResults />} />
+        <Route path="almaty/assess/survey" element={<AlmatyAssessSurvey />} />
 
         <Route path="ref" element={<RefHome />} />
         <Route path="ref/signs" element={<RefSigns />} />

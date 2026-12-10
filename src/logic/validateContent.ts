@@ -90,6 +90,7 @@ const SPECS = {
   zone: { id: "string", allowed: "boolean", note: "l10n" },
   scooterRule: { id: "string", icon: "string", title: "l10n", text: "l10n", chips: "array?", source: "object" },
   chip: { text: "l10n", highlight: "boolean?" },
+  susItem: { id: "string", text: "l10n" },
   sign: {
     id: "string", number: "string", name: "l10n", group: "string", image: "string?", meaning: "l10n", howTo: "l10n[]",
     exceptions: "l10n?", rule: "string", relatedRule: "string?", fineId: "string?", confuseWith: "string[]", practice: "string?",
@@ -142,6 +143,8 @@ const STEP_TYPES: string[] = ["theory", "truefalse", "mcq", "signMatch", "spotVi
 
 /** Assessment forms: scenarios per set (CLAUDE.md: pre-test = set A, post-test = set B, 10 each). */
 const SET_SIZE = 10;
+/** System Usability Scale: always 10 statements. */
+const SUS_ITEMS = 10;
 /** Rough box around Almaty, to catch swapped or mistyped coordinates. */
 const ALMATY_BOX = { lat: [43.1, 43.45], lng: [76.7, 77.2] } as const;
 
@@ -615,5 +618,10 @@ export function validateContent(bundle: ContentBundle): Issue[] {
       source(x.source, at);
       (Array.isArray(x.chips) ? x.chips : []).forEach((c, i) => fields(c, SPECS.chip, `${at} › chip ${i + 1}`));
     });
+
+    // SUS: exactly the 10 standard items, in order (the score formula depends on the position).
+    const susItems = listOf("sus");
+    susItems.forEach((x) => fields(x, SPECS.susItem, `almaty/sus.json › ${String(x.id)}`));
+    if (susItems.length !== SUS_ITEMS) error("almaty/sus.json", `the survey needs exactly ${SUS_ITEMS} items (has ${susItems.length})`);
   }
 }

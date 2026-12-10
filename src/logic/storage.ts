@@ -4,12 +4,15 @@ import type {
   AlmatyAnswer,
   AlmatyCategory,
   AlmatyProgress,
+  AssessmentPhase,
   Attempt,
   Course,
   Lang,
+  Profile,
   Step,
   StepProgress,
   StoredState,
+  SusResult,
   TrainerSession,
   TrainerSet,
 } from "../types.ts";
@@ -25,13 +28,14 @@ export function emptyState(lang: Lang = "ru"): StoredState {
   return { lang, steps: {}, attempts: [], almaty: emptyAlmaty() };
 }
 
-export const emptyAlmaty = (): AlmatyProgress => ({ sessions: [] });
+export const emptyAlmaty = (): AlmatyProgress => ({ sessions: [], assessments: {} });
 
 /** Older training sessions are dropped beyond this many. */
 export const MAX_SESSIONS = 50;
 
 const CATEGORIES: AlmatyCategory[] = ["maneuvers", "brtOneWay", "scooters2026", "intersections"];
 const ACTIONS: Action[] = ["brake", "yield", "changeLane", "proceed", "stop", "wait"];
+const PHASES: AssessmentPhase[] = ["pre", "post"];
 
 function isAlmatyAnswer(v: unknown): v is AlmatyAnswer {
   const a = v as AlmatyAnswer;
@@ -60,6 +64,8 @@ function isTrainerSet(v: unknown): v is TrainerSet {
       return CATEGORIES.includes(s.category);
     case "mistakes":
       return typeof s.fromSession === "string";
+    case "assessment":
+      return PHASES.includes(s.phase);
     default:
       return false;
   }
@@ -82,12 +88,54 @@ function parseSession(v: unknown): TrainerSession | null {
   return { ...s, answers: s.answers.filter(isAlmatyAnswer) };
 }
 
+const PROFILE_VALUES = {
+  experience: ["none", "lt2", "gt2"],
+  age: ["18-24", "25-34", "35-49", "50+"],
+  mode: ["car", "scooter", "walk"],
+} as const;
+
+function parseProfile(v: unknown): Profile | undefined {
+  const p = v as Profile;
+  const ok =
+    !!p &&
+    typeof p.participantId === "string" &&
+    p.participantId.length > 0 &&
+    (PROFILE_VALUES.experience as readonly string[]).includes(p.experience) &&
+    (PROFILE_VALUES.age as readonly string[]).includes(p.age) &&
+    (PROFILE_VALUES.mode as readonly string[]).includes(p.mode) &&
+    typeof p.ts === "number";
+  return ok ? { participantId: p.participantId, experience: p.experience, age: p.age, mode: p.mode, ts: p.ts } : undefined;
+}
+
+function parseSus(v: unknown): SusResult | undefined {
+  const s = v as SusResult;
+  const ok =
+    !!s &&
+    Array.isArray(s.answers) &&
+    s.answers.length === 10 &&
+    s.answers.every((a) => Number.isInteger(a) && a >= 1 && a <= 5) &&
+    typeof s.score === "number" &&
+    typeof s.ts === "number" &&
+    (s.comment === undefined || typeof s.comment === "string");
+  return ok ? s : undefined;
+}
+
 function parseAlmaty(v: unknown): AlmatyProgress {
   const data = v as Partial<AlmatyProgress> | null | undefined;
   const sessions = Array.isArray(data?.sessions)
     ? data.sessions.map(parseSession).filter((s): s is TrainerSession => s !== null)
     : [];
-  return { sessions: sessions.slice(-MAX_SESSIONS) };
+  const assessments: AlmatyProgress["assessments"] = {};
+  for (const phase of PHASES) {
+    const s = parseSession(data?.assessments?.[phase]);
+    if (s && s.set.kind === "assessment" && s.set.phase === phase) assessments[phase] = s;
+  }
+  const result: AlmatyProgress = { sessions: sessions.slice(-MAX_SESSIONS), assessments };
+  const profile = parseProfile(data?.profile);
+  if (profile) result.profile = profile;
+  const sus = parseSus(data?.sus);
+  if (sus) result.sus = sus;
+  return result;
 }
 
 function isAttempt(v: unknown): v is Attempt {

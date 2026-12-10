@@ -420,12 +420,16 @@ export type ScooterRule = ContentFlags & {
   source: Source;
 };
 
+/** One statement of the System Usability Scale. The 10 items keep the standard order (odd = positive, even = negative). */
+export type SusItem = ContentFlags & { id: string; text: L10n };
+
 export type AlmatyContent = {
   cityStats: CityStat[];
   hotspots: Hotspot[];
   scenarios: AlmatyScenario[];
   scooterTasks: ScooterZoneTask[];
   scooterRules: ScooterRule[];
+  sus: SusItem[];
 };
 
 // ---------- Progress ----------
@@ -467,7 +471,23 @@ export type TrainerSet =
   | { kind: "zone"; hotspotId: string }
   | { kind: "weak" }
   | { kind: "category"; category: AlmatyCategory }
-  | { kind: "mistakes"; fromSession: string };
+  | { kind: "mistakes"; fromSession: string }
+  | { kind: "assessment"; phase: AssessmentPhase };
+
+/** Pre-test = set A, post-test = set B. */
+export type AssessmentPhase = "pre" | "post";
+
+/** Evaluation profile, asked once before the pre-test. Anonymous: `participantId` is a random UUID. */
+export type Profile = {
+  participantId: string;
+  experience: "none" | "lt2" | "gt2";
+  age: "18-24" | "25-34" | "35-49" | "50+";
+  mode: "car" | "scooter" | "walk";
+  ts: number;
+};
+
+/** The usability survey: 10 answers 1–5 in item order, and the computed 0–100 score. */
+export type SusResult = { answers: number[]; score: number; comment?: string; ts: number };
 
 export type TrainerSession = {
   id: string;
@@ -479,8 +499,13 @@ export type TrainerSession = {
   finishedAt?: number;
 };
 
-/** Almaty section progress. Item 4 adds profile / assessments / sus here. */
-export type AlmatyProgress = { sessions: TrainerSession[] };
+/** Almaty section progress: training sessions and the evaluation (profile, pre / post tests, survey). */
+export type AlmatyProgress = {
+  sessions: TrainerSession[];
+  profile?: Profile;
+  assessments: Partial<Record<AssessmentPhase, TrainerSession>>;
+  sus?: SusResult;
+};
 
 export type StoredState = {
   lang: Lang;

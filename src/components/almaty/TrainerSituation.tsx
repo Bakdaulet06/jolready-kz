@@ -17,6 +17,8 @@ type Props = {
   n: number;
   total: number;
   timer: boolean;
+  /** Small label before the counter (tests: «Базовый тест» / «Итоговый тест»). */
+  kicker?: string;
   /** `action: null` = the time ran out. `reactionMs` = from the scene being shown. */
   onDecide: (action: Action | null, reactionMs: number) => void;
 };
@@ -25,7 +27,7 @@ type Props = {
  * One timed situation (design tpl-almaty-situation). Mount with a fresh key per situation:
  * the clock starts when it mounts, i.e. when the scene is shown.
  */
-export default function TrainerSituation({ scenario, n, total, timer, onDecide }: Props) {
+export default function TrainerSituation({ scenario, n, total, timer, kicker, onDecide }: Props) {
   const { t, pick } = useT();
   const place = usePlaceName(scenario);
   const limitMs = scenario.timerSec * 1000;
@@ -67,6 +69,7 @@ export default function TrainerSituation({ scenario, n, total, timer, onDecide }
   return (
     <div className="flex flex-col gap-4">
       <header className="flex flex-wrap items-center gap-2.5 pb-3 border-b border-light-outline-variant">
+        {kicker && <span className="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">{kicker}</span>}
         <span className="px-2.5 py-1 rounded bg-warning-container border border-warning font-mono text-label-sm text-on-warning-container tabular-nums">
           {t("almaty.run.counter", { n, total })}
         </span>

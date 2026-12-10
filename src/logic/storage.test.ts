@@ -58,6 +58,25 @@ describe("parseState", () => {
     ]);
   });
 
+  it("keeps a valid profile, tests in their own slot and a complete survey; drops broken ones", () => {
+    const profile = { participantId: "p1", experience: "none", age: "25-34", mode: "walk", ts: 3 };
+    const pre = { ...session, id: "pre-p1", set: { kind: "assessment", phase: "pre" } };
+    const sus = { answers: Array(10).fill(4), score: 75, comment: "ok", ts: 8 };
+    const good = parseState(JSON.stringify({ almaty: { sessions: [], profile, assessments: { pre }, sus } })).almaty;
+    expect(good).toEqual({ sessions: [], profile, assessments: { pre }, sus });
+
+    const bad = parseState(
+      JSON.stringify({
+        almaty: {
+          profile: { ...profile, age: "12" },
+          assessments: { pre: { ...pre, set: { kind: "assessment", phase: "post" } }, post: { ...pre, set: { kind: "all" } } },
+          sus: { ...sus, answers: Array(9).fill(4) },
+        },
+      }),
+    ).almaty;
+    expect(bad).toEqual(emptyAlmaty());
+  });
+
   it("keeps only the latest sessions", () => {
     const many = Array.from({ length: MAX_SESSIONS + 5 }, (_, i) => ({ ...session, id: `s${i}` }));
     const sessions = parseState(JSON.stringify({ almaty: { sessions: many } })).almaty.sessions;
@@ -70,7 +89,7 @@ describe("load/save", () => {
   it("round-trips through localStorage under one key", () => {
     const storage = fakeStorage();
     vi.stubGlobal("localStorage", storage);
-    const state: StoredState = { lang: "kz", steps: { "2.2.5": step }, attempts: [attempt], almaty: { sessions: [session] } };
+    const state: StoredState = { lang: "kz", steps: { "2.2.5": step }, attempts: [attempt], almaty: { sessions: [session], assessments: {} } };
     saveState(state);
     expect(storage.getItem(STORAGE_KEY)).not.toBeNull();
     expect(loadState()).toEqual(state);
@@ -93,6 +112,6 @@ describe("load/save", () => {
 
 describe("resetProgress", () => {
   it("clears steps, attempts and the Almaty sessions but keeps the language", () => {
-    expect(resetProgress({ lang: "kz", steps: { "2.2.5": step }, attempts: [attempt], almaty: { sessions: [session] } })).toEqual(emptyState("kz"));
+    expect(resetProgress({ lang: "kz", steps: { "2.2.5": step }, attempts: [attempt], almaty: { sessions: [session], assessments: {} } })).toEqual(emptyState("kz"));
   });
 });
