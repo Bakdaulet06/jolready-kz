@@ -50,11 +50,11 @@ export default function AlmatyHome() {
         </section>
       )}
 
-      <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" aria-label={t("almaty.home.statsLabel")}>
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4" aria-label={t("almaty.home.statsLabel")}>
         {content.cityStats.map((s) => (
-          <div key={s.id} className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col justify-between gap-2">
-            <span className="font-mono text-mono-lg text-light-on-surface tabular-nums">{s.value}</span>
-            <span className="font-body text-body-md text-light-on-surface">{pick(s.label)}</span>
+          <div key={s.id} className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-3 md:p-4 flex flex-col justify-between gap-2">
+            <span className="font-mono text-title-lg md:text-mono-lg text-light-on-surface tabular-nums">{s.value}</span>
+            <span className="font-body text-body-sm md:text-body-md text-light-on-surface">{pick(s.label)}</span>
             <SourceNote source={s.source} className="pt-2 border-t border-light-outline-variant" />
           </div>
         ))}

@@ -21,14 +21,15 @@ export default function ActionButton({ action, title, hint, disabled, onClick }:
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="p-4 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-warning-container hover:border-warning text-left flex items-center gap-3 transition-colors duration-state-change disabled:opacity-60 disabled:hover:bg-light-surface-container-lowest disabled:hover:border-light-outline-variant"
+      className="p-3 md:p-4 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-warning-container hover:border-warning text-left flex items-center gap-2 md:gap-3 transition-colors duration-state-change disabled:opacity-60 disabled:hover:bg-light-surface-container-lowest disabled:hover:border-light-outline-variant"
     >
-      <span className="w-10 h-10 rounded bg-light-surface-container-low flex items-center justify-center shrink-0">
-        <Icon name={ACTION_ICON[action]} size={22} className="text-light-on-surface" />
+      {/* Phone (design tpl-almaty-mobile): compact 2×2 — small icon, label only. */}
+      <span className="w-8 h-8 md:w-10 md:h-10 rounded bg-light-surface-container-low flex items-center justify-center shrink-0">
+        <Icon name={ACTION_ICON[action]} size={20} className="text-light-on-surface" />
       </span>
       <span className="flex flex-col min-w-0">
-        <span className="font-headline text-title-md text-light-on-surface">{title}</span>
-        {hint && <span className="font-body text-body-sm text-light-on-surface-variant">{hint}</span>}
+        <span className="font-headline text-label-lg md:text-title-md text-light-on-surface">{title}</span>
+        {hint && <span className="hidden md:block font-body text-body-sm text-light-on-surface-variant">{hint}</span>}
       </span>
     </button>
   );

@@ -67,8 +67,8 @@ export default function TrainerSituation({ scenario, n, total, timer, kicker, on
     phase === "normal" ? t("almaty.run.timerLeft", { s: formatSeconds(remaining) }) : phase === "urgent" ? t("almaty.run.timerUrgent") : t("almaty.run.timerOut");
 
   return (
-    <div className="flex flex-col gap-4">
-      <header className="flex flex-wrap items-center gap-2.5 pb-3 border-b border-light-outline-variant">
+    <div className="flex flex-col gap-3 md:gap-4">
+      <header className="flex flex-wrap items-center gap-2 md:gap-2.5 pb-2 md:pb-3 border-b border-light-outline-variant">
         {kicker && <span className="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">{kicker}</span>}
         <span className="px-2.5 py-1 rounded bg-warning-container border border-warning font-mono text-label-sm text-on-warning-container tabular-nums">
           {t("almaty.run.counter", { n, total })}
@@ -86,17 +86,20 @@ export default function TrainerSituation({ scenario, n, total, timer, kicker, on
 
       {timer && (
         <section
-          className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-3 flex flex-col gap-2"
+          className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-2.5 md:p-3 flex flex-col gap-1.5 md:gap-2"
           aria-label={t("almaty.run.timerAria")}
         >
           <div className="flex items-center justify-between gap-3">
             <span className="font-label text-label-md text-light-on-surface flex items-center gap-1.5" aria-live={alert ? "assertive" : "off"}>
               <Icon name="timer" size={18} className={alert ? "text-light-error" : "text-warning"} />
-              <span>{timerText}</span>
+              {/* Phone: the clock alone while time is normal (design tpl-almaty-mobile); warnings always show. */}
+              <span className={alert ? "" : "max-md:sr-only"}>{timerText}</span>
             </span>
-            <span className="font-mono text-title-md text-light-on-surface tabular-nums">{t("almaty.run.clock", { s: formatClock(remaining) })}</span>
+            <span className={`font-mono text-title-md tabular-nums ${alert ? "text-light-error" : "text-light-on-surface"}`}>
+              {t("almaty.run.clock", { s: formatClock(remaining) })}
+            </span>
           </div>
-          <div className="w-full h-3 rounded-full bg-light-surface-container-high overflow-hidden">
+          <div className="w-full h-2.5 md:h-3 rounded-full bg-light-surface-container-high overflow-hidden">
             <div
               className={`h-full rounded-full ${alert ? "bg-light-error" : "bg-warning"}`}
               style={{ width: `${(remaining / limitMs) * 100}%` }}
@@ -105,22 +108,23 @@ export default function TrainerSituation({ scenario, n, total, timer, kicker, on
         </section>
       )}
 
-      <section className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="font-headline text-title-lg text-light-on-surface">
+      <section className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-3 md:p-4 flex flex-col gap-2 md:gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+          <h1 className="font-headline text-title-md md:text-title-lg text-light-on-surface">
             {pick(scenario.prompt)}
             <SampleBadge sample={scenario.sample} />
           </h1>
           {scenario.context && <span className="font-body text-body-sm text-light-on-surface-variant">{pick(scenario.context)}</span>}
         </div>
         <div className="w-full rounded border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
-          <div className="max-w-[460px] mx-auto">
+          {/* Phone: the square scene is capped by screen height so the action buttons stay in view. */}
+          <div className="max-w-[460px] max-md:max-w-[min(100%,34svh)] mx-auto">
             <SceneRenderer scene={scenario.scene} label={pick(scenario.prompt)} />
           </div>
         </div>
       </section>
 
-      <section aria-label={t("almaty.run.actionsLabel")} className={`grid grid-cols-2 gap-3 ${WIDE_COLS[scenario.actions.length] ?? "lg:grid-cols-4"}`}>
+      <section aria-label={t("almaty.run.actionsLabel")} className={`grid grid-cols-2 gap-2.5 md:gap-3 ${WIDE_COLS[scenario.actions.length] ?? "lg:grid-cols-4"}`}>
         {scenario.actions.map((action) => (
           <ActionButton
             key={action}

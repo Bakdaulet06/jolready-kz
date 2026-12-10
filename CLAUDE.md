@@ -226,6 +226,8 @@ Rules so the real content drops in later with **no code changes**:
 - **Scooters:** rule cards and zone tasks are data (`scooterRules.json` with optional `tone`, `scooterTasks.json`).
   A task is right only when exactly the allowed zones are picked; each answer is a readiness attempt for
   `almaty:scooters2026` (weight 1). The scooter situations themselves are the trainer's `scooters2026` category.
+- **Almaty on phones:** the timed situation must fit above the tab bar without scrolling (scene capped at 34svh,
+  2×2 actions without hints, clock-only timer line); the result's «К итогу / Дальше» row is sticky above the tabs.
 - **Evaluation:** tests show no result screen between situations (they measure, the trainer teaches). Pre = set A,
   post = set B, both shuffled, timer forced on; stored in `almaty.assessments.pre|post` (one each). The post-test
   unlocks after a finished training session started after the pre-test. SUS items are data (`almaty/sus.json`,
@@ -460,4 +462,4 @@ Same storage module; new keys under `almaty`: `{ profile, sessions[], assessment
 - [x] Team report with JSON import + aggregate charts
 - [x] Section home, hotspot map + place card («Тренировать эту зону»)
 - [x] Scooters: rules overview + "Где можно ехать?" task + scooter scenarios
-- [ ] Mobile layout (situation + result 2×2 buttons, map bottom sheet, before/after)
+- [x] Mobile layout (situation + result 2×2 buttons, map bottom sheet, before/after)

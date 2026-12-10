@@ -46,14 +46,15 @@ export default function AlmatyMap() {
       </header>
 
       <div className="flex flex-col lg:flex-row items-stretch lg:items-start gap-5">
-        <section className="flex-1 min-w-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-3 flex flex-col gap-2">
-          <Suspense fallback={<div className="h-[460px] rounded border border-light-outline-variant bg-light-surface-container-low" />}>
+        <section className="flex-1 min-w-0 w-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-3 flex flex-col gap-2">
+          <Suspense fallback={<div className="h-[300px] md:h-[460px] rounded border border-light-outline-variant bg-light-surface-container-low" />}>
             <HotspotMap hotspots={ranked} by={by} label={t("almaty.map.title")} nameOf={(h) => pick(h.name)} onOpen={open} />
           </Suspense>
           <span className="font-body text-body-sm text-light-on-surface-variant px-1">{t("almaty.map.hint")}</span>
         </section>
 
-        <aside className="w-full lg:w-[340px] shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+        {/* Phone: the list reads as a bottom sheet under the map (design tpl-almaty-mobile). */}
+        <aside className="w-full lg:w-[340px] shrink-0 rounded max-lg:rounded-t-lg max-lg:-mt-3 border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
           <div className="flex items-center justify-between gap-2 border-b border-light-outline-variant pb-2.5">
             <h2 className="font-headline text-title-md text-light-on-surface">{t("almaty.map.listTitle")}</h2>
             <div className="inline-flex rounded border border-light-outline-variant bg-light-surface-container-low p-0.5" role="group" aria-label={t("almaty.map.sortLabel")}>

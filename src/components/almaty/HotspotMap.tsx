@@ -24,7 +24,7 @@ type Props = {
 export default function HotspotMap({ hotspots, by, selectedId, label, nameOf, onOpen }: Props) {
   const largest = Math.max(0, ...hotspots.map((h) => h.stats[by]));
   return (
-    <div role="region" aria-label={label} className="h-[460px] rounded border border-light-outline-variant overflow-hidden isolate">
+    <div role="region" aria-label={label} className="h-[300px] md:h-[460px] rounded border border-light-outline-variant overflow-hidden isolate">
       <MapContainer center={CENTER} zoom={13} minZoom={11} maxZoom={17} className="h-full w-full" scrollWheelZoom={false} attributionControl={false}>
         <AttributionControl prefix='<a href="https://leafletjs.com">Leaflet</a>' />
         <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution={OSM_ATTRIBUTION} />

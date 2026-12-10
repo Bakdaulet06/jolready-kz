@@ -85,15 +85,15 @@ export default function TrainerResult({ scenario, answer, nextLabel, onNext, onS
   const sub = answer.timedOut ? t("almaty.result.timeoutText") : pick(outcome?.text);
 
   return (
-    <div className="flex flex-col gap-5">
-      <header className={`rounded border p-4 flex flex-wrap items-center gap-4 ${style.box}`} role="status">
+    <div className="flex flex-col gap-3 md:gap-5">
+      <header className={`rounded border p-3 md:p-4 flex flex-wrap items-center gap-4 ${style.box}`} role="status">
         <div className="flex items-center gap-3">
-          <span className={`w-11 h-11 rounded flex items-center justify-center shrink-0 ${style.iconBox}`}>
-            <Icon name={style.icon} size={24} />
+          <span className={`w-9 h-9 md:w-11 md:h-11 rounded flex items-center justify-center shrink-0 ${style.iconBox}`}>
+            <Icon name={style.icon} size={22} />
           </span>
           <div className="flex flex-col">
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className={`font-headline text-headline-md ${style.text}`}>
+              <h1 className={`font-headline text-title-lg md:text-headline-md ${style.text}`}>
                 {t(`almaty.result.${verdict === "ok" ? "ok" : verdict === "err" ? "wrong" : "timeout"}`)}
               </h1>
               <span className={`px-2 py-0.5 rounded bg-light-surface-container-lowest border font-mono text-label-sm tabular-nums ${style.chip}`}>
@@ -106,7 +106,7 @@ export default function TrainerResult({ scenario, answer, nextLabel, onNext, onS
       </header>
 
       <div className="grid grid-cols-12 gap-5 items-start">
-        <section className="col-span-12 lg:col-span-6 rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+        <section className="col-span-12 lg:col-span-6 rounded border border-light-outline-variant bg-light-surface-container-lowest p-3 md:p-4 flex flex-col gap-3 max-md:[&>div:last-child]:max-w-[min(100%,40svh)] max-md:[&>div:last-child]:mx-auto">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-headline text-title-md text-light-on-surface">{t("almaty.result.scheme")}</h2>
             {place && <span className="font-mono text-label-sm text-light-on-surface-variant">{place}</span>}
@@ -163,7 +163,8 @@ export default function TrainerResult({ scenario, answer, nextLabel, onNext, onS
               <p className="font-body text-body-sm text-light-on-surface">{pick(scenario.consequence)}</p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {/* Phone: the way on stays pinned above the tab bar (design tpl-almaty-mobile, «Дальше» at the bottom). */}
+            <div className="grid grid-cols-3 gap-2.5 max-md:sticky max-md:bottom-[calc(55px+max(6px,env(safe-area-inset-bottom)))] max-md:z-10 max-md:-mx-4 max-md:px-4 max-md:py-2 max-md:bg-light-surface-container-lowest max-md:border-t max-md:border-light-outline-variant">
               {nextLabel ? (
                 <>
                   <button
@@ -176,7 +177,7 @@ export default function TrainerResult({ scenario, answer, nextLabel, onNext, onS
                   <button
                     type="button"
                     onClick={onNext}
-                    className="sm:col-span-2 py-3 px-4 rounded bg-warning hover:opacity-95 text-on-warning font-label text-label-lg flex items-center justify-center gap-2 transition-opacity duration-state-change"
+                    className="col-span-2 py-3 px-3 md:px-4 rounded bg-warning hover:opacity-95 text-on-warning font-label text-label-md md:text-label-lg flex items-center justify-center gap-2 transition-opacity duration-state-change"
                   >
                     <span>{nextLabel}</span>
                     <Icon name="arrow_forward" />
@@ -186,7 +187,7 @@ export default function TrainerResult({ scenario, answer, nextLabel, onNext, onS
                 <button
                   type="button"
                   onClick={onSummary}
-                  className="sm:col-span-3 py-3 px-4 rounded bg-warning hover:opacity-95 text-on-warning font-label text-label-lg flex items-center justify-center gap-2 transition-opacity duration-state-change"
+                  className="col-span-3 py-3 px-4 rounded bg-warning hover:opacity-95 text-on-warning font-label text-label-lg flex items-center justify-center gap-2 transition-opacity duration-state-change"
                 >
                   <span>{t("almaty.result.toSummary")}</span>
                   <Icon name="arrow_forward" />
