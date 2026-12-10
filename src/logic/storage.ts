@@ -120,7 +120,8 @@ function parseSus(v: unknown): SusResult | undefined {
   return ok ? s : undefined;
 }
 
-function parseAlmaty(v: unknown): AlmatyProgress {
+/** Safe parse of Almaty progress (also used to read imported export files in the team report). */
+export function parseAlmaty(v: unknown): AlmatyProgress {
   const data = v as Partial<AlmatyProgress> | null | undefined;
   const sessions = Array.isArray(data?.sessions)
     ? data.sessions.map(parseSession).filter((s): s is TrainerSession => s !== null)

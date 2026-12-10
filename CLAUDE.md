@@ -451,7 +451,7 @@ Same storage module; new keys under `almaty`: `{ profile, sessions[], assessment
 - [x] Registry: scooter, bus/BRT lane, bike lane/path/sidewalk strips, courtyard exit
 - [x] Trainer: start → timed situation → result (outcome animation) → summary
 - [x] Evaluation: profile → pre → (training) → post → results → SUS → export
-- [ ] Team report with JSON import + aggregate charts
+- [x] Team report with JSON import + aggregate charts
 - [ ] Section home, hotspot map + place card («Тренировать эту зону»)
 - [ ] Scooters: rules overview + "Где можно ехать?" task + scooter scenarios
 - [ ] Mobile layout (situation + result 2×2 buttons, map bottom sheet, before/after)

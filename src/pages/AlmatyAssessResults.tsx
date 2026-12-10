@@ -4,18 +4,7 @@ import { compare, exportFileName, exportRecord, toCsv } from "../logic/evaluatio
 import { formatSeconds } from "../logic/trainer.ts";
 import Button from "../components/ui/Button.tsx";
 import Icon from "../components/ui/Icon.tsx";
-
-/** Saves text as a file through a temporary link (no dependency, works offline). */
-function download(name: string, text: string, type: string) {
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
+import { download } from "../components/almaty/download.ts";
 
 const CHIP = "px-2.5 py-0.5 rounded border font-mono text-label-md tabular-nums whitespace-nowrap";
 /** Change chip: better = green, worse = red, no change = neutral. */

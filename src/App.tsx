@@ -18,6 +18,7 @@ import AlmatyAssess from "./pages/AlmatyAssess.tsx";
 import AlmatyAssessRun from "./pages/AlmatyAssessRun.tsx";
 import AlmatyAssessResults from "./pages/AlmatyAssessResults.tsx";
 import AlmatyAssessSurvey from "./pages/AlmatyAssessSurvey.tsx";
+import AlmatyReport from "./pages/AlmatyReport.tsx";
 import RefHome from "./pages/RefHome.tsx";
 import RefSigns from "./pages/RefSigns.tsx";
 import RefSign from "./pages/RefSign.tsx";
@@ -59,6 +60,7 @@ export default function App() {
         <Route path="almaty/assess/post" element={<AlmatyAssessRun phase="post" key="post" />} />
         <Route path="almaty/assess/results" element={<AlmatyAssessResults />} />
         <Route path="almaty/assess/survey" element={<AlmatyAssessSurvey />} />
+        <Route path="almaty/report" element={<AlmatyReport />} />
 
         <Route path="ref" element={<RefHome />} />
         <Route path="ref/signs" element={<RefSigns />} />
