@@ -33,7 +33,11 @@ export default function AlmatyTrainer() {
   const fromMap = zones.find((h) => h.id === params.get("zone"));
   const zone = fromMap ?? zones[0];
 
-  const [set, setSet] = useState<TrainerSet>(fromMap ? { kind: "zone", hotspotId: fromMap.id } : { kind: "all" });
+  // A category from the section home's weak areas (?category=).
+  const fromHome = ALMATY_CATEGORIES.find((c) => c === params.get("category"));
+  const [set, setSet] = useState<TrainerSet>(
+    fromMap ? { kind: "zone", hotspotId: fromMap.id } : fromHome ? { kind: "category", category: fromHome } : { kind: "all" },
+  );
   const [count, setCount] = useState<number>(SESSION_SIZES[SESSION_SIZES.length - 1]);
   const [timer, setTimer] = useState(true);
 

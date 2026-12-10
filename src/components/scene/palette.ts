@@ -35,4 +35,13 @@ export const SCENE = {
   sidewalkStroke: "#CBD5E1",
 } as const;
 
+/** Hotspot markers on the city map (design tpl-almaty-map): the top place red, the rest accent. */
+export const HOTSPOT = {
+  top: "#B91C1C",
+  topHalo: "#FEE2E2",
+  other: "#B45309",
+  otherHalo: "#FEF3C7",
+  ring: "#FFFFFF",
+} as const;
+
 export const MONO = "JetBrains Mono, monospace";

@@ -11,6 +11,9 @@ import Situations from "./pages/Situations.tsx";
 import Builder from "./pages/Builder.tsx";
 import BuilderSolve from "./pages/BuilderSolve.tsx";
 import BuilderQuiz from "./pages/BuilderQuiz.tsx";
+import AlmatyHome from "./pages/AlmatyHome.tsx";
+import AlmatyMap from "./pages/AlmatyMap.tsx";
+import AlmatyPlace from "./pages/AlmatyPlace.tsx";
 import AlmatyTrainer from "./pages/AlmatyTrainer.tsx";
 import AlmatyTrainRun from "./pages/AlmatyTrainRun.tsx";
 import AlmatyTrainSummary from "./pages/AlmatyTrainSummary.tsx";
@@ -50,8 +53,9 @@ export default function App() {
         <Route path="builder/solve" element={<BuilderSolve />} />
         <Route path="builder/quiz" element={<BuilderQuiz />} />
 
-        {/* Section home comes with build item 6; until then /almaty opens the trainer. */}
-        <Route path="almaty" element={<Navigate to="/almaty/train" replace />} />
+        <Route path="almaty" element={<AlmatyHome />} />
+        <Route path="almaty/map" element={<AlmatyMap />} />
+        <Route path="almaty/map/:placeId" element={<AlmatyPlace />} />
         <Route path="almaty/train" element={<AlmatyTrainer />} />
         <Route path="almaty/train/run" element={<AlmatyTrainRun />} />
         <Route path="almaty/train/summary" element={<AlmatyTrainSummary />} />
