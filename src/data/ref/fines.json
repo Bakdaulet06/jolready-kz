@@ -113,5 +113,41 @@
     "penalty": { "ru": "Лишение прав на 1 год", "kz": "1 жылға құқықтан айыру" },
     "relatedRule": "rule-2.6",
     "sample": true
+  },
+  {
+    "id": "fine-596-4",
+    "violation": {
+      "ru": "Не уступил дорогу при перестроении",
+      "kz": "Қайта тұру кезінде жол бермеу"
+    },
+    "topic": "overtaking",
+    "article": "SAMPLE ст. 596, ч. 4",
+    "mrp": 5,
+    "relatedRule": "rule-8.4",
+    "sample": true
+  },
+  {
+    "id": "fine-597-2",
+    "violation": {
+      "ru": "Движение по полосе для маршрутных транспортных средств",
+      "kz": "Маршруттық көлік құралдарына арналған жолақпен жүру"
+    },
+    "topic": "overtaking",
+    "article": "SAMPLE ст. 597, ч. 2",
+    "mrp": 10,
+    "relatedRule": "rule-18.2",
+    "sample": true
+  },
+  {
+    "id": "fine-615-1",
+    "violation": {
+      "ru": "Езда на электросамокате по тротуару или пешеходной дорожке",
+      "kz": "Электросамокатпен жаяу жүргіншілер жолымен жүру"
+    },
+    "topic": "general",
+    "article": "SAMPLE ст. 615, ч. 1",
+    "mrp": 2,
+    "relatedRule": "rule-24.8",
+    "sample": true
   }
 ]

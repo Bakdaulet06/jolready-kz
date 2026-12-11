@@ -1,0 +1,9 @@
+{
+  "name": "Машины не пересекают переход — едут вместе с пешеходом",
+  "scene": { "version": 1, "layout": { "type": "cross", "rotation": 0, "lanes": {} }, "approaches": { "N": { "control": { "kind": "none" }, "crosswalk": true } }, "participants": [
+    { "id": "A", "kind": "car", "from": "W", "lane": 1, "maneuver": "right", "label": "A" },
+    { "id": "B", "kind": "car", "from": "E", "lane": 1, "maneuver": "straight", "label": "B" },
+    { "id": "P-N", "kind": "pedestrian", "crosswalk": "N", "direction": "cw" }
+  ] },
+  "expected": [["A", "B", "P-N"]]
+}

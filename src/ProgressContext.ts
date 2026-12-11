@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
-import type { Attempt, Lang, StepProgress } from "./types.ts";
+import type { AlmatyAnswer, AlmatyProgress, AssessmentPhase, Attempt, Lang, StepProgress, TrainerSession } from "./types.ts";
+import type { ProfileAnswers } from "./logic/evaluation.ts";
 
 export type AnswerInput = {
   stepId: string;
@@ -21,6 +22,20 @@ export type ProgressValue = {
   answerStep: (answer: AnswerInput) => void;
   /** Forgets these steps (retry a module test, "Повторить ошибки"); attempts stay for readiness. */
   clearSteps: (stepIds: string[]) => void;
+  /** Almaty section progress (trainer sessions). */
+  almaty: AlmatyProgress;
+  /** Starts a training session; an unfinished earlier one is closed. */
+  startSession: (session: TrainerSession) => void;
+  /** Records an answer in the current session and feeds readiness (category "modules"). */
+  answerSession: (answer: AlmatyAnswer) => void;
+  /** Closes the open session, or only session `id` (summary). */
+  finishSession: (id?: string) => void;
+  /** Starts (or keeps) a test; the pre-test also saves the profile. */
+  startAssessment: (phase: AssessmentPhase, profile?: ProfileAnswers) => void;
+  /** Records a test answer (also a readiness attempt); the last answer closes the test. */
+  answerAssessment: (phase: AssessmentPhase, answer: AlmatyAnswer) => void;
+  /** Saves the usability survey. */
+  saveSus: (answers: number[], comment: string) => void;
   reset: () => void;
   /** Replaces progress with the demo-script starting point (see seedDemoProgress). */
   seedDemo: () => void;

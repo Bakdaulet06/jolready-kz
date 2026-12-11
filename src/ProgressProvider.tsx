@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ProgressContext, type ProgressValue } from "./ProgressContext.ts";
 import { loadState, resetProgress, saveState, seedDemoProgress } from "./logic/storage.ts";
-import { course } from "./data/index.ts";
+import { answerAttempt, newSessionId, withAnswer, withFinished, withSessionStarted } from "./logic/trainer.ts";
+import { withAssessmentAnswer, withAssessmentStarted, withSus } from "./logic/evaluation.ts";
+import { almaty as almatyContent, course } from "./data/index.ts";
 import type { StoredState } from "./types.ts";
 
 /** `?demo=1` in the address loads the demo-script starting point (CLAUDE.md "seedDemoProgress"). */
@@ -38,6 +40,27 @@ export default function ProgressProvider({ children }: { children: ReactNode }) 
       },
       clearSteps: (stepIds) =>
         setState((s) => ({ ...s, steps: Object.fromEntries(Object.entries(s.steps).filter(([id]) => !stepIds.includes(id))) })),
+      almaty: state.almaty,
+      startSession: (session) => setState((s) => ({ ...s, almaty: withSessionStarted(s.almaty, session, Date.now()) })),
+      answerSession: (answer) =>
+        setState((s) => {
+          const almaty = withAnswer(s.almaty, answer);
+          if (almaty === s.almaty) return s;
+          return { ...s, almaty, attempts: [...s.attempts, answerAttempt(answer)] };
+        }),
+      finishSession: (id) => setState((s) => ({ ...s, almaty: withFinished(s.almaty, Date.now(), id) })),
+      startAssessment: (phase, profile) => {
+        const newId = newSessionId();
+        const now = Date.now();
+        setState((s) => ({ ...s, almaty: withAssessmentStarted(s.almaty, { phase, scenarios: almatyContent.scenarios, profile, newId, now }) }));
+      },
+      answerAssessment: (phase, answer) =>
+        setState((s) => {
+          const almaty = withAssessmentAnswer(s.almaty, phase, answer);
+          if (almaty === s.almaty) return s;
+          return { ...s, almaty, attempts: [...s.attempts, answerAttempt(answer)] };
+        }),
+      saveSus: (answers, comment) => setState((s) => ({ ...s, almaty: withSus(s.almaty, answers, comment, Date.now()) })),
       reset: () => setState(resetProgress),
       seedDemo: () => setState((s) => seedDemoProgress(s, course)),
     }),

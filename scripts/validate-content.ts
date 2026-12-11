@@ -31,6 +31,14 @@ const issues = validateContent({
     terms: read("ref/terms.json"),
     dtp: read("ref/dtp.json"),
   },
+  almaty: {
+    cityStats: read("almaty/cityStats.json"),
+    hotspots: read("almaty/hotspots.json"),
+    scenarios: read("almaty/scenarios.json"),
+    scooterTasks: read("almaty/scooterTasks.json"),
+    scooterRules: read("almaty/scooterRules.json"),
+    sus: read("almaty/sus.json"),
+  },
   signImages: existsSync(signsDir) ? readdirSync(signsDir) : [],
 });
 

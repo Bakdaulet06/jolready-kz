@@ -1,0 +1,9 @@
+{
+  "name": "Т-образный: главная E–W, уступает стебель",
+  "scene": { "version": 1, "layout": { "type": "T", "rotation": 0, "lanes": {} }, "approaches": { "E": { "control": { "kind": "sign", "sign": "main" } }, "W": { "control": { "kind": "sign", "sign": "main" } }, "S": { "control": { "kind": "sign", "sign": "yield" } } }, "participants": [
+    { "id": "A", "kind": "car", "from": "S", "lane": 1, "maneuver": "left", "label": "A" },
+    { "id": "B", "kind": "car", "from": "W", "lane": 1, "maneuver": "straight", "label": "B" },
+    { "id": "C", "kind": "car", "from": "E", "lane": 1, "maneuver": "left", "label": "C" }
+  ] },
+  "expected": [["B"], ["C"], ["A"]]
+}

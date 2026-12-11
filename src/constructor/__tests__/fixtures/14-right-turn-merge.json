@@ -1,0 +1,8 @@
+{
+  "name": "Поворот направо и прямо в одну сторону",
+  "scene": { "version": 1, "layout": { "type": "cross", "rotation": 0, "lanes": {} }, "approaches": {  }, "participants": [
+    { "id": "A", "kind": "car", "from": "S", "lane": 1, "maneuver": "right", "label": "A" },
+    { "id": "B", "kind": "car", "from": "W", "lane": 1, "maneuver": "straight", "label": "B" }
+  ] },
+  "expected": [["A"], ["B"]]
+}

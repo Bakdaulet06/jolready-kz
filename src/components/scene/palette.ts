@@ -19,6 +19,29 @@ export const SCENE = {
   lampOff: "#475569",
   green: "#16A34A",
   white: "#FFFFFF",
+  // Almaty elements (design tpl-almaty-situation / tpl-almaty-scooters-task).
+  /** Bus: teal body, dark-teal outline and text. */
+  bus: "#CCFBF1",
+  busStroke: "#006A61",
+  busText: "#134E4A",
+  /** BRT lane: darker than the road, solid yellow edge, yellow «A · BRT». */
+  brt: "#1E293B",
+  brtLine: "#FBBF24",
+  /** Bike lane / bike path: pale green with a green edge. */
+  bike: "#DCFCE7",
+  bikeStroke: "#15803D",
+  /** Sidewalk strip beside the road. */
+  sidewalk: "#E2E8F0",
+  sidewalkStroke: "#CBD5E1",
+} as const;
+
+/** Hotspot markers on the city map (design tpl-almaty-map): the top place red, the rest accent. */
+export const HOTSPOT = {
+  top: "#B91C1C",
+  topHalo: "#FEE2E2",
+  other: "#B45309",
+  otherHalo: "#FEF3C7",
+  ring: "#FFFFFF",
 } as const;
 
 export const MONO = "JetBrains Mono, monospace";

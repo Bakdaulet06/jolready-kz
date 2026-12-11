@@ -1,0 +1,10 @@
+{
+  "name": "Жёлтый — как красный",
+  "scene": { "version": 1, "layout": { "type": "cross", "rotation": 0, "lanes": {} }, "approaches": { "N": { "control": { "kind": "light", "state": "yellow" } }, "S": { "control": { "kind": "light", "state": "yellow" } }, "E": { "control": { "kind": "light", "state": "green" } }, "W": { "control": { "kind": "light", "state": "green" } } }, "participants": [
+    { "id": "A", "kind": "car", "from": "S", "lane": 1, "maneuver": "straight", "label": "A" },
+    { "id": "B", "kind": "car", "from": "E", "lane": 1, "maneuver": "straight", "label": "B" },
+    { "id": "C", "kind": "car", "from": "W", "lane": 1, "maneuver": "left", "label": "C" }
+  ] },
+  "expected": [["B"], ["C"]],
+  "waiting": ["A"]
+}

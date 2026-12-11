@@ -1,6 +1,6 @@
 // Content checks for `npm run validate` (scripts/validate-content.ts). Pure: takes the parsed JSON,
 // returns issues. Errors break the app (missing fields, dead links); warnings are template guidance.
-import type { Reference, Scenario, Scene, Step } from "../types.ts";
+import type { AlmatyContent, Reference, Scenario, Scene, Step } from "../types.ts";
 
 export type Issue = { level: "error" | "warning"; where: string; message: string };
 
@@ -8,6 +8,8 @@ export type ContentBundle = {
   course: unknown;
   scenarios: unknown;
   ref: Record<keyof Reference, unknown>;
+  /** src/data/almaty/*.json (optional: checked when present). */
+  almaty?: Record<keyof AlmatyContent, unknown>;
   /** File names in public/signs/, to check sign images (optional). */
   signImages?: string[];
 };
@@ -59,8 +61,36 @@ const SPECS = {
     id: "string", title: "l10n", prompt: "l10n", type: "string", real: "object?", scene: "object", answer: "object",
     explanation: "l10n", rule: "string", fineId: "string?", risk: "l10n",
   },
-  scene: { layout: "string", roads: "array", signs: "array", light: "array?", cars: "array", lanes: "array?", crosswalks: "array?" },
-  car: { id: "string", from: "string", turn: "string", lane: "number?", label: "string", isPlayer: "boolean?" },
+  scene: {
+    layout: "string", roads: "array", signs: "array", light: "array?", cars: "array", lanes: "array?", crosswalks: "array?",
+    strips: "array?", courtyards: "array?",
+  },
+  car: {
+    id: "string", from: "string", turn: "string", lane: "number?", label: "string", isPlayer: "boolean?",
+    kind: "string?", place: "string?", courtyard: "string?",
+  },
+  strip: { kind: "string", at: "string", lane: "number?" },
+  courtyard: { id: "string", at: "string", along: "number" },
+  // Almaty
+  source: { name: "l10n", date: "string", url: "string?" },
+  cityStat: { id: "string", value: "string", label: "l10n", source: "object" },
+  hotspot: {
+    id: "string", name: "l10n", lat: "number", lng: "number", district: "l10n?", stats: "object", causes: "array",
+    typicalSituation: "l10n", scenarioIds: "string[]", demo: "boolean?",
+  },
+  hotspotStats: { accidents: "number", deaths: "number", injured: "number", period: "l10n", source: "object" },
+  cause: { label: "l10n", share: "number?", tag: "string?" },
+  almatyScenario: {
+    id: "string", category: "string", hotspotId: "string?", place: "l10n?", scene: "object", prompt: "l10n", context: "l10n?",
+    timerSec: "number", actions: "string[]", actionHints: "object?", correct: "string", outcomes: "object", changeLaneTo: "number?",
+    explanation: "l10n", ruleId: "string", fineId: "string?", consequence: "l10n", set: "string?",
+  },
+  outcome: { animation: "string?", text: "l10n" },
+  scooterTask: { id: "string", prompt: "l10n?", zones: "array", explanation: "l10n", source: "object" },
+  zone: { id: "string", allowed: "boolean", note: "l10n" },
+  scooterRule: { id: "string", icon: "string", tone: "string?", title: "l10n", text: "l10n", chips: "array?", source: "object" },
+  chip: { text: "l10n", highlight: "boolean?" },
+  susItem: { id: "string", text: "l10n" },
   sign: {
     id: "string", number: "string", name: "l10n", group: "string", image: "string?", meaning: "l10n", howTo: "l10n[]",
     exceptions: "l10n?", rule: "string", relatedRule: "string?", fineId: "string?", confuseWith: "string[]", practice: "string?",
@@ -98,7 +128,33 @@ const ENUMS = {
   ruleTopic: ["intersections", "overtaking", "speed", "parking", "pedestrians", "railway", "general"],
   signKind: ["mainRoad", "giveWay", "stop", "noEntry"],
   light: ["red", "yellow", "green"],
+  vehicleKind: ["car", "bus", "scooter"],
+  place: ["bikePath", "sidewalk"],
+  stripKind: ["brtLane", "bikeLane", "bikePath", "sidewalk"],
+  almatyCategory: ["maneuvers", "brtOneWay", "scooters2026", "intersections"],
+  action: ["brake", "yield", "changeLane", "proceed", "stop", "wait"],
+  animation: ["collision", "nearMiss", "safe"],
+  set: ["A", "B"],
+  zone: ["sidewalk", "bikePath", "bikeLane", "roadRightEdge"],
+  causeTag: ["maneuvers", "oncoming", "pedestrians", "scooters"],
+  ruleTone: ["forbidden", "allowed"],
 };
+
+const STEP_TYPES: string[] = ["theory", "truefalse", "mcq", "signMatch", "spotViolator", "fine", "scenario", "finalRound"] satisfies Step["type"][];
+
+/** Assessment forms: scenarios per set (CLAUDE.md: pre-test = set A, post-test = set B, 10 each). */
+const SET_SIZE = 10;
+/** System Usability Scale: always 10 statements. */
+const SUS_ITEMS = 10;
+/** Rough box around Almaty, to catch swapped or mistyped coordinates. */
+const ALMATY_BOX = { lat: [43.1, 43.45], lng: [76.7, 77.2] } as const;
+
+/** Lanes per direction for traffic coming from `side` (scene roads count both directions). */
+function lanesFrom(scene: Obj, side: unknown): number {
+  const dir = side === "N" || side === "S" ? "NS" : "EW";
+  const road = (Array.isArray(scene.roads) ? scene.roads : []).find((r: Obj) => r?.dir === dir) as Obj | undefined;
+  return typeof road?.lanes === "number" ? Math.max(1, Math.floor(road.lanes / 2)) : 0;
+}
 
 const ID_PREFIX: Record<keyof Reference, string> = {
   signs: "sign-", markings: "mark-", signals: "signal-", rules: "rule-", fines: "fine-", terms: "term-", dtp: "dtp-",
@@ -216,6 +272,40 @@ export function validateContent(bundle: ContentBundle): Issue[] {
       oneOf(l?.state, ENUMS.light, where, "light state");
       oneOf(l?.at, ENUMS.side, where, "light at");
     });
+
+    // Strips, courtyards, vehicle kinds (Almaty elements; optional everywhere).
+    (Array.isArray(scene.strips) ? scene.strips : []).forEach((s: unknown, i: number) => {
+      if (!fields(s, SPECS.strip, `${where} › strip ${i + 1}`)) return;
+      oneOf(s.kind, ENUMS.stripKind, where, `strip ${i + 1} kind`);
+      oneOf(s.at, ENUMS.side, where, `strip ${i + 1} at`);
+      if (s.lane !== undefined) {
+        const n = lanesFrom(scene, s.at);
+        if (s.kind !== "brtLane" && s.kind !== "bikeLane") warn(where, `strip ${i + 1}: "lane" only applies to brtLane / bikeLane`);
+        else if (!Number.isInteger(s.lane) || (s.lane as number) < 1 || (s.lane as number) > n)
+          error(where, `strip ${i + 1}: lane ${String(s.lane)} does not exist (traffic from ${String(s.at)} has ${n} lane(s))`);
+      }
+    });
+    const yardIds = new Set<string>();
+    (Array.isArray(scene.courtyards) ? scene.courtyards : []).forEach((c: unknown, i: number) => {
+      if (!fields(c, SPECS.courtyard, `${where} › courtyard ${i + 1}`)) return;
+      oneOf(c.at, ENUMS.side, where, `courtyard ${String(c.id)} at`);
+      if (yardIds.has(c.id as string)) error(where, `duplicate courtyard id "${String(c.id)}"`);
+      yardIds.add(c.id as string);
+    });
+    cars.forEach((car: Obj) => {
+      if (!isObj(car)) return;
+      const id = String(car.id);
+      oneOf(car.kind, ENUMS.vehicleKind, where, `car ${id} kind`);
+      oneOf(car.place, ENUMS.place, where, `car ${id} place`);
+      if (car.place !== undefined && car.kind !== "scooter") error(where, `car ${id}: "place" is only for kind "scooter"`);
+      if (car.courtyard !== undefined && !yardIds.has(car.courtyard as string))
+        error(where, `car ${id}: courtyard "${String(car.courtyard)}" is not in scene.courtyards`);
+      if (car.lane !== undefined && car.place === undefined && car.courtyard === undefined) {
+        const n = lanesFrom(scene, car.from);
+        if (n > 0 && (!Number.isInteger(car.lane) || (car.lane as number) < 1 || (car.lane as number) > n))
+          error(where, `car ${id}: lane ${String(car.lane)} does not exist (traffic from ${String(car.from)} has ${n} lane(s))`);
+      }
+    });
     return true;
   };
 
@@ -226,7 +316,7 @@ export function validateContent(bundle: ContentBundle): Issue[] {
     if (stepIds.has(id)) error(at, "duplicate step id");
     stepIds.add(id);
     const type = step.type as Step["type"];
-    if (!(type in SPECS) || ["module", "lesson", "card", "pair"].includes(type)) return error(at, `unknown step type "${String(type)}"`);
+    if (!STEP_TYPES.includes(type)) return error(at, `unknown step type "${String(type)}"`);
     if (inRound && type !== "mcq" && type !== "truefalse") error(at, "final-round questions must be mcq or truefalse");
     fields(step, SPECS[type as keyof typeof SPECS] as Spec, at);
     linkFine(at, step.fineId);
@@ -393,10 +483,147 @@ export function validateContent(bundle: ContentBundle): Issue[] {
     linkFine(at, x.fineId);
   });
 
+  // ---------- Almaty ----------
+  if (bundle.almaty) checkAlmaty(bundle.almaty);
+
   // ---------- Texts everywhere ----------
   scanTexts(bundle.course, "course.json");
   scanTexts(bundle.scenarios, "scenarios.json");
   for (const key of Object.keys(ID_PREFIX) as (keyof Reference)[]) scanTexts(ref[key], `ref/${key}.json`);
+  if (bundle.almaty) for (const [key, list] of Object.entries(bundle.almaty)) scanTexts(list, `almaty/${key}.json`);
 
   return issues;
+
+  function checkAlmaty(data: Record<keyof AlmatyContent, unknown>) {
+    /** A list file: must be an array of objects with unique ids. */
+    const listOf = (key: keyof AlmatyContent): Obj[] => {
+      const file = `almaty/${key}.json`;
+      const list = data[key];
+      if (!Array.isArray(list)) {
+        error(file, "expected an array");
+        return [];
+      }
+      const seen = new Set<string>();
+      list.forEach((x, i) => {
+        const id = isObj(x) && typeof x.id === "string" ? x.id : `#${i}`;
+        if (seen.has(id)) error(`${file} › ${id}`, "duplicate id");
+        seen.add(id);
+      });
+      return list.filter(isObj);
+    };
+    // Facts rule: no number without a source and a date.
+    const source = (v: unknown, at: string) => {
+      if (v === undefined) return error(at, "missing source (every statistic needs { name, date })");
+      fields(v, SPECS.source as Spec, `${at} › source`);
+    };
+
+    const stats = listOf("cityStats");
+    const hotspots = listOf("hotspots");
+    const scenarios = listOf("scenarios");
+    const tasks = listOf("scooterTasks");
+    const rulesList = listOf("scooterRules");
+    const hotspotIds = new Set(hotspots.map((h) => h.id as string));
+    const scenarioIdsA = new Set(scenarios.map((s) => s.id as string));
+
+    stats.forEach((x) => {
+      const at = `almaty/cityStats.json › ${String(x.id)}`;
+      fields(x, SPECS.cityStat, at);
+      source(x.source, at);
+    });
+
+    hotspots.forEach((x) => {
+      const at = `almaty/hotspots.json › ${String(x.id)}`;
+      fields(x, SPECS.hotspot, at);
+      if (fields(x.stats, SPECS.hotspotStats, `${at} › stats`)) source(x.stats.source, `${at} › stats`);
+      if (x.demo === true) warn(at, "ДЕМО-данные — replace with sourced police data (shown with the «ДЕМО-данные» label)");
+      if (typeof x.lat === "number" && typeof x.lng === "number") {
+        const inBox = x.lat >= ALMATY_BOX.lat[0] && x.lat <= ALMATY_BOX.lat[1] && x.lng >= ALMATY_BOX.lng[0] && x.lng <= ALMATY_BOX.lng[1];
+        if (!inBox) error(at, `coordinates ${x.lat}, ${x.lng} are outside Almaty`);
+      }
+      (Array.isArray(x.causes) ? x.causes : []).forEach((c, i) => {
+        if (!fields(c, SPECS.cause, `${at} › cause ${i + 1}`)) return;
+        oneOf(c.tag, ENUMS.causeTag, at, `cause ${i + 1} tag`);
+        if (c.share !== undefined && (typeof c.share !== "number" || c.share < 0 || c.share > 100)) error(at, `cause ${i + 1}: share must be 0–100`);
+      });
+      linkAll(at, x.scenarioIds, scenarioIdsA, "almaty/scenarios.json", "scenarioIds");
+      if (Array.isArray(x.scenarioIds) && x.scenarioIds.length === 0) warn(at, "no scenarios for «Тренировать эту зону»");
+    });
+
+    const sets: Record<string, Record<string, number>> = { A: {}, B: {} };
+    scenarios.forEach((x) => {
+      const at = `almaty/scenarios.json › ${String(x.id)}`;
+      fields(x, SPECS.almatyScenario, at);
+      oneOf(x.category, ENUMS.almatyCategory, at, "category");
+      oneOf(x.set, ENUMS.set, at, "set");
+      linkRule(at, x.ruleId, "ruleId");
+      linkFine(at, x.fineId);
+      if (typeof x.hotspotId === "string" && !hotspotIds.has(x.hotspotId)) error(at, `hotspotId "${x.hotspotId}" not found in almaty/hotspots.json`);
+      if (typeof x.timerSec === "number" && (x.timerSec < 7 || x.timerSec > 10)) error(at, `timerSec ${x.timerSec} must be 7–10`);
+
+      const actions = Array.isArray(x.actions) ? (x.actions as string[]) : [];
+      actions.forEach((a) => oneOf(a, ENUMS.action, at, "action"));
+      if (new Set(actions).size !== actions.length) error(at, "actions must not repeat");
+      if (actions.length < 2 || actions.length > 4) warn(at, `show 2–4 actions (has ${actions.length})`);
+      if (typeof x.correct === "string" && !actions.includes(x.correct)) error(at, `correct "${x.correct}" is not one of the actions`);
+      for (const [key, label] of [["outcomes", "outcome"], ["actionHints", "hint"]] as const) {
+        if (!isObj(x[key])) continue;
+        for (const [a, v] of Object.entries(x[key] as Obj)) {
+          if (!actions.includes(a)) error(at, `${label} for "${a}", which is not one of the actions`);
+          if (key === "outcomes" && fields(v, SPECS.outcome, `${at} › outcome ${a}`)) oneOf(v.animation, ENUMS.animation, at, `outcome ${a} animation`);
+          if (key === "actionHints" && !isL10n(v)) error(at, `hint for "${a}" should be { ru, kz }`);
+        }
+      }
+      if (isObj(x.outcomes)) for (const a of actions) if (!(a in x.outcomes)) warn(at, `no outcome for action "${a}"`);
+
+      if (checkScene(x.scene, at)) {
+        const scene = x.scene as unknown as Scene;
+        const player = scene.cars.find((c) => c.isPlayer);
+        if (!player) error(at, "the scene needs a player (isPlayer: true)");
+        if (actions.includes("changeLane")) {
+          const n = player ? lanesFrom(x.scene as Obj, player.from) : 0;
+          if (x.changeLaneTo === undefined) error(at, 'changeLaneTo is required when "changeLane" is an action');
+          else if (!Number.isInteger(x.changeLaneTo) || (x.changeLaneTo as number) < 1 || (x.changeLaneTo as number) > n)
+            error(at, `changeLaneTo ${String(x.changeLaneTo)} is not a lane of the player's direction (1–${n})`);
+        }
+      }
+      if (x.set === "A" || x.set === "B") {
+        const counts = sets[x.set];
+        counts[x.category as string] = (counts[x.category as string] ?? 0) + 1;
+      }
+    });
+    // Pre / post forms: same size, same category balance.
+    const total = (s: Record<string, number>) => Object.values(s).reduce((a, b) => a + b, 0);
+    for (const set of ["A", "B"]) if (total(sets[set]) !== SET_SIZE) warn("almaty/scenarios.json", `set ${set} should have ${SET_SIZE} scenarios (has ${total(sets[set])})`);
+    const balance = (s: Record<string, number>) => ENUMS.almatyCategory.map((c) => `${c} ${s[c] ?? 0}`).join(", ");
+    if (balance(sets.A) !== balance(sets.B)) warn("almaty/scenarios.json", `sets A and B should have the same category balance (A: ${balance(sets.A)}; B: ${balance(sets.B)})`);
+
+    tasks.forEach((x) => {
+      const at = `almaty/scooterTasks.json › ${String(x.id)}`;
+      fields(x, SPECS.scooterTask, at);
+      source(x.source, at);
+      const zones = Array.isArray(x.zones) ? x.zones : [];
+      const seen = new Set<string>();
+      zones.forEach((z, i) => {
+        if (!fields(z, SPECS.zone, `${at} › zone ${i + 1}`)) return;
+        oneOf(z.id, ENUMS.zone, at, `zone ${i + 1} id`);
+        if (seen.has(z.id as string)) error(at, `zone "${String(z.id)}" appears twice`);
+        seen.add(z.id as string);
+      });
+      if (zones.length === 0) error(at, "no zones");
+      else if (!zones.some((z) => isObj(z) && z.allowed === true)) error(at, "at least one zone must be allowed");
+    });
+
+    rulesList.forEach((x) => {
+      const at = `almaty/scooterRules.json › ${String(x.id)}`;
+      fields(x, SPECS.scooterRule, at);
+      oneOf(x.tone, ENUMS.ruleTone, at, "tone");
+      source(x.source, at);
+      (Array.isArray(x.chips) ? x.chips : []).forEach((c, i) => fields(c, SPECS.chip, `${at} › chip ${i + 1}`));
+    });
+
+    // SUS: exactly the 10 standard items, in order (the score formula depends on the position).
+    const susItems = listOf("sus");
+    susItems.forEach((x) => fields(x, SPECS.susItem, `almaty/sus.json › ${String(x.id)}`));
+    if (susItems.length !== SUS_ITEMS) error("almaty/sus.json", `the survey needs exactly ${SUS_ITEMS} items (has ${susItems.length})`);
+  }
 }

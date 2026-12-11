@@ -1,0 +1,11 @@
+{
+  "name": "Стрелка налево уступает тем, кому зелёный",
+  "scene": { "version": 1, "layout": { "type": "cross", "rotation": 0, "lanes": {} }, "approaches": { "N": { "control": { "kind": "light", "state": "red" } }, "S": { "control": { "kind": "light", "state": "red", "arrow": "left" } }, "E": { "control": { "kind": "light", "state": "green" } }, "W": { "control": { "kind": "light", "state": "green" } } }, "participants": [
+    { "id": "A", "kind": "car", "from": "S", "lane": 1, "maneuver": "left", "label": "A" },
+    { "id": "B", "kind": "car", "from": "E", "lane": 1, "maneuver": "straight", "label": "B" },
+    { "id": "C", "kind": "car", "from": "W", "lane": 1, "maneuver": "straight", "label": "C" },
+    { "id": "D", "kind": "car", "from": "N", "lane": 1, "maneuver": "straight", "label": "D" }
+  ] },
+  "expected": [["B", "C"], ["A"]],
+  "waiting": ["D"]
+}

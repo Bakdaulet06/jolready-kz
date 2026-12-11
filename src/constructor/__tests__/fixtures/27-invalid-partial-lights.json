@@ -1,0 +1,8 @@
+{
+  "name": "Светофоры не на всех въездах",
+  "scene": { "version": 1, "layout": { "type": "cross", "rotation": 0, "lanes": {} }, "approaches": { "N": { "control": { "kind": "light", "state": "green" } }, "S": { "control": { "kind": "light", "state": "green" } } }, "participants": [
+    { "id": "A", "kind": "car", "from": "S", "lane": 1, "maneuver": "straight", "label": "A" },
+    { "id": "B", "kind": "car", "from": "E", "lane": 1, "maneuver": "straight", "label": "B" }
+  ] },
+  "expected": { "kind": "invalid" }
+}

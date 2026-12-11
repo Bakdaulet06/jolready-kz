@@ -1,5 +1,21 @@
 // localStorage persistence. Every read/write is guarded: bad or missing data falls back to an empty state.
-import type { Attempt, Course, Lang, Step, StepProgress, StoredState } from "../types.ts";
+import type {
+  Action,
+  AlmatyAnswer,
+  AlmatyCategory,
+  AlmatyProgress,
+  AssessmentPhase,
+  Attempt,
+  Course,
+  Lang,
+  Profile,
+  Step,
+  StepProgress,
+  StoredState,
+  SusResult,
+  TrainerSession,
+  TrainerSet,
+} from "../types.ts";
 import { stepWeight } from "./progress.ts";
 
 export const STORAGE_KEY = "jolready:v2";
@@ -9,7 +25,118 @@ export const V1_KEY = "jolready:v1";
 const LANGS: Lang[] = ["ru", "kz"];
 
 export function emptyState(lang: Lang = "ru"): StoredState {
-  return { lang, steps: {}, attempts: [] };
+  return { lang, steps: {}, attempts: [], almaty: emptyAlmaty() };
+}
+
+export const emptyAlmaty = (): AlmatyProgress => ({ sessions: [], assessments: {} });
+
+/** Older training sessions are dropped beyond this many. */
+export const MAX_SESSIONS = 50;
+
+const CATEGORIES: AlmatyCategory[] = ["maneuvers", "brtOneWay", "scooters2026", "intersections"];
+const ACTIONS: Action[] = ["brake", "yield", "changeLane", "proceed", "stop", "wait"];
+const PHASES: AssessmentPhase[] = ["pre", "post"];
+
+function isAlmatyAnswer(v: unknown): v is AlmatyAnswer {
+  const a = v as AlmatyAnswer;
+  return (
+    !!a &&
+    typeof a.scenarioId === "string" &&
+    CATEGORIES.includes(a.category) &&
+    (a.action === null || ACTIONS.includes(a.action)) &&
+    typeof a.correct === "boolean" &&
+    typeof a.reactionMs === "number" &&
+    typeof a.timedOut === "boolean" &&
+    typeof a.ts === "number"
+  );
+}
+
+function isTrainerSet(v: unknown): v is TrainerSet {
+  const s = v as TrainerSet;
+  if (!s || typeof s !== "object") return false;
+  switch (s.kind) {
+    case "all":
+    case "weak":
+      return true;
+    case "zone":
+      return typeof s.hotspotId === "string";
+    case "category":
+      return CATEGORIES.includes(s.category);
+    case "mistakes":
+      return typeof s.fromSession === "string";
+    case "assessment":
+      return PHASES.includes(s.phase);
+    default:
+      return false;
+  }
+}
+
+function parseSession(v: unknown): TrainerSession | null {
+  const s = v as TrainerSession;
+  if (
+    !s ||
+    typeof s.id !== "string" ||
+    !isTrainerSet(s.set) ||
+    !Array.isArray(s.scenarioIds) ||
+    !s.scenarioIds.every((id) => typeof id === "string") ||
+    typeof s.timer !== "boolean" ||
+    !Array.isArray(s.answers) ||
+    typeof s.startedAt !== "number" ||
+    (s.finishedAt !== undefined && typeof s.finishedAt !== "number")
+  )
+    return null;
+  return { ...s, answers: s.answers.filter(isAlmatyAnswer) };
+}
+
+const PROFILE_VALUES = {
+  experience: ["none", "lt2", "gt2"],
+  age: ["18-24", "25-34", "35-49", "50+"],
+  mode: ["car", "scooter", "walk"],
+} as const;
+
+function parseProfile(v: unknown): Profile | undefined {
+  const p = v as Profile;
+  const ok =
+    !!p &&
+    typeof p.participantId === "string" &&
+    p.participantId.length > 0 &&
+    (PROFILE_VALUES.experience as readonly string[]).includes(p.experience) &&
+    (PROFILE_VALUES.age as readonly string[]).includes(p.age) &&
+    (PROFILE_VALUES.mode as readonly string[]).includes(p.mode) &&
+    typeof p.ts === "number";
+  return ok ? { participantId: p.participantId, experience: p.experience, age: p.age, mode: p.mode, ts: p.ts } : undefined;
+}
+
+function parseSus(v: unknown): SusResult | undefined {
+  const s = v as SusResult;
+  const ok =
+    !!s &&
+    Array.isArray(s.answers) &&
+    s.answers.length === 10 &&
+    s.answers.every((a) => Number.isInteger(a) && a >= 1 && a <= 5) &&
+    typeof s.score === "number" &&
+    typeof s.ts === "number" &&
+    (s.comment === undefined || typeof s.comment === "string");
+  return ok ? s : undefined;
+}
+
+/** Safe parse of Almaty progress (also used to read imported export files in the team report). */
+export function parseAlmaty(v: unknown): AlmatyProgress {
+  const data = v as Partial<AlmatyProgress> | null | undefined;
+  const sessions = Array.isArray(data?.sessions)
+    ? data.sessions.map(parseSession).filter((s): s is TrainerSession => s !== null)
+    : [];
+  const assessments: AlmatyProgress["assessments"] = {};
+  for (const phase of PHASES) {
+    const s = parseSession(data?.assessments?.[phase]);
+    if (s && s.set.kind === "assessment" && s.set.phase === phase) assessments[phase] = s;
+  }
+  const result: AlmatyProgress = { sessions: sessions.slice(-MAX_SESSIONS), assessments };
+  const profile = parseProfile(data?.profile);
+  if (profile) result.profile = profile;
+  const sus = parseSus(data?.sus);
+  if (sus) result.sus = sus;
+  return result;
 }
 
 function isAttempt(v: unknown): v is Attempt {
@@ -42,7 +169,7 @@ export function parseState(raw: string | null): StoredState {
     if (data?.steps && typeof data.steps === "object") {
       for (const [id, p] of Object.entries(data.steps)) if (isStepProgress(p)) steps[id] = p;
     }
-    return { lang: langOf(data), steps, attempts };
+    return { lang: langOf(data), steps, attempts, almaty: parseAlmaty(data?.almaty) };
   } catch {
     return emptyState();
   }
@@ -97,9 +224,9 @@ export function saveState(state: StoredState): void {
   }
 }
 
-/** Clears all progress but keeps the chosen language. */
+/** Clears all progress (lessons and the Almaty section) but keeps the chosen language. */
 export function resetProgress(state: StoredState): StoredState {
-  return { ...state, steps: {}, attempts: [] };
+  return { ...state, steps: {}, attempts: [], almaty: emptyAlmaty() };
 }
 
 /**

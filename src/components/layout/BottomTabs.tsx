@@ -19,13 +19,14 @@ export function MobileTopBar() {
   );
 }
 
-/** Phone bottom tab bar with the same five sections as the sidebar. */
+/** Phone bottom tab bar with the same sections as the sidebar. */
 export default function BottomTabs() {
   const { t } = useT();
   return (
     <nav
       aria-label={t("nav.label")}
-      className="md:hidden fixed bottom-0 inset-x-0 z-20 border-t border-light-outline-variant bg-light-surface-container-lowest grid grid-cols-5 gap-1 px-2 pt-1.5 pb-[max(6px,env(safe-area-inset-bottom))]"
+      className="md:hidden fixed bottom-0 inset-x-0 z-20 border-t border-light-outline-variant bg-light-surface-container-lowest grid gap-1 px-2 pt-1.5 pb-[max(6px,env(safe-area-inset-bottom))]"
+      style={{ gridTemplateColumns: `repeat(${NAV_ITEMS.length}, minmax(0, 1fr))` }}
     >
       {NAV_ITEMS.map((item) => (
         <NavLink

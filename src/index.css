@@ -24,3 +24,12 @@
   direction: ltr;
   vertical-align: middle;
 }
+
+/* Hotspot map: the number sits on its circle (design tpl-almaty-map), not in a tooltip bubble. */
+.leaflet-tooltip.hotspot-count {
+  @apply bg-transparent border-0 shadow-none p-0 font-mono text-label-sm font-bold text-on-warning;
+  pointer-events: none;
+}
+.leaflet-tooltip.hotspot-count::before {
+  display: none;
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Равнозначный: помеха справа",
+  "scene": { "version": 1, "layout": { "type": "cross", "rotation": 0, "lanes": {} }, "approaches": {  }, "participants": [
+    { "id": "A", "kind": "car", "from": "S", "lane": 1, "maneuver": "straight", "label": "A" },
+    { "id": "B", "kind": "car", "from": "E", "lane": 1, "maneuver": "straight", "label": "B" }
+  ] },
+  "expected": [["B"], ["A"]]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Два встречных левых поворота — одновременно",
+  "scene": { "version": 1, "layout": { "type": "cross", "rotation": 0, "lanes": {} }, "approaches": {  }, "participants": [
+    { "id": "A", "kind": "car", "from": "S", "lane": 1, "maneuver": "left", "label": "A" },
+    { "id": "B", "kind": "car", "from": "N", "lane": 1, "maneuver": "left", "label": "B" }
+  ] },
+  "expected": [["A", "B"]]
+}

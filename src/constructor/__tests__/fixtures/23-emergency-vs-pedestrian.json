@@ -1,0 +1,9 @@
+{
+  "name": "Пешеход и машины пропускают спецмашину",
+  "scene": { "version": 1, "layout": { "type": "cross", "rotation": 0, "lanes": {} }, "approaches": { "N": { "control": { "kind": "none" }, "crosswalk": true } }, "participants": [
+    { "id": "A", "kind": "emergency", "from": "S", "lane": 1, "maneuver": "straight", "siren": true, "label": "A" },
+    { "id": "C", "kind": "car", "from": "E", "lane": 1, "maneuver": "straight", "label": "C" },
+    { "id": "P-N", "kind": "pedestrian", "crosswalk": "N", "direction": "cw" }
+  ] },
+  "expected": [["A"], ["C", "P-N"]]
+}
